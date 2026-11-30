@@ -1,7 +1,9 @@
 import { notFound } from "next/navigation"
 import { ImageResponse } from "next/og"
-import { BASE_URL, DASHBOARD_ICONS_ICON } from "@/constants"
+import { DASHBOARD_ICONS_ICON } from "@/constants"
 import { getAllIcons, getTotalIcons } from "@/lib/api"
+import { getNativeIconFormats } from "@/lib/icons/files"
+import { buildIconUrl, getBaseIconFormat } from "@/lib/icons/urls"
 import { formatIconName } from "@/lib/utils"
 
 const size = { width: 1200, height: 630 }
@@ -19,7 +21,10 @@ export async function GET(_req: Request, { params }: { params: Promise<{ icon: s
 
 	const formattedName = formatIconName(icon, { capitalize: true, aliases: iconsData[icon].aliases })
 
-	const iconUrl = `${BASE_URL}/png/${icon}.png`
+	const formats = getNativeIconFormats(icon) ?? [getBaseIconFormat(iconsData[icon].base)]
+	let imageFormat = formats[0]
+	if (formats.includes("png")) imageFormat = "png"
+	const iconUrl = buildIconUrl(icon, imageFormat)
 
 	return new ImageResponse(
 		<div
@@ -149,9 +154,9 @@ export async function GET(_req: Request, { params }: { params: Promise<{ icon: s
 						Part of {totalIcons} icons & logos available on DashboardIcons.com
 					</div>
 					<div style={{ display: "flex", gap: 12, marginTop: 8 }}>
-						{["SVG", "PNG", "WEBP"].map((format) => (
+						{formats.map((format) => (
 							<div
-								key={format}
+								key={format.toUpperCase()}
 								style={{
 									display: "flex",
 									alignItems: "center",
@@ -166,7 +171,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ icon: s
 									boxShadow: "0 1px 2px rgba(0, 0, 0, 0.05)",
 								}}
 							>
-								{format}
+								{format.toUpperCase()}
 							</div>
 						))}
 					</div>

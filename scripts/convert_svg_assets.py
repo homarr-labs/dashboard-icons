@@ -28,6 +28,9 @@ WEBP_DIR.mkdir(parents=True, exist_ok=True)
 # Test/placeholder files to exclude from processing and cleanup
 EXCLUDED_FILES = {'icon'}  # Add test file names here
 
+# Keep these icons SVG-only while their source is an SVG.
+SVG_ONLY_STEMS = {'chrome-devtools', 'microsoft-access', 'overseerr'}
+
 # Track results (thread-safe)
 failed_files = []
 converted_pngs = 0
@@ -266,6 +269,10 @@ def clean_up_files(folder, valid_basenames):
             removed_files += 1
     return removed_files
 
+def remove_raster_outputs(stem):
+    (PNG_DIR / f"{stem}.png").unlink(missing_ok=True)
+    (WEBP_DIR / f"{stem}.webp").unlink(missing_ok=True)
+
 def download_file(url, output_path):
     """Download a file from URL to the specified path."""
     urllib.request.urlretrieve(url, output_path)
@@ -440,6 +447,11 @@ if __name__ == "__main__":
                 failed_files.append(svg_file)
                 exit(1)
 
+            if svg_path.stem in SVG_ONLY_STEMS:
+                remove_raster_outputs(svg_path.stem)
+                print(f"Keeping {svg_path.name} as SVG only.")
+                exit(0)
+
             valid_basenames.add(svg_path.stem)
             total_icons = 1
 
@@ -516,11 +528,11 @@ if __name__ == "__main__":
                             filtered_svgs[k] = v
                             break
             
-            if not filtered_svgs:
+            variant_svgs = filtered_svgs
+            if not variant_svgs:
                 print(f"Warning: No SVG files found for '{force_retry_icon}' or its variants")
                 print(f"Searched for: {', '.join(sorted(force_retry_variants))}")
             else:
-                variant_svgs = filtered_svgs
                 print(f"Processing only {len(variant_svgs)} files for '{force_retry_icon}': {', '.join(sorted(variant_svgs.keys()))}")
         
         total_icons = len(variant_svgs)
@@ -537,6 +549,10 @@ if __name__ == "__main__":
                 print(f"Error renaming {svg_file}: {e}")
                 with stats_lock:
                     failed_files.append(svg_file)
+                continue
+
+            if svg_path.stem in SVG_ONLY_STEMS:
+                print(f"Keeping {svg_path.name} as SVG only.")
                 continue
 
             valid_basenames.add(svg_path.stem)
@@ -581,10 +597,14 @@ if __name__ == "__main__":
                     with stats_lock:
                         failed_files.append(svg_path)
 
+    svg_only_stems = {stem for stem in SVG_ONLY_STEMS if (SVG_DIR / f"{stem}.svg").is_file()}
+
     # Process PNG-only files (skip if force-retry is specified for a different icon)
     png_only_tasks = []
     png_only_skipped = 0
     for png_file in PNG_DIR.glob("*.png"):
+        if convert_to_kebab_case(png_file.stem) in svg_only_stems:
+            continue
         if png_file.stem not in valid_basenames:
             # If force-retry is specified, skip PNG-only files not in the variants list
             if force_retry_icon and force_retry_variants:
@@ -648,10 +668,13 @@ if __name__ == "__main__":
                         failed_files.append(png_path)
 
     # Clean up unused files in PNG and WEBP directories
-    # Skip cleanup when force-retry is specified (we're only targeting specific icons)
+    # A forced retry only cleans up raster outputs for its selected SVG-only icons.
     removed_pngs = 0
     removed_webps = 0
-    if not force_retry_icon:
+    if force_retry_icon:
+        for stem in svg_only_stems.intersection(name.lower() for name in force_retry_variants):
+            remove_raster_outputs(stem)
+    else:
         # Use metadata variants for cleanup if available
         metadata = load_metadata()
         if metadata:
@@ -663,6 +686,7 @@ if __name__ == "__main__":
             all_svg_stems = {p.stem for p in SVG_DIR.glob("*.svg") if p.stem not in EXCLUDED_FILES}
             valid_basenames = valid_basenames.union(all_svg_stems)
         
+        valid_basenames.difference_update(svg_only_stems)
         removed_pngs = clean_up_files(PNG_DIR, valid_basenames)
         removed_webps = clean_up_files(WEBP_DIR, valid_basenames)
 

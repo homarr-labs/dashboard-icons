@@ -1,4 +1,5 @@
 /** Run from web: bun run generate:og (set OG_REFRESH_COUNT=true for the live total). */
+import { existsSync } from "node:fs"
 import { readFile, writeFile } from "node:fs/promises"
 import { dirname, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
@@ -11,15 +12,15 @@ const webRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..")
 const repositoryRoot = resolve(webRoot, "..")
 const size = { width: 1200, height: 630 }
 // Combined count across Dashboard Icons and the external collections.
-const fallbackIconCount = 9222
+const fallbackIconCount = 9768
 const rows = [
 	["portainer", "adguard-home", "audiobookshelf", "authelia", "authentik", "bazarr", "bookstack", "calibre-web", "changedetection", "deluge", "dozzle", "freshrss"],
 	["homepage", "emby", "sonarr", "openclaw", "google-gemini", "microsoft-copilot", "anthropic", "claude-ai", "qbittorrent", "nextcloud", "filebrowser", "lidarr"],
-	["linkwarden", "firefly-iii", "home-assistant", "docker", "homarr", "radarr", "plex", "jellyfin", "immich", "bilibili", "gitea", "ntfy"],
+	["linkwarden", "firefly-iii", "homebridge", "docker", "homarr", "radarr", "airsonic", "jellyfin", "photoview", "bilibili", "gitea", "ntfy"],
 	["overseerr", "glances", "hermes-agent", "paperless-ngx", "mealie", "navidrome", "syncthing", "uptime-kuma", "vaultwarden", "grok", "kavita", "photoprism"],
 	["prowlarr", "grafana", "proxmox", "n8n", "red-dead-redemption-2", "kick", "openai", "microsoft-sharepoint", "whatnot", "comfyui", "truenas", "tailscale"],
-	["traefik", "actual-budget", "miniflux", "nginx-proxy-manager", "prometheus", "recyclarr", "sabnzbd", "searxng", "unraid", "vikunja", "wireguard", "transmission"],
-	["watchtower", "zigbee2mqtt", "redis", "wordpress", "nginx", "beszel", "jellyseerr", "calibre", "heimdall", "woodpecker-ci", "cloudflare", "cloudflared"],
+	["traefik", "actual-budget", "miniflux", "nginx-proxy-manager", "influxdb", "recyclarr", "sabnzbd", "searxng", "unraid", "vikunja", "wireguard", "transmission"],
+	["watchtower", "zigbee2mqtt", "redis", "ghost", "nginx", "beszel", "jellyseerr", "calibre", "heimdall", "woodpecker-ci", "cloudflare", "cloudflared"],
 ]
 
 async function imageData(path: string, width: number) {
@@ -46,7 +47,9 @@ function iconPath(name: string) {
 	if (name === "grok") {
 		return resolve(repositoryRoot, "png/grok-dark.png")
 	}
-	return resolve(repositoryRoot, "png", `${name}.png`)
+	const png = resolve(repositoryRoot, "png", `${name}.png`)
+	if (existsSync(png)) return png
+	return resolve(repositoryRoot, "svg", `${name}.svg`)
 }
 
 async function getCuratedIconCount() {
