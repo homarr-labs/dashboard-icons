@@ -51,6 +51,8 @@
 		header !X-Nextjs-Data
 		header !Purpose
 		header !Sec-Purpose
+		# Next can render different streaming markup for HTML-limited crawlers.
+		not header_regexp User-Agent "(?i)(-google|google-|googlebot|chrome-lighthouse|slurp|duckduckbot|baiduspider|yandex|sogou|bitlybot|tumblr|vkshare|quora link preview|redditbot|ia_archiver|bingbot|bingpreview|applebot|facebookexternalhit|facebookcatalog|twitterbot|linkedinbot|slackbot|discordbot|whatsapp|skypeuripreview|yeti|googleweblight)"
 	}
 	handle @public_icon_document {
 		reverse_proxy 127.0.0.1:3000 {

@@ -3,6 +3,7 @@
   "rules": [
     {
       "ref": "deny_unmarked_icon_html",
+      "enabled": false,
       "description": "Keep unapproved icon responses out of the shared cache",
       "expression": "http.host eq \"dashboardicons.com\" and http.request.uri.path strict wildcard \"/icons/*\" and not (http.request.uri.path strict wildcard \"/icons/external/*\") and not (http.response.code eq 200 and any(http.response.headers[\"x-dashboard-icons-html-cache\"][*] eq \"public\") and len(http.response.headers[\"cache-control\"]) eq 1 and any(http.response.headers[\"cache-control\"][*] eq \"s-maxage=900, stale-while-revalidate=31535100\") and len(http.response.headers[\"content-type\"]) eq 1 and any(http.response.headers[\"content-type\"][*] eq \"text/html; charset=utf-8\") and not any(lower(http.response.headers.names[*])[*] in {\"set-cookie\" \"cdn-cache-control\" \"cloudflare-cdn-cache-control\" \"surrogate-control\"}))",
       "action": "set_cache_control",
@@ -15,6 +16,7 @@
     },
     {
       "ref": "cap_public_icon_html_ttl",
+      "enabled": false,
       "description": "Limit approved icon document freshness to five minutes",
       "expression": "http.host eq \"dashboardicons.com\" and http.request.uri.path strict wildcard \"/icons/*\" and not (http.request.uri.path strict wildcard \"/icons/external/*\") and http.response.code eq 200 and any(http.response.headers[\"x-dashboard-icons-html-cache\"][*] eq \"public\") and len(http.response.headers[\"cache-control\"]) eq 1 and any(http.response.headers[\"cache-control\"][*] eq \"s-maxage=900, stale-while-revalidate=31535100\") and len(http.response.headers[\"content-type\"]) eq 1 and any(http.response.headers[\"content-type\"][*] eq \"text/html; charset=utf-8\") and not any(lower(http.response.headers.names[*])[*] in {\"set-cookie\" \"cdn-cache-control\" \"cloudflare-cdn-cache-control\" \"surrogate-control\"})",
       "action": "set_cache_control",
