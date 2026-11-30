@@ -7,7 +7,9 @@ import { readBoundedBytes } from "@/lib/read-bounded-bytes"
 
 const MAX_CARDS = 128
 const MAX_CACHED_BYTES = 16 * 1024 * 1024
-const MAX_PENDING_CARDS = 32
+const MAX_ACTIVE_RENDERS = 2
+const MAX_PENDING_CARDS = 8
+const RETRY_AFTER_SECONDS = 2
 const CARD_TTL_MS = 15 * 60 * 1000
 const MAX_ARTWORK_BYTES = 8 * 1024 * 1024
 const CDN_CACHE_CONTROL = "public, max-age=86400, stale-while-revalidate=604800"
@@ -18,6 +20,8 @@ type CachedCard = Card & { expiresAt: number }
 
 const cards = new Map<string, CachedCard>()
 const pending = new Map<string, Promise<Card>>()
+const waitingForRender: (() => void)[] = []
+let activeRenders = 0
 let cachedBytes = 0
 
 export function cardHeaders(complete: boolean) {
@@ -40,12 +44,11 @@ function evictCard(key: string, card: CachedCard) {
 	cachedBytes -= card.body.size
 }
 
-async function renderCard(key: string, render: () => Promise<Response>, store = true): Promise<Card> {
+async function renderCard(key: string, render: () => Promise<Response>): Promise<Card> {
 	const response = await render()
 	const body = await response.blob()
 	const card = { body, headers: response.headers, status: response.status }
 	if (
-		!store ||
 		!response.ok ||
 		body.type !== "image/png" ||
 		response.headers.get("Cache-Control") !== PUBLIC_CACHE_CONTROL ||
@@ -62,6 +65,24 @@ async function renderCard(key: string, render: () => Promise<Response>, store = 
 		evictCard(oldestKey, oldestCard)
 	}
 	return card
+}
+
+async function scheduleRender(key: string, render: () => Promise<Response>) {
+	if (activeRenders >= MAX_ACTIVE_RENDERS) {
+		await new Promise<void>((resolve) => waitingForRender.push(resolve))
+	} else {
+		activeRenders++
+	}
+
+	try {
+		return await renderCard(key, render)
+	} finally {
+		pending.delete(key)
+		const next = waitingForRender.shift()
+		// Pass the occupied slot to the oldest waiting render before starting new work.
+		if (next) next()
+		else activeRenders--
+	}
 }
 
 function cardResponse({ body, headers, status }: Card) {
@@ -96,9 +117,13 @@ async function reuseIconCard(key: string, render: () => Promise<Response>) {
 
 	const existing = pending.get(key)
 	if (existing) return cardResponse(await existing)
-	if (pending.size >= MAX_PENDING_CARDS) return cardResponse(await renderCard(key, render, false))
+	if (pending.size >= MAX_PENDING_CARDS) {
+		const response = cardError(503)
+		response.headers.set("Retry-After", String(RETRY_AFTER_SECONDS))
+		return response
+	}
 
-	const rendering = renderCard(key, render).finally(() => pending.delete(key))
+	const rendering = scheduleRender(key, render)
 	pending.set(key, rendering)
 	return cardResponse(await rendering)
 }
