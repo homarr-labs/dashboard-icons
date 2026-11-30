@@ -28,7 +28,7 @@ import type { IconSearchEntry, IconSearchProps } from "@/types/icons"
 
 type SourceFilter = "all" | "native" | ExternalSourceId
 
-function parseSortOption(value: string | null): SortOption {
+function parseSortOption(value: string | null): SortOption | null {
 	switch (value) {
 		case "alphabetical-asc":
 		case "alphabetical-desc":
@@ -36,7 +36,7 @@ function parseSortOption(value: string | null): SortOption {
 		case "relevance":
 			return value
 		default:
-			return "relevance"
+			return null
 	}
 }
 
@@ -66,7 +66,8 @@ export function IconSearch({ icons }: IconSearchProps) {
 	const pathname = usePathname()
 	const [searchQuery, setSearchQuery] = useState(urlQuery)
 	const [debouncedQuery, setDebouncedQuery] = useState(urlQuery)
-	const [sortOption, setSortOption] = useState<SortOption>(urlSort)
+	const [explicitSort, setExplicitSort] = useState<SortOption | null>(urlSort)
+	const sortOption = explicitSort ?? "newest"
 	const [sourceFilter, setSourceFilter] = useState<SourceFilter>(urlSource)
 	const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 	const noIconsFoundTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -81,7 +82,7 @@ export function IconSearch({ icons }: IconSearchProps) {
 		if (timeoutRef.current !== null) return
 		setSearchQuery(urlQuery)
 		setDebouncedQuery(urlQuery)
-		setSortOption(urlSort)
+		setExplicitSort(urlSort)
 		setSourceFilter(urlSource)
 	}, [urlQuery, urlSort, urlSource])
 
@@ -128,12 +129,12 @@ export function IconSearch({ icons }: IconSearchProps) {
 	}, [filteredIcons, debouncedQuery])
 
 	const updateResults = useCallback(
-		(query: string, sort: SortOption, source: SourceFilter) => {
+		(query: string, sort: SortOption | null, source: SourceFilter) => {
 			const params = new URLSearchParams()
 			if (query) params.set("q", query)
 			if (source !== "all") params.set("source", source)
 
-			if (sort !== "relevance") params.set("sort", sort)
+			if (sort) params.set("sort", sort)
 
 			const newUrl = params.toString() ? `${pathname}?${params.toString()}` : pathname
 			router.replace(newUrl, { scroll: false })
@@ -148,17 +149,17 @@ export function IconSearch({ icons }: IconSearchProps) {
 			timeoutRef.current = setTimeout(() => {
 				timeoutRef.current = null
 				setDebouncedQuery(query)
-				updateResults(query, sortOption, sourceFilter)
+				updateResults(query, explicitSort, sourceFilter)
 			}, 200)
 		},
-		[cancelPendingSearch, updateResults, sortOption, sourceFilter],
+		[cancelPendingSearch, updateResults, explicitSort, sourceFilter],
 	)
 
 	const handleSortChange = useCallback(
 		(sort: SortOption) => {
 			cancelPendingSearch()
 			setDebouncedQuery(searchQuery)
-			setSortOption(sort)
+			setExplicitSort(sort)
 			updateResults(searchQuery, sort, sourceFilter)
 		},
 		[cancelPendingSearch, updateResults, searchQuery, sourceFilter],
@@ -169,25 +170,25 @@ export function IconSearch({ icons }: IconSearchProps) {
 			cancelPendingSearch()
 			setDebouncedQuery(searchQuery)
 			setSourceFilter(source)
-			updateResults(searchQuery, sortOption, source)
+			updateResults(searchQuery, explicitSort, source)
 		},
-		[cancelPendingSearch, searchQuery, sortOption, updateResults],
+		[cancelPendingSearch, searchQuery, explicitSort, updateResults],
 	)
 
 	const clearSearch = useCallback(() => {
 		cancelPendingSearch()
 		setSearchQuery("")
 		setDebouncedQuery("")
-		updateResults("", sortOption, sourceFilter)
-	}, [cancelPendingSearch, updateResults, sortOption, sourceFilter])
+		updateResults("", explicitSort, sourceFilter)
+	}, [cancelPendingSearch, updateResults, explicitSort, sourceFilter])
 
 	const clearFilters = useCallback(() => {
 		cancelPendingSearch()
 		setSearchQuery("")
 		setDebouncedQuery("")
-		setSortOption("relevance")
+		setExplicitSort(null)
 		setSourceFilter("all")
-		updateResults("", "relevance", "all")
+		updateResults("", null, "all")
 	}, [cancelPendingSearch, updateResults])
 
 	useEffect(() => {
@@ -367,7 +368,7 @@ export function IconSearch({ icons }: IconSearchProps) {
 					<AddMcpButton className="flex-1 sm:flex-none rounded-sm" source="icon_search" />
 
 					{/* Clear all button */}
-					{(searchQuery || sortOption !== "relevance" || sourceFilter !== "all") && (
+					{(searchQuery || explicitSort !== null || sourceFilter !== "all") && (
 						<Button variant="outline" size="sm" onClick={clearFilters} className="flex-1 sm:flex-none cursor-pointer bg-background">
 							<X className="h-4 w-4 mr-2" />
 							<span>Reset all</span>

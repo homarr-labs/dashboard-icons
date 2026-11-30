@@ -4,6 +4,7 @@
 # testing
 /coverage
 /e2e
+/src/**/__tests__
 /playwright-report
 /test-results
 playwright.config.ts
