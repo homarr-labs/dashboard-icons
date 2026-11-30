@@ -36605,7 +36605,7 @@
     "chzzk": {
         "base": "png",
         "aliases": [
-            "\uce58\uc9c0\uc9c1"
+            "치지직"
         ],
         "categories": [
             "entertainment",
@@ -39674,7 +39674,7 @@
         "aliases": [
             "sparkasse",
             "sparkassengruppe",
-            "spo\u0159itelna",
+            "spořitelna",
             "erste group"
         ],
         "categories": [
@@ -53793,6 +53793,22 @@
             "default": "purewiki-wordmark",
             "light": "purewiki-wordmark-light",
             "dark": "purewiki-wordmark-dark"
+        }
+    },
+    "typestash": {
+        "base": "svg",
+        "aliases": [
+            "font-manager"
+        ],
+        "categories": [
+            "tools"
+        ],
+        "update": {
+            "timestamp": "2026-11-30T14:12:36.689Z",
+            "author": {
+                "id": 7387945,
+                "login": "jatinkrmalik"
+            }
         }
     }
 }
