@@ -20,6 +20,10 @@ Open the [Dashboard Icons plugin in ChatGPT](https://chatgpt.com/plugins/plugin_
 
 The ChatGPT plugin uses `https://dashboardicons.com/api/mcp/public` without authentication. It exposes six read-only icon tools; account and submission tools remain on `/api/mcp`. See [OpenAI release and qualification](OPENAI-MARKETPLACE.md) for release details.
 
+## Raycast
+
+The community [Dashboard Icons extension for Raycast](https://github.com/macx/raycast-dashboard-icons) searches the public MCP endpoint without an account or API key. Install it from the [Raycast Store](https://www.raycast.com/macx/dashboard-icons).
+
 ## Claude Code
 
 ```bash
