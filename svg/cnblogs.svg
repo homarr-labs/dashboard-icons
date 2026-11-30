@@ -1,0 +1,37 @@
+<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg" data-name="layer 1">
+ <defs>
+  <radialGradient gradientUnits="userSpaceOnUse" gradientTransform="matrix(0.95, -0.32, -0.32, -0.95, 121.5, -275.63)" r="23.26" cy="-262.27" cx="-147.55" id="gradient_3">
+   <stop stop-color="#fff" offset="0"/>
+   <stop stop-opacity="0.99" stop-color="#fff" offset="0.21"/>
+   <stop stop-opacity="0.96" stop-color="#fff" offset="0.34"/>
+   <stop stop-opacity="0.9" stop-color="#fff" offset="0.46"/>
+   <stop stop-opacity="0.81" stop-color="#fff" offset="0.56"/>
+   <stop stop-opacity="0.71" stop-color="#fff" offset="0.66"/>
+   <stop stop-opacity="0.58" stop-color="#fff" offset="0.74"/>
+   <stop stop-opacity="0.42" stop-color="#fff" offset="0.83"/>
+   <stop stop-opacity="0.24" stop-color="#fff" offset="0.91"/>
+   <stop stop-opacity="0.04" stop-color="#fff" offset="0.99"/>
+   <stop stop-opacity="0" stop-color="#fff" offset="1"/>
+  </radialGradient>
+  <radialGradient gradientUnits="userSpaceOnUse" r="54.56" cy="57.93" cx="61.19" id="gradient_2" gradientTransform="matrix(1,0,0,1,1.0000028610229492,1.000000536441803)">
+   <stop stop-color="#7aacdf" offset="0"/>
+   <stop stop-color="#70a6dd" offset="0.27"/>
+   <stop stop-color="#5496d9" offset="0.73"/>
+   <stop stop-color="#408bd6" offset="1"/>
+  </radialGradient>
+ </defs>
+ <title>博客园logo</title>
+ <g>
+  <title>Layer 1</title>
+  <ellipse stroke="#000" stroke-width="0" ry="44.63233" rx="44.41174" id="svg_1" cy="50" cx="50.14706" fill="#fff"/>
+  <g data-name="layer 2" id="layer_2">
+   <g data-name="layer 1-2" id="layer_1-2">
+    <path id="svg_2" fill="#8dcefc" d="m50.22,2a48.22,48.22 0 1 0 48.22,48.22a48.22,48.22 0 0 0 -48.22,-48.22zm-15.22,76.06a10.46,10.46 0 1 1 10.43,-10.46a10.46,10.46 0 0 1 -10.43,10.46zm25.11,-4a6.5,6.5 0 0 1 -6.5,-6.5c0,-9.81 -8.51,-18.1 -18.58,-18.1a6.5,6.5 0 0 1 0,-13c17.12,0 31.58,14.24 31.58,31.1a6.5,6.5 0 0 1 -6.53,6.54l0.03,-0.04zm20.61,-6.06l-0.56,0a6.5,6.5 0 0 1 -6.47,-6c-1.34,-15.71 -13.12,-32.5 -32.29,-32.5a6.5,6.5 0 0 1 0,-13c23.6,0 43.08,19.13 45.25,44.5a6.51,6.51 0 0 1 -5.93,7z" class="cls-2"/>
+    <circle id="svg_3" stroke="#457ab5" stroke-width="2px" stroke-miterlimit="10" fill="none" r="48.22" cy="50.22" cx="50.22" class="cls-3"/>
+    <path id="svg_4" stroke="url(#gradient_3)" stroke-width="2px" stroke-miterlimit="10" fill="none" d="m36.2,6.89c23.88,-7.78 50,5.36 57.41,29.05" class="cls-4"/>
+    <path id="svg_5" fill="url(#gradient_2)" d="m50.22,5.6a44.62,44.62 0 1 0 44.62,44.62a44.62,44.62 0 0 0 -44.62,-44.62zm-15.22,72.46a10.46,10.46 0 1 1 10.43,-10.46a10.46,10.46 0 0 1 -10.43,10.46zm25.11,-4a6.5,6.5 0 0 1 -6.5,-6.5c0,-9.81 -8.51,-18.1 -18.58,-18.1a6.5,6.5 0 0 1 0,-13c17.12,0 31.58,14.24 31.58,31.1a6.5,6.5 0 0 1 -6.53,6.54l0.03,-0.04zm20.61,-6.06l-0.56,0a6.5,6.5 0 0 1 -6.47,-6c-1.34,-15.71 -13.12,-32.5 -32.29,-32.5a6.5,6.5 0 0 1 0,-13c23.6,0 43.08,19.13 45.25,44.5a6.51,6.51 0 0 1 -5.93,7z" class="cls-5"/>
+    <path id="svg_6" fill="#2e7acc" d="m80.72,68l-0.56,0a6.5,6.5 0 0 1 -6.47,-6a39.24,39.24 0 0 0 -4.45,-15a56.64,56.64 0 0 0 -37,-13.58a57,57 0 0 0 -25.31,5.97a44.61,44.61 0 0 0 79.69,36.61a51.4,51.4 0 0 0 -2.86,-9a6.55,6.55 0 0 1 -3.04,1zm-45.72,10.06a10.46,10.46 0 1 1 10.43,-10.46a10.46,10.46 0 0 1 -10.43,10.46zm25.11,-4a6.5,6.5 0 0 1 -6.5,-6.5c0,-9.81 -8.51,-18.1 -18.58,-18.1a6.5,6.5 0 0 1 0,-13c17.12,0 31.58,14.24 31.58,31.1a6.5,6.5 0 0 1 -6.53,6.54l0.03,-0.04z" class="cls-6"/>
+   </g>
+  </g>
+ </g>
+</svg>

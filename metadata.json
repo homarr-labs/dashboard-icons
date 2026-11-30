@@ -53851,5 +53851,24 @@
                 "login": "bbman225"
             }
         }
+    },
+    "cnblogs": {
+        "base": "svg",
+        "aliases": [
+            "博客园"
+        ],
+        "categories": [
+            "social"
+        ],
+        "update": {
+            "timestamp": "2026-11-30T14:12:43.643Z",
+            "author": {
+                "id": 56836951,
+                "login": "QYG2297248353"
+            }
+        },
+        "wordmark": {
+            "default": "cnblogs-wordmark"
+        }
     }
 }
