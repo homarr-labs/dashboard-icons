@@ -59,10 +59,8 @@ export function CommunityIconSearch({ submissions }: CommunityIconSearchProps) {
 	const searchEntries = useMemo(
 		() =>
 			submissions.map((entry) => {
-				const aliases = [...entry.data.aliases, entry.submissionId]
-				if (entry.kind === "icon") return { name: entry.iconSlug, data: { ...entry.data, aliases }, entry }
-				if (entry.targetSubmissionId) aliases.push(entry.targetSubmissionId)
-				return { name: entry.iconSlug, data: { ...entry.data, aliases, base: "" }, entry }
+				if (entry.kind === "icon") return { name: entry.iconSlug, data: entry.data, entry }
+				return { name: entry.iconSlug, data: { ...entry.data, base: "" }, entry }
 			}),
 		[submissions],
 	)
@@ -95,16 +93,21 @@ export function CommunityIconSearch({ submissions }: CommunityIconSearchProps) {
 		return matches
 	}, [submissions, searchQuery])
 
-	const filteredEntries = useMemo(
-		() =>
-			filterAndSortIcons({
-				icons: searchEntries,
-				query: debouncedQuery,
-				categories: selectedCategories,
-				sort: sortOption,
-			}).map(({ entry }) => entry),
-		[searchEntries, debouncedQuery, selectedCategories, sortOption],
-	)
+	const filteredEntries = useMemo(() => {
+		const search = { icons: searchEntries, query: debouncedQuery, categories: selectedCategories, sort: sortOption }
+		const idQuery = debouncedQuery.trim().toLowerCase()
+		if (idQuery) {
+			const idMatches = searchEntries.filter(
+				({ entry }) =>
+					entry.submissionId.toLowerCase() === idQuery || (entry.kind === "update" && entry.targetSubmissionId?.toLowerCase() === idQuery),
+			)
+			if (idMatches.length > 0) {
+				search.icons = idMatches
+				search.query = ""
+			}
+		}
+		return filterAndSortIcons(search).map(({ entry }) => entry)
+	}, [searchEntries, debouncedQuery, selectedCategories, sortOption])
 
 	const groupedEntries = useMemo(() => {
 		const statusPriority = { pending: 0, approved: 2, rejected: 3, added_to_collection: 1 }
