@@ -107,7 +107,7 @@ export function resolveIconVariants(name: string, data: VariantSource): IconVari
 	return variants
 }
 
-function variantTerms(icon: IconSearchEntry): VariantTerm[] {
+export function variantTerms(icon: IconSearchEntry): readonly VariantTerm[] {
 	const cached = termsByData.get(icon.data)
 	if (cached) return cached
 

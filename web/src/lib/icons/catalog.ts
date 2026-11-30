@@ -37,7 +37,7 @@ import type {
 } from "@/lib/icons/types"
 import { buildIconUrl, type IconFormat, type IconTheme } from "@/lib/icons/urls"
 import { assertCatalogInputLength, MAX_NAME_LENGTH, MAX_QUERY_LENGTH } from "@/lib/icons/validate"
-import { resolveIconVariants } from "@/lib/icons/variants"
+import { resolveIconVariants, variantTerms } from "@/lib/icons/variants"
 import { formatIconName } from "@/lib/utils"
 import type { ExternalIcon, ExternalIconRecord, IconFile, IconRecord, NativeIconRecord } from "@/types/icons"
 
@@ -171,6 +171,18 @@ function exactMatches(snapshot: CatalogSnapshot, name: string): ResolvedEntry[] 
 		else if (byKey) matches.push({ entry: byKey, resolution: { resolved_from: name.trim() } })
 	}
 	return matches
+}
+
+function compactVariantQuery(snapshot: CatalogSnapshot, key: string): string | undefined {
+	for (const { keys } of snapshot.indexes) {
+		for (let split = key.length - 1; split > 0; split--) {
+			const entry = keys.get(key.slice(0, split))
+			if (entry?.source !== "native") continue
+			const suffix = key.slice(split)
+			const term = variantTerms(entry).find(({ words }) => compactKey(words.join(" ")) === suffix)
+			if (term) return `${entry.name} ${term.words.join(" ")}`
+		}
+	}
 }
 
 function resolveEntry(snapshot: CatalogSnapshot, name: string): ResolvedEntry | null {
@@ -395,36 +407,26 @@ export async function matchServices(
 	serviceNames: readonly string[],
 	options: { sources?: readonly CatalogSource[] } = {},
 ): Promise<CatalogMatchResult> {
-	const queries = new Map<string, { text: string; wordCount: number }>()
-	const requests = serviceNames.map((service) => {
-		assertCatalogInputLength(service, MAX_QUERY_LENGTH)
-		const key = compactKey(service)
-		const words = service.match(/[\p{L}\p{M}\p{N}]+/gu) ?? []
-		const text = words.join(" ").normalize("NFC").toLowerCase()
-		const previous = queries.get(key)
-		// Spellings with the same compact key share one lookup. Preserve word boundaries for Variant matching.
-		if (!previous || words.length > previous.wordCount || (words.length === previous.wordCount && text < previous.text)) {
-			queries.set(key, { text, wordCount: words.length })
-		}
-		return { service, key }
-	})
+	for (const name of serviceNames) assertCatalogInputLength(name, MAX_QUERY_LENGTH)
 	const snapshot = await loadCatalog(options.sources)
 	const fuzzy = new Map<string, CatalogHit[]>()
 	const matches: CatalogServiceMatch[] = []
-	for (const { service, key } of requests) {
+	for (const service of serviceNames) {
 		const exact = exactMatches(snapshot, service).map(({ entry }) => toHit(entry, service.trim()))
 		if (exact.length > 0) {
 			matches.push(toMatch(service, exact))
 			continue
 		}
 
+		const key = compactKey(service)
 		let hits = fuzzy.get(key)
 		if (!hits && fuzzy.size >= MAX_FUZZY_MATCHES) {
 			matches.push({ ...toMatch(service, []), reason: "fuzzy_limit" })
 			continue
 		}
 		if (!hits) {
-			const query = queries.get(key)?.text ?? service
+			// Reconstruct word boundaries only for a known native Variant. Other queries keep their original spelling.
+			const query = compactVariantQuery(snapshot, key) ?? service
 			hits = suggest(snapshot, query, MATCH_ALTERNATIVES + 1)
 			fuzzy.set(key, hits)
 			await yieldToEventLoop()
