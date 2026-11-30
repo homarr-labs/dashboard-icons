@@ -123,8 +123,10 @@ export function IconSubmissionForm() {
 			const remaining = items.flatMap((item) => {
 				if (item.id !== draft.id) return [item]
 				const unsentAssets = item.assets.filter(({ id }) => !sentIds.has(id))
-				if (!unsentAssets.length) return []
-				return [{ ...item, assets: unsentAssets }]
+				const remainingDraft = { ...item, assets: unsentAssets }
+				// The slug identifies the target. Keep the draft if it still contains unsent work.
+				if (isEmptyDraft({ ...remainingDraft, name: "" })) return []
+				return [remainingDraft]
 			})
 			if (remaining.length) return remaining
 			return [newSubmissionDraft()]
@@ -199,6 +201,7 @@ export function IconSubmissionForm() {
 										disabled={form.sending || savingDraftUpdate}
 										aria-pressed={selected}
 										onClick={() => {
+											if (draftUpdate && selected) return
 											form.setSent(null)
 											setDraftUpdate(null)
 											if (id === "rejected") {
