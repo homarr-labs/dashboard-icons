@@ -53949,5 +53949,36 @@
                 "login": "jeroen-verstraete"
             }
         }
+    },
+    "web-researcher-mcp-logo": {
+        "base": "svg",
+        "aliases": [
+            "Web-Researcher-MCP"
+        ],
+        "categories": [
+            "automation",
+            "tools"
+        ],
+        "update": {
+            "timestamp": "2026-11-30T14:13:02.213Z",
+            "author": {
+                "id": 150514,
+                "login": "zoharbabin"
+            }
+        },
+        "colors": {
+            "light": "web-researcher-mcp-logo-light",
+            "dark": "web-researcher-mcp-logo-dark"
+        },
+        "wordmark": {
+            "default": "web-researcher-mcp-logo-wordmark",
+            "light": "web-researcher-mcp-logo-wordmark-light",
+            "dark": "web-researcher-mcp-logo-wordmark-dark"
+        },
+        "variants": {
+            "lockup-horizontal": "web-researcher-mcp-logo-lockup-horizontal",
+            "logo-final-mono-dark": "web-researcher-mcp-logo-logo-final-mono-dark",
+            "logo-final-mono-white": "web-researcher-mcp-logo-logo-final-mono-white"
+        }
     }
 }
