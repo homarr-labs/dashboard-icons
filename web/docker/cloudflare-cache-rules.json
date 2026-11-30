@@ -1,0 +1,28 @@
+[
+	{
+		"ref": "dashboardicons_public_cache_bypass",
+		"description": "Dashboard Icons public endpoints: bypass by default",
+		"expression": "(http.host eq \"dashboardicons.com\" and http.request.uri.path in {\"/api/icons/search\" \"/api/submissions/catalog\" \"/og-image.png\"})",
+		"action": "set_cache_settings",
+		"action_parameters": {
+			"cache": false
+		},
+		"enabled": false
+	},
+	{
+		"ref": "dashboardicons_public_cache_anonymous",
+		"description": "Dashboard Icons public endpoints: anonymous origin-controlled caching",
+		"expression": "(http.host eq \"dashboardicons.com\" and http.request.uri.path in {\"/api/icons/search\" \"/api/submissions/catalog\" \"/og-image.png\"}\n and ssl\n and http.request.method eq \"GET\"\n and raw.http.request.uri.path in {\"/api/icons/search\" \"/api/submissions/catalog\" \"/og-image.png\"}\n and http.request.uri.query eq \"\"\n and raw.http.request.uri.query eq \"\"\n and not http.request.headers.truncated\n and not any(lower(http.request.headers.names[*])[*] in {\"authorization\" \"proxy-authorization\" \"cookie\" \"origin\" \"range\" \"content-length\" \"transfer-encoding\" \"cache-control\" \"pragma\" \"rsc\" \"next-router-state-tree\" \"next-router-prefetch\" \"next-router-segment-prefetch\" \"next-url\" \"x-nextjs-data\" \"x-middleware-prefetch\" \"x-middleware-subrequest\" \"x-invoke-path\" \"x-invoke-query\" \"x-matched-path\" \"x-now-route-matches\" \"purpose\" \"sec-purpose\"})\n and not any(lower(http.request.headers[\"accept\"][*])[*] contains \"text/x-component\"))",
+		"action": "set_cache_settings",
+		"action_parameters": {
+			"cache": true,
+			"edge_ttl": {
+				"mode": "bypass_by_default"
+			},
+			"browser_ttl": {
+				"mode": "respect_origin"
+			}
+		},
+		"enabled": false
+	}
+]

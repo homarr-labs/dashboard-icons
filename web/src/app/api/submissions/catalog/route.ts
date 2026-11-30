@@ -1,8 +1,19 @@
 import { NextResponse } from "next/server"
-import { getAllIcons } from "@/lib/api"
+import { getMetadataSnapshot } from "@/lib/icons/service"
 
 export async function GET() {
-	const icons = await getAllIcons()
-	const names = Object.keys(icons)
-	return NextResponse.json({ names }, { headers: { "Cache-Control": "public, max-age=300" } })
+	try {
+		const { data, retryAfter } = await getMetadataSnapshot()
+		let cacheControl = "no-store"
+		if (retryAfter === undefined) cacheControl = "public, max-age=300"
+		return NextResponse.json({ names: Object.keys(data) }, { headers: { "Cache-Control": cacheControl } })
+	} catch {
+		return NextResponse.json(
+			{ error: "The Icon catalog is temporarily unavailable." },
+			{
+				status: 503,
+				headers: { "Cache-Control": "no-store" },
+			},
+		)
+	}
 }

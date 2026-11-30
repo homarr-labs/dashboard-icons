@@ -335,6 +335,8 @@ into the combined image and use our entrypoint to supervise all three processes.
 Caddy exposes port **8080**; Next.js (3000) and PocketBase (8090) listen only on
 container loopback. Use your existing HTTPS reverse proxy in front of port 8080.
 
+For opt-in edge caching at dashboardicons.com, see the [Cloudflare public cache policy](docs/CLOUDFLARE-CACHE.md).
+
 - Website: `http://localhost:8080`
 - Icon API: `http://localhost:8080/api/icons/search`
 - MCP: `http://localhost:8080/api/mcp`
