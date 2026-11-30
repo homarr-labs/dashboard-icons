@@ -53891,5 +53891,34 @@
         "wordmark": {
             "default": "segmentfault-wordmark"
         }
+    },
+    "simpletasks": {
+        "base": "svg",
+        "aliases": [
+            "SimpleTasks"
+        ],
+        "categories": [
+            "tools",
+            "utility",
+            "database"
+        ],
+        "update": {
+            "timestamp": "2026-11-30T14:12:52.200Z",
+            "author": {
+                "id": 71061042,
+                "login": "OliverWeinhold"
+            }
+        },
+        "colors": {
+            "light": "simpletasks-light",
+            "dark": "simpletasks-dark"
+        },
+        "wordmark": {
+            "default": "simpletasks-wordmark",
+            "light": "simpletasks-wordmark-light"
+        },
+        "variants": {
+            "wordmark-icon": "simpletasks-wordmark-icon"
+        }
     }
 }
