@@ -116,22 +116,24 @@ async function fetchAllExternalIcons(): Promise<ExternalIconRecord[]> {
 	return results.flat()
 }
 
-let pendingExternalIcons: Promise<ExternalIconRecord[]> | null = null
+type ExternalIconsSnapshot = { data: ExternalIconRecord[]; fresh: boolean }
 
-async function fetchExternalIconsWithTTL(): Promise<ExternalIconRecord[]> {
+let pendingExternalIcons: Promise<ExternalIconsSnapshot> | null = null
+
+export async function getExternalIconsSnapshot(): Promise<ExternalIconsSnapshot> {
 	if (_memCache && Date.now() - _memCache.ts < EXTERNAL_TTL_MS) {
-		return _memCache.data
+		return { data: _memCache.data, fresh: true }
 	}
 	// External catalogues also exceed Next's per-entry data-cache limit.
 	if (!pendingExternalIcons) {
 		pendingExternalIcons = fetchAllExternalIcons()
 			.then((data) => {
 				_memCache = { data, ts: Date.now() }
-				return data
+				return { data, fresh: true }
 			})
 			.catch((error) => {
 				logExternalIconsFailure(error)
-				return _memCache?.data ?? []
+				return { data: _memCache?.data ?? [], fresh: false }
 			})
 			.finally(() => {
 				pendingExternalIcons = null
@@ -141,17 +143,26 @@ async function fetchExternalIconsWithTTL(): Promise<ExternalIconRecord[]> {
 }
 
 export const getExternalIcons = cache(async (): Promise<ExternalIconRecord[]> => {
-	return fetchExternalIconsWithTTL()
+	return (await getExternalIconsSnapshot()).data
 })
 
-export async function getExternalIconBySourceAndSlug(source: ExternalSourceId, slug: string): Promise<ExternalIconRecord | null> {
+export async function getExternalIconBySourceAndSlug(
+	source: ExternalSourceId,
+	slug: string,
+	{ throwOnError = false }: { throwOnError?: boolean } = {},
+): Promise<ExternalIconRecord | null> {
 	try {
 		const pb = createServerPB()
-		const record = await pb
-			.collection("external_icons")
-			.getFirstListItem<ExternalIcon>(pb.filter("source = {:source} && slug = {:slug}", { source, slug }), { requestKey: null })
+		const { items } = await pb.collection("external_icons").getList<ExternalIcon>(1, 1, {
+			filter: pb.filter("source = {:source} && slug = {:slug}", { source, slug }),
+			skipTotal: true,
+			requestKey: null,
+		})
+		const [record] = items
+		if (!record) return null
 		return toExternalIconRecord(record)
-	} catch {
+	} catch (error) {
+		if (throwOnError) throw error
 		return null
 	}
 }

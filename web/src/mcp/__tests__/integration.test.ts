@@ -116,9 +116,19 @@ type RpcResponse = {
 		content?: { type: string; text: string }[]
 		structuredContent?: Record<string, unknown>
 		isError?: boolean
-		tools?: { name: string; inputSchema?: Record<string, unknown>; outputSchema?: Record<string, unknown> }[]
+		tools?: {
+			name: string
+			inputSchema?: Record<string, unknown>
+			outputSchema?: Record<string, unknown>
+			annotations?: Record<string, unknown>
+			_meta?: { ui?: { resourceUri: string } }
+		}[]
+		instructions?: string
+		capabilities?: Record<string, unknown>
 		serverInfo?: { name: string }
 		contents?: { uri: string; mimeType: string; text: string }[]
+		resources?: { uri: string; mimeType: string }[]
+		resourceTemplates?: unknown[]
 		messages?: { content: { text: string } }[]
 		completion?: { values: string[] }
 	}
@@ -196,6 +206,104 @@ describe("MCP over HTTP (real wiring)", () => {
 
 	afterEach(() => {
 		vi.unstubAllEnvs()
+		vi.unstubAllGlobals()
+	})
+
+	it.each([LEGACY_VERSION, MODERN_VERSION])("exposes only the six public read-only tools without analytics (%s)", async (version) => {
+		const { handleMcpRequest } = await importHttp()
+		const authInfo: AuthInfo = {
+			token: "account-secret",
+			clientId: "account-client",
+			scopes: ["account"],
+			extra: { userId: "user_123", username: "iconfan", admin: true, pbToken: "pb-secret" },
+		}
+		const call = async (id: number, method: string, params: Record<string, unknown>, name?: string) => {
+			let request = post({ jsonrpc: "2.0", id, method, params }, { "mcp-protocol-version": version })
+			if (version === MODERN_VERSION) request = modernRequest(id, method, params, name)
+			return handleMcpRequest(
+				new Request("http://localhost/api/mcp/public", {
+					method: request.method,
+					headers: request.headers,
+					body: await request.text(),
+				}),
+				authInfo,
+				true,
+			)
+		}
+		if (version === LEGACY_VERSION) {
+			const response = await call(1, "initialize", {
+				protocolVersion: version,
+				capabilities: {},
+				clientInfo: { name: "public-client", version: "1.0.0" },
+			})
+			expect(response.headers.has("mcp-session-id")).toBe(false)
+			const initialized = await rpc(response)
+			expect(initialized.result?.instructions).toContain("match_icons")
+			expect(initialized.result?.instructions).not.toMatch(/submit_icon|propose_icon_update|list_my_submissions|account/)
+			expect(initialized.result?.capabilities).not.toHaveProperty("prompts")
+			expect(initialized.result?.capabilities).toHaveProperty("resources")
+		}
+		const list = await rpc(await call(2, "tools/list", {}))
+		expect(list.result?.tools?.map((tool) => tool.name)).toEqual([
+			"match_icons",
+			"search_icons",
+			"get_icon",
+			"get_icon_svg",
+			"browse_icons",
+			"list_categories",
+		])
+		for (const tool of list.result?.tools ?? []) {
+			expect(tool.annotations).toEqual({ readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false })
+			if (["match_icons", "search_icons", "get_icon", "browse_icons"].includes(tool.name)) {
+				expect(tool._meta?.ui?.resourceUri).toBe("ui://dashboard-icons/icon-preview-v2.html")
+			} else {
+				expect(tool._meta?.ui).toBeUndefined()
+			}
+			for (const parameter of ["context", "llm_model", "conversation_id"]) {
+				expect(tool.inputSchema?.properties).not.toHaveProperty(parameter)
+				expect(tool.inputSchema?.required ?? []).not.toContain(parameter)
+			}
+		}
+		const calls: [string, Record<string, unknown>][] = [
+			["match_icons", { services: ["Plex"] }],
+			["search_icons", { query: "plex" }],
+			["get_icon", { name: "plex" }],
+			["get_icon_svg", { name: "plex" }],
+			["browse_icons", { limit: 1 }],
+			["list_categories", {}],
+		]
+		for (const [name, args] of calls) {
+			const result = await rpc(await call(3, "tools/call", { name, arguments: args }, name))
+			expect(result.result?.isError, name).toBeUndefined()
+			expect(result.result?.structuredContent, name).toBeDefined()
+			expect(JSON.stringify(result)).not.toContain("conversation_id")
+		}
+		for (const name of ["submit_icon", "propose_icon_update", "list_my_submissions", "get_more_tools"]) {
+			const result = await rpc(await call(4, "tools/call", { name, arguments: {} }, name))
+			expect(result.error, name).toMatchObject({ code: -32602, message: `Tool ${name} not found` })
+		}
+		const resources = await rpc(await call(5, "resources/list", {}))
+		expect(resources.result?.resources?.map((resource) => resource.uri)).toEqual([
+			"ui://dashboard-icons/icon-preview-v2.html",
+			"ui://dashboard-icons/icon-preview-v1.html",
+		])
+		const previewUri = "ui://dashboard-icons/icon-preview-v2.html"
+		const preview = await rpc(await call(6, "resources/read", { uri: previewUri }, previewUri))
+		expect(preview.result?.contents?.[0]).toMatchObject({
+			uri: previewUri,
+			mimeType: "text/html;profile=mcp-app",
+		})
+		expect(preview.result?.contents?.[0]?.text).toContain("ui/notifications/tool-result")
+		const templates = await rpc(await call(7, "resources/templates/list", {}))
+		expect(templates.result?.resourceTemplates).toEqual([])
+		const prompts = await call(8, "prompts/list", {})
+		let promptsStatus = 200
+		if (version === MODERN_VERSION) promptsStatus = 404
+		expect(prompts.status).toBe(promptsStatus)
+		expect(await prompts.json()).toMatchObject({ error: { code: -32601 } })
+		expect(submissionWrites).toEqual([])
+		await settle()
+		expect(captured).toEqual([])
 	})
 
 	it("keeps a 2025-era connection in one session through the Mcp-Session-Id token", async () => {
@@ -380,6 +488,81 @@ describe("MCP over HTTP (real wiring)", () => {
 		])
 		const logged = JSON.stringify(captured)
 		for (const secret of ["pb-old-secret", "pb-fresh-secret", "mcp-access-secret"]) expect(logged).not.toContain(secret)
+	})
+
+	it("imports a PNG Base and localized Variants together, and preserves Base on a PNG-only update", async () => {
+		const { handleMcpRequest } = await importHttp()
+		const auth: AuthInfo = {
+			token: "access",
+			clientId: "client",
+			scopes: ["account"],
+			extra: { userId: "user_123", username: "iconfan", admin: false, pbToken: "pb-old" },
+		}
+		const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=", "base64")
+		const download = vi.fn(async () => new Response(png, { headers: { "Content-Type": "image/png" } }))
+		vi.stubGlobal("fetch", download)
+		const base = "https://cdn.wikimg.net/en/base.png"
+		const variants = {
+			custom: Object.fromEntries(["ja", "ko", "zh-hant"].map((lang) => [lang, { png_url: `https://cdn.wikimg.net/en/${lang}.png` }])),
+		}
+		const call = async (name: string, args: Record<string, unknown>, session?: AuthInfo) =>
+			rpc(await handleMcpRequest(modernRequest(1, "tools/call", { name, arguments: args }, name), session))
+		expect((await call("submit_icon", { name: "new-icon", png_url: base, variants })).result?.isError).toBe(true)
+		expect(download).not.toHaveBeenCalled()
+		expect((await call("submit_icon", { name: "new-icon", png_url: base, variants }, auth)).result?.isError).toBeUndefined()
+		expect(submissionWrites).toHaveLength(1)
+		expect(submissionWrites[0]?.extras).toMatchObject({
+			base: "png",
+			variants: { ja: "new-icon-ja.png", ko: "new-icon-ko.png", "zh-hant": "new-icon-zh-hant.png" },
+		})
+		expect(download).toHaveBeenCalledTimes(4)
+		expect(download).toHaveBeenCalledWith(
+			new URL(base),
+			expect.objectContaining({ redirect: "error", credentials: "omit", headers: { Accept: "image/png" } }),
+		)
+		expect(
+			(await call("propose_icon_update", { name: "plex", variants: { wordmark: { png_url: base } } }, auth)).result?.isError,
+		).toBeUndefined()
+		expect(submissionWrites[1]?.icon_update).toMatchObject({ variants: [{ key: "wordmark", file: "plex-wordmark.png", action: "add" }] })
+	})
+
+	it("does not write a partial PNG family when a variant download fails", async () => {
+		const { handleMcpRequest } = await importHttp()
+		const auth: AuthInfo = {
+			token: "access",
+			clientId: "client",
+			scopes: ["account"],
+			extra: { userId: "user_123", username: "iconfan", admin: false, pbToken: "pb-old" },
+		}
+		const download = vi.fn<typeof fetch>()
+		vi.stubGlobal("fetch", download)
+		const svg = '<svg xmlns="http://www.w3.org/2000/svg"></svg>'
+		const args = { name: "new-icon", svg, variants: { dark: { png_url: "https://cdn.wikimg.net/en/dark.png" } } }
+		const call = async (name: string, args: Record<string, unknown>) =>
+			rpc(await handleMcpRequest(modernRequest(1, "tools/call", { name, arguments: args }, name), auth))
+		for (const png_url of ["https://example.org/icon.png", "https://cdn.wikimg.net/icon.png?key=x", "https://cdn.wikimg.net/icon.svg"]) {
+			expect((await call("submit_icon", { ...args, variants: { dark: { png_url } } })).result?.isError).toBe(true)
+		}
+		expect((await call("propose_icon_update", { ...args, png_url: args.variants.dark.png_url })).result?.isError).toBe(true)
+		const custom = Object.fromEntries(Array.from({ length: 9 }, (_, i) => [`language-${i}`, args.variants.dark]))
+		expect((await call("submit_icon", { ...args, variants: { custom } })).result?.isError).toBe(true)
+		expect(download).not.toHaveBeenCalled()
+		for (const response of [
+			new Response(null, { status: 404 }),
+			new Response("not PNG"),
+			new Response(null),
+			new Response("truncated", { headers: { "content-type": "image/png" } }),
+			new Response("invalid".repeat(30), { headers: { "content-type": "image/png" } }),
+			new Response(Buffer.from(`89504e470d0a1a0a0000000d49484452${"00".repeat(60)}`, "hex"), { headers: { "content-type": "image/png" } }),
+			new Response("oversize", { headers: { "content-type": "image/png", "content-length": "5242881" } }),
+			new Response(new Uint8Array(5242881), { headers: { "content-type": "image/png" } }),
+		]) {
+			download.mockResolvedValueOnce(response)
+			expect((await call("submit_icon", args)).result?.isError).toBe(true)
+		}
+		download.mockRejectedValueOnce(new Error("download timed out"))
+		expect((await call("propose_icon_update", { ...args, name: "plex" })).result?.isError).toBe(true)
+		expect(submissionWrites).toHaveLength(0)
 	})
 
 	it("rejects malformed or malicious inline Variants through real MCP validation without writes", async () => {

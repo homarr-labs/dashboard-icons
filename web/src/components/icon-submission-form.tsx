@@ -25,23 +25,33 @@ import { useEffect, useState } from "react"
 import { useDropzone } from "react-dropzone"
 import { toast } from "sonner"
 import { IconSubmissionGuidelines } from "@/components/icon-submission-guidelines"
-import { AuroraText } from "@/components/magicui/aurora-text"
 import { InteractiveHoverButton } from "@/components/magicui/interactive-hover-button"
 import { MagicCard } from "@/components/magicui/magic-card"
 import { NumberTicker } from "@/components/magicui/number-ticker"
 import { EditIconPicker } from "@/components/submission/edit-icon-picker"
+import { IconUpdateEditor } from "@/components/submission/icon-update-editor"
 import { SubmissionCard } from "@/components/submission/submission-card"
 import { AssetPreview, SubmissionPreview } from "@/components/submission/submission-preview"
-import { AURORA_COLORS, PANEL_CLASS, SectionHeading, TONES } from "@/components/submission/submission-ui"
+import { PANEL_CLASS, SectionHeading, TONES } from "@/components/submission/submission-ui"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { BorderBeam } from "@/components/ui/border-beam"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Progress } from "@/components/ui/progress"
+import { UnoptimizedImage } from "@/components/unoptimized-image"
 import { useSubmissionDrafts } from "@/hooks/use-submission-drafts"
-import { isEmptyDraft, moveDraftAssets, newSubmissionDraft, sameProductSuggestion } from "@/lib/submission-drafts"
+import {
+	draftInput,
+	draftUpdateAssetError,
+	isEmptyDraft,
+	moveDraftAssets,
+	newSubmissionDraft,
+	type SubmissionDraft,
+	sameProductSuggestion,
+} from "@/lib/submission-drafts"
 import { MAX_SEND_ASSET_BYTES, MAX_SUBMISSIONS_PER_SEND } from "@/lib/submission-limits"
+import type { SubmissionInput } from "@/lib/submission-service"
 import { cn } from "@/lib/utils"
 
 export { IconSubmissionContent } from "@/components/legacy-icon-submission-form"
@@ -63,12 +73,16 @@ interface ModeOption {
 	tone: keyof typeof MODE_STYLE
 }
 
+type DraftUpdate = { draft: SubmissionDraft; assets: SubmissionInput["assets"] }
+
 export function IconSubmissionForm() {
 	const form = useSubmissionDrafts()
 	const [mode, setMode] = useState<"submit" | "edit">("submit")
 	const [editSearch, setEditSearch] = useState("")
 	const [rejectedOnly, setRejectedOnly] = useState(false)
 	const [initialSubmissionId, setInitialSubmissionId] = useState("")
+	const [draftUpdate, setDraftUpdate] = useState<DraftUpdate | null>(null)
+	const [savingDraftUpdate, setSavingDraftUpdate] = useState(false)
 	useEffect(() => {
 		const params = new URLSearchParams(window.location.search)
 		const id = params.get("submission")
@@ -90,6 +104,33 @@ export function IconSubmissionForm() {
 		setInitialSubmissionId("")
 		setRejectedOnly(onlyRejected)
 		setMode("edit")
+	}
+	const removeDraft = (id: string) => {
+		form.setDrafts((items) => {
+			const remaining = items.filter((item) => item.id !== id)
+			if (remaining.length) return remaining
+			return [newSubmissionDraft()]
+		})
+		form.setSelected((selected) => {
+			if (selected === id) return null
+			return selected
+		})
+	}
+	const removeSentDraftAssets = (draft: SubmissionDraft, assets: SubmissionInput["assets"]) => {
+		const sentIds = new Set(draft.assets.filter(({ file, variant }) => assets[variant] === file).map(({ id }) => id))
+		if (!sentIds.size) return
+		form.setDrafts((items) => {
+			const remaining = items.flatMap((item) => {
+				if (item.id !== draft.id) return [item]
+				const unsentAssets = item.assets.filter(({ id }) => !sentIds.has(id))
+				const remainingDraft = { ...item, assets: unsentAssets }
+				// The slug identifies the target. Keep the draft if it still contains unsent work.
+				if (isEmptyDraft({ ...remainingDraft, name: "" })) return []
+				return [remainingDraft]
+			})
+			if (remaining.length) return remaining
+			return [newSubmissionDraft()]
+		})
 	}
 	let activeMode: ModeId | "" = mode
 	if (mode === "edit" && rejectedOnly) activeMode = "rejected"
@@ -138,7 +179,10 @@ export function IconSubmissionForm() {
 				<header className="mb-6 flex flex-col gap-4">
 					<div>
 						<h1 className="text-3xl font-bold">
-							Contribute to <AuroraText colors={AURORA_COLORS}>dashboard icons</AuroraText>
+							<span className="flex items-center gap-3">
+								<UnoptimizedImage src="/favicon.svg" alt="" width={36} height={36} priority className="size-9 shrink-0" />
+								Contribute to dashboard icons
+							</span>
 						</h1>
 						<p className="text-muted-foreground">
 							Add a brand-new icon or improve one that’s already in the collection. A maintainer reviews every Submission before it’s
@@ -147,17 +191,19 @@ export function IconSubmissionForm() {
 					</div>
 					<fieldset className="min-w-0">
 						<legend className="sr-only">What do you want to do?</legend>
-						<div className={cn("grid grid-cols-2 gap-2 sm:gap-3", modes.length > 2 && "lg:grid-cols-3")}>
+						<div className="grid gap-2 sm:auto-cols-fr sm:grid-flow-col sm:gap-3">
 							{modes.map(({ id, title, short, description, Icon, tone }) => {
 								const selected = activeMode === id
 								return (
 									<button
 										key={id}
 										type="button"
-										disabled={form.sending}
+										disabled={form.sending || savingDraftUpdate}
 										aria-pressed={selected}
 										onClick={() => {
+											if (draftUpdate && selected) return
 											form.setSent(null)
+											setDraftUpdate(null)
 											if (id === "rejected") {
 												edit("", true)
 												return
@@ -169,7 +215,6 @@ export function IconSubmissionForm() {
 											PANEL_CLASS,
 											"flex min-h-16 items-center gap-3 p-3 text-left transition-colors duration-200 sm:items-start sm:p-4",
 											MODE_STYLE[tone].hover,
-											id === "rejected" && "max-lg:col-span-2",
 											selected && MODE_STYLE[tone].selected,
 										)}
 									>
@@ -295,8 +340,22 @@ export function IconSubmissionForm() {
 						</InteractiveHoverButton>
 					</motion.section>
 				)}
+				{draftUpdate && (
+					<IconUpdateEditor
+						key={draftUpdate.draft.id}
+						selection={{ label: draftUpdate.draft.name, value: draftUpdate.draft.name, source: "collection" }}
+						initialAssets={draftUpdate.assets}
+						backLabel="Back to drafts"
+						onCancel={() => {
+							setDraftUpdate(null)
+							setMode("submit")
+						}}
+						onSavingChange={setSavingDraftUpdate}
+						onSaved={(assets) => removeSentDraftAssets(draftUpdate.draft, assets)}
+					/>
+				)}
 				{!form.sent && (
-					<div hidden={mode !== "edit"}>
+					<div hidden={mode !== "edit" || Boolean(draftUpdate)}>
 						<EditIconPicker
 							key={`${editSearch}-${rejectedOnly}-${initialSubmissionId}`}
 							names={form.catalog.data?.names ?? []}
@@ -351,6 +410,8 @@ export function IconSubmissionForm() {
 										const suggestionSlugs = new Set([...form.knownSlugs, ...(form.hints.data ?? []).map((item) => item.name)])
 										const suggestion = sameProductSuggestion(draft, form.drafts, suggestionSlugs)
 										const pending = form.hints.data?.filter((item) => item.name === draft.name) ?? []
+										const published = form.knownSlugs.has(draft.name)
+										const updateError = published && draftUpdateAssetError(draft, form.knownSlugs)
 										return (
 											<motion.div
 												key={draft.id}
@@ -364,7 +425,7 @@ export function IconSubmissionForm() {
 													draft={draft}
 													index={index + 1}
 													open={!collapsed && form.current?.id === draft.id}
-													error={form.cardErrors[draft.id]}
+													error={updateError || form.cardErrors[draft.id]}
 													customNames={form.catalog.data?.customVariantNames ?? []}
 													onSelect={() => {
 														setCollapsed(form.current?.id === draft.id && !collapsed)
@@ -372,13 +433,7 @@ export function IconSubmissionForm() {
 													}}
 													onChange={(patch) => form.update(draft.id, patch)}
 													onFiles={(files) => form.addFiles(files, draft.id)}
-													onRemove={() => {
-														form.setDrafts((items) => {
-															const next = items.filter((item) => item.id !== draft.id)
-															return next.length ? next : [newSubmissionDraft()]
-														})
-														form.setSelected(null)
-													}}
+													onRemove={() => removeDraft(draft.id)}
 													onPreview={() => {
 														form.setSelected(draft.id)
 														setPreviewOpen(true)
@@ -394,8 +449,17 @@ export function IconSubmissionForm() {
 														toast.success("Categories added to the other filled cards")
 													}}
 												>
-													{form.knownSlugs.has(draft.name) && (
-														<Button variant="outline" className="self-start" onClick={() => edit(draft.name)}>
+													{published && (
+														<Button
+															type="button"
+															variant="outline"
+															className="self-start"
+															disabled={Boolean(updateError)}
+															onClick={() => {
+																setDraftUpdate({ draft, assets: draftInput(draft).assets })
+																setMode("edit")
+															}}
+														>
 															<PencilLine aria-hidden />
 															Update {draft.name} instead
 														</Button>

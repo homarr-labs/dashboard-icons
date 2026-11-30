@@ -29,6 +29,27 @@ export const iconItemSchema = z.object({
 	preview_url: z.string().describe("Default CDN image URL, ready to use"),
 })
 
+const variantUrlsSchema = z.record(z.string(), z.string())
+
+export const iconUrlsSchema = z
+	.object({ svg: variantUrlsSchema.optional(), png: variantUrlsSchema.optional(), webp: variantUrlsSchema.optional() })
+	.describe(
+		"CDN URLs by format, then Variant: default (Base), light (light-coloured, for dark backgrounds), dark (for light backgrounds), wordmark, wordmark-light, wordmark-dark, and Custom variants by name such as '4k'. A key is absent only when the icon has no file for it; legacy icons can map light or dark to the same URL as default",
+	)
+
+export const iconLicenseSchema = z
+	.object({
+		name: z.string(),
+		url: z.string().nullable(),
+		attribution: z.string().nullable(),
+		source_url: z.string().nullable(),
+		guidelines_url: z.string().nullable(),
+		provider: z.string(),
+		provider_url: z.string(),
+	})
+	.nullable()
+	.describe("License and attribution to show for external icons; null for dashboardicons.com icons")
+
 export const iconHitSchema = iconItemSchema.extend({
 	score: z.number().describe("Relevance, higher is better"),
 	matched_variant: z
@@ -36,6 +57,7 @@ export const iconHitSchema = iconItemSchema.extend({
 			key: z.string().describe("Key of this Variant in get_icon urls, e.g. 'light', 'wordmark' or '4k'"),
 			label: z.string(),
 			stem: z.string().describe("File name without extension on the CDN"),
+			preview_url: z.string().optional().describe("CDN preview URL for the matched Variant when a file is available"),
 		})
 		.optional()
 		.describe("The Variant the query named, e.g. the Light variant for 'github white'; absent when the query matched the icon itself"),
