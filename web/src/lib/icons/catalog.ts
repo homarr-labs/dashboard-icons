@@ -37,6 +37,7 @@ import type {
 } from "@/lib/icons/types"
 import { buildIconUrl, getBaseIconFormat, type IconFormat, type IconTheme } from "@/lib/icons/urls"
 import { assertCatalogInputLength, MAX_NAME_LENGTH, MAX_QUERY_LENGTH } from "@/lib/icons/validate"
+import { resolveIconVariants, variantTerms } from "@/lib/icons/variants"
 import { formatIconName } from "@/lib/utils"
 import type { ExternalIcon, ExternalIconRecord, IconFile, IconRecord, NativeIconRecord } from "@/types/icons"
 
@@ -172,6 +173,18 @@ function exactMatches(snapshot: CatalogSnapshot, name: string): ResolvedEntry[] 
 	return matches
 }
 
+function compactVariantQuery(snapshot: CatalogSnapshot, key: string): string | undefined {
+	for (const { keys } of snapshot.indexes) {
+		for (let split = key.length - 1; split > 0; split--) {
+			const entry = keys.get(key.slice(0, split))
+			if (entry?.source !== "native") continue
+			const suffix = key.slice(split)
+			const term = variantTerms(entry).find(({ words }) => compactKey(words.join(" ")) === suffix)
+			if (term) return `${entry.name} ${term.words.join(" ")}`
+		}
+	}
+}
+
 function resolveEntry(snapshot: CatalogSnapshot, name: string): ResolvedEntry | null {
 	const matches = exactMatches(snapshot, name)
 	return matches.find(({ resolution }) => resolution.resolved_from === undefined) ?? matches[0] ?? null
@@ -234,8 +247,22 @@ function toItem(entry: IconRecord): CatalogItem {
 
 function toHit(entry: IconRecord, query: string): CatalogHit {
 	const hit: CatalogHit = { ...toItem(entry), score: Math.round(scoreIcon(entry, query) * 100) / 100 }
-	const matchedVariant = findMatchedVariant(entry, query)
-	if (matchedVariant) hit.matched_variant = matchedVariant
+	if (entry.source !== "native") return hit
+
+	let matchedVariant = findMatchedVariant(entry, query)
+	if (!matchedVariant) {
+		const queryKey = compactKey(query)
+		if (queryKey === compactKey(entry.name)) return hit
+		matchedVariant =
+			resolveIconVariants(entry.name, entry.data).find(({ key, stem }) => key !== "default" && compactKey(stem) === queryKey) ?? null
+	}
+	if (!matchedVariant) return hit
+
+	const { key, label, stem } = matchedVariant
+	hit.matched_variant = { key, label, stem }
+	const variant = getNativeIconVariants(entry.name, entry.data).find((candidate) => candidate.stem === stem)
+	const format = FORMATS.find((format) => variant?.formats.includes(format))
+	if (format) hit.matched_variant.preview_url = buildIconUrl(stem, format)
 	return hit
 }
 
@@ -393,7 +420,9 @@ export async function matchServices(
 			continue
 		}
 		if (!hits) {
-			hits = suggest(snapshot, service, MATCH_ALTERNATIVES + 1)
+			// Reconstruct word boundaries only for a known native Variant. Other queries keep their original spelling.
+			const query = compactVariantQuery(snapshot, key) ?? service
+			hits = suggest(snapshot, query, MATCH_ALTERNATIVES + 1)
 			fuzzy.set(key, hits)
 			await yieldToEventLoop()
 		}
