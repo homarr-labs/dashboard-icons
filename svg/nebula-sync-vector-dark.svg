@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1254" height="1254" viewBox="0 0 1254 1254" role="img" aria-labelledby="title">
+  <title id="title">Nebula Sync for dark backgrounds</title>
+  <defs>
+    <linearGradient id="green" x2=".79" y2="1">
+      <stop stop-color="#a0ff28"/><stop offset="1" stop-color="#27bf00"/>
+    </linearGradient>
+    <linearGradient id="vein" x2=".86" y2="1">
+      <stop stop-color="#4fd906"/><stop offset="1" stop-color="#007d05"/>
+    </linearGradient>
+    <linearGradient id="red">
+      <stop stop-color="#ff1324"/><stop offset=".62" stop-color="#ff2216"/><stop offset="1" stop-color="#ff4807"/>
+    </linearGradient>
+    <linearGradient id="shadow" x2=".2" y2="1">
+      <stop stop-color="#ff161a"/><stop offset="1" stop-color="#d30019"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1=".2" x2=".77" y2="1">
+      <stop stop-color="#40ffb0"/><stop offset=".52" stop-color="#09eee3"/><stop offset="1" stop-color="#128ee8"/>
+    </linearGradient>
+    <linearGradient id="leaf-edge" x2=".59" y2="1">
+      <stop stop-color="#d4ffef"/><stop offset=".5" stop-color="#64ffe9"/><stop offset="1" stop-color="#3197ff"/>
+    </linearGradient>
+    <linearGradient id="ghost" x1=".1" y1=".05" x2=".91" y2=".88">
+      <stop stop-color="#547bff"/><stop offset=".34" stop-color="#9755ff"/><stop offset=".52" stop-color="#ff74fb"/><stop offset=".76" stop-color="#5b5dff"/><stop offset="1" stop-color="#27f1ff"/>
+    </linearGradient>
+    <linearGradient id="ghost-edge" x1=".15" y1=".2" x2=".91" y2=".88">
+      <stop stop-color="#fff0ff"/><stop offset=".38" stop-color="#f895ff"/><stop offset=".68" stop-color="#926aff"/><stop offset="1" stop-color="#96fbff"/>
+    </linearGradient>
+    <linearGradient id="ghost-fold" x2=".94" y2=".75">
+      <stop stop-color="#3437ff"/><stop offset=".48" stop-color="#7431eb"/><stop offset="1" stop-color="#e344fa"/>
+    </linearGradient>
+    <linearGradient id="flow" gradientUnits="userSpaceOnUse" x1="392" y1="794" x2="867" y2="568">
+      <stop stop-color="#ff487d" stop-opacity="0"/><stop offset=".32" stop-color="#f670ff"/><stop offset=".66" stop-color="#73ebff"/><stop offset="1" stop-color="#565bff" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="filament" gradientUnits="userSpaceOnUse" x1="393" y1="795" x2="827" y2="615">
+      <stop stop-color="#ff4778" stop-opacity="0"/><stop offset=".32" stop-color="#fd75ff"/><stop offset=".61" stop-color="#fffaff"/><stop offset=".8" stop-color="#9ef6ff"/><stop offset="1" stop-color="#acdaff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="pink-cloud">
+      <stop stop-color="#ff92f8" stop-opacity=".86"/><stop offset="1" stop-color="#ea46ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blue-cloud">
+      <stop stop-color="#66fff6" stop-opacity=".85"/><stop offset="1" stop-color="#28dcff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="halo" x="-.3" y="-.3" width="1.6" height="1.6" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <filter id="cloud-texture" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="5" seed="19"/>
+      <feColorMatrix type="luminanceToAlpha"/>
+      <feComponentTransfer><feFuncA type="linear" slope="1.8" intercept="-.72"/></feComponentTransfer>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <pattern id="stars" width="127" height="143" patternUnits="userSpaceOnUse" patternTransform="rotate(19)">
+      <g fill="#fff">
+        <circle cx="12" cy="22" r="1.1" opacity=".55"/><circle cx="41" cy="10" r=".55" opacity=".5"/>
+        <circle cx="78" cy="39" r="1.3" opacity=".66"/><circle cx="106" cy="19" r=".8" opacity=".32"/>
+        <circle cx="18" cy="80" r=".65" opacity=".6"/><circle cx="51" cy="94" r=".8" opacity=".42"/>
+        <circle cx="93" cy="74" r=".5" opacity=".53"/><circle cx="113" cy="118" r="1.65" opacity=".8"/>
+        <circle cx="28" cy="124" r=".7" opacity=".42"/><circle cx="68" cy="131" r=".85" opacity=".68"/>
+        <circle cx="122" cy="59" r=".55" opacity=".45"/><circle cx="63" cy="59" r=".75" opacity=".6"/>
+      </g>
+    </pattern>
+    <path id="ghost-leaves" d="M942 294C795 280 741 226 737 97c104-8 211 45 205 197Zm9 0c4-69 64-127 148-113-5 63-48 110-148 113Z"/>
+    <path id="ghost-body" fill-rule="evenodd" d="M945 292c44-1 64 20 110 64 47 46 105 91 106 160 1 51-31 87-78 136-55 58-89 106-139 108-48 3-84-29-118-61-54-52-112-107-112-168 0-63 54-104 110-163 47-48 73-76 121-76ZM792 476c47 22 105 76 73 177 56-72 103-73 199-71-58-45-60-102-33-196-23 45-65 63-112 68-46 6-96 7-127 22Z"/>
+    <clipPath id="ghost-clip"><use href="#ghost-leaves"/><use href="#ghost-body" clip-rule="evenodd"/></clipPath>
+    <path id="flow-center" d="M391 778C531 842 591 735 677 688c54-29 106-29 176-12"/>
+    <path id="flow-top" d="M399 733C551 724 560 607 634 505c50-72 111-102 198-120"/>
+    <path id="flow-bottom" d="M447 816C572 909 644 828 737 776c44-25 111-37 172-19"/>
+  </defs>
+  <g id="pihole-emblem">
+    <path fill="url(#green)" d="M315 622C191 615 104 550 101 406q0-5 5-5c143-1 227 82 209 221Zm12 1c0-82 68-138 151-123q4 1 3 5c-11 87-50 120-154 118Z"/>
+    <path fill="url(#vein)" d="M302 621c-24-60-64-106-119-149 66 26 115 77 132 150Zm25 1c28-45 77-79 148-93-17 69-60 97-148 93Z"/>
+    <path fill="url(#shadow)" d="M314 620c49 0 71 18 105 54l79 80c64 65 65 151 1 218l-40 42-54-87c14-1 26-1 37-2-62-40-67-104-36-187ZM83 902c-15-55 18-102 92-90 60 21 89 75 76 137-7 33-17 49-26 69l15 64-105-105c-22-21-42-45-52-75Z"/>
+    <path fill="url(#red)" d="M83 902c-9-38 8-81 39-117l110-116c29-32 54-48 83-49 53-3 100 25 99 82-1 51-47 89-107 97-43 6-91 6-132 13-52 9-85 39-92 90Z"/>
+    <path fill="url(#red)" d="M536 822c24 50 7 108-36 152l-102 103c-33 33-56 46-87 45-37-1-63-18-81-41-20-32-10-62 9-87 51-64 106-70 177-69 66 3 128-24 120-103Z"/>
+  </g>
+  <g id="transfer-ribbons" fill="none">
+    <g stroke="url(#flow)" filter="url(#halo)" opacity=".86">
+      <use href="#flow-center" stroke-width="36"/><use href="#flow-top" stroke-width="13"/><use href="#flow-bottom" stroke-width="18"/>
+    </g>
+    <path fill="url(#flow)" opacity=".34" d="M398 779C532 823 604 685 702 644c62-26 111-27 164 24-68-20-131-5-187 27-99 55-155 147-281 84Z"/>
+    <path fill="url(#flow)" opacity=".25" d="M399 750C530 768 575 630 645 556c56-59 103-73 161-93-53 31-95 53-145 109-72 79-127 210-262 178Z"/>
+    <path fill="url(#flow)" opacity=".32" d="M454 814C592 903 674 791 754 765c62-19 108-20 157-8-56-4-128 11-171 36-82 46-174 107-286 21Z"/>
+    <use href="#flow-top" stroke="url(#flow)" stroke-width="1.7" opacity=".78"/>
+    <use href="#flow-center" stroke="url(#filament)" stroke-width="2.3"/>
+    <use href="#flow-bottom" stroke="url(#flow)" stroke-width="1.5" opacity=".8"/>
+    <path d="M425 802C553 873 618 757 708 721c63-25 105-22 153-5" stroke="url(#flow)" opacity=".6"/>
+    <g id="ribbon-stars" fill="#f5dfff">
+      <circle cx="485" cy="673" r="2.3"/><circle cx="519" cy="652" r="1"/><circle cx="570" cy="570" r="2.8"/>
+      <circle cx="591" cy="678" r="1.4"/><circle cx="633" cy="789" r="1.8"/><circle cx="648" cy="666" r="2.3"/>
+      <circle cx="663" cy="524" r="1.6"/><circle cx="715" cy="723" r="2.1"/><circle cx="774" cy="716" r="1.8"/>
+      <circle cx="743" cy="821" r="2.4" fill="#81f1ff"/>
+    </g>
+  </g>
+  <g id="nebula-emblem">
+    <g filter="url(#halo)" opacity=".63">
+      <use href="#ghost-body" fill="url(#ghost)" stroke="url(#ghost-edge)" stroke-width="7"/>
+      <use href="#ghost-leaves" fill="url(#leaf)" stroke="#35edec" stroke-width="4"/>
+    </g>
+    <use href="#ghost-body" fill="url(#ghost)"/>
+    <use href="#ghost-leaves" fill="url(#leaf)"/>
+    <g clip-path="url(#ghost-clip)">
+      <path fill="url(#ghost-fold)" d="M792 476c72 28 103 91 73 177-9 24-13 46-2 69-54-33-132-105-143-157-8-38 24-71 72-89Z"/>
+      <path fill="url(#ghost-fold)" opacity=".57" d="M1031 386c-29 104-22 152 33 196 41 3 74-23 94-59-2-50-57-102-127-137Z"/>
+      <path fill="#164ca5" opacity=".7" d="M942 294c-12-65-65-111-127-129 51 28 88 63 109 128Zm9 0c30-44 59-65 94-76-43 24-59 48-76 76Z"/>
+      <ellipse cx="965" cy="397" rx="115" ry="93" fill="url(#pink-cloud)"/>
+      <ellipse cx="862" cy="587" rx="68" ry="98" fill="url(#pink-cloud)"/>
+      <ellipse cx="1020" cy="674" rx="132" ry="64" fill="url(#blue-cloud)" transform="rotate(-36 1020 674)"/>
+      <ellipse cx="1103" cy="550" rx="76" ry="63" fill="url(#blue-cloud)"/>
+      <ellipse cx="833" cy="224" rx="112" ry="58" fill="url(#blue-cloud)"/>
+      <rect x="713" y="94" width="452" height="669" fill="#fff" filter="url(#cloud-texture)" opacity=".54"/>
+      <rect x="713" y="94" width="452" height="669" fill="url(#stars)"/>
+    </g>
+    <use href="#ghost-body" fill="none" stroke="url(#ghost-edge)" stroke-width="1.7"/>
+    <use href="#ghost-leaves" fill="none" stroke="url(#leaf-edge)" stroke-width="1.45"/>
+  </g>
+</svg>

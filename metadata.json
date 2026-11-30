@@ -53810,5 +53810,31 @@
                 "login": "jatinkrmalik"
             }
         }
+    },
+    "nebula-sync-vector": {
+        "base": "svg",
+        "aliases": [
+            "https://github.com/lovelaze/nebula-sync",
+            "nebula-sync",
+            "lovelaze"
+        ],
+        "categories": [
+            "automation",
+            "network",
+            "monitoring",
+            "tools",
+            "utility"
+        ],
+        "update": {
+            "timestamp": "2026-11-30T14:12:40.448Z",
+            "author": {
+                "id": 111227405,
+                "login": "bheyne666"
+            }
+        },
+        "colors": {
+            "light": "nebula-sync-vector-light",
+            "dark": "nebula-sync-vector-dark"
+        }
     }
 }
