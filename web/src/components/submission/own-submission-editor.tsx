@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Skeleton } from "@/components/ui/skeleton"
 import { pb, type Submission } from "@/lib/pb"
-import { addDraftFiles, type DraftAsset, draftInput, type SubmissionDraft } from "@/lib/submission-drafts"
+import { addDraftFiles, type DraftAsset, draftInput, duplicateDraftSlotError, type SubmissionDraft } from "@/lib/submission-drafts"
 import { prepareSubmission } from "@/lib/submission-service"
 import { resolveSubmissionAssets } from "@/lib/submission-variants"
 import { cn } from "@/lib/utils"
@@ -86,7 +86,7 @@ export function OwnSubmissionEditor({ id, customNames, onBack }: { id: string; c
 			<motion.section
 				initial={{ opacity: 0, y: 8 }}
 				animate={{ opacity: 1, y: 0 }}
-				className={cn(PANEL_CLASS, "mx-auto flex max-w-2xl flex-col gap-4 border-success/30 p-4 sm:p-6")}
+				className={cn(PANEL_CLASS, "flex flex-col gap-4 border-success/30 p-4 sm:p-6")}
 				aria-live="polite"
 			>
 				<div className="flex items-center gap-3">
@@ -120,7 +120,7 @@ export function OwnSubmissionEditor({ id, customNames, onBack }: { id: string; c
 		)
 	if (load.isPending || (!draft && !load.error))
 		return (
-			<div aria-busy="true" aria-live="polite" className={cn(PANEL_CLASS, "mx-auto flex max-w-3xl flex-col gap-4 p-5")}>
+			<div aria-busy="true" aria-live="polite" className={cn(PANEL_CLASS, "flex flex-col gap-4 p-5")}>
 				<p className="text-sm text-muted-foreground">Loading your Submission and all its files…</p>
 				<Skeleton className="h-20 w-full" />
 				<div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -132,7 +132,7 @@ export function OwnSubmissionEditor({ id, customNames, onBack }: { id: string; c
 		)
 	if (load.error || !record || !draft)
 		return (
-			<section className={cn(PANEL_CLASS, "mx-auto flex max-w-3xl flex-col gap-4 p-5")}>
+			<section className={cn(PANEL_CLASS, "flex flex-col gap-4 p-5")}>
 				<p role="alert" className="break-words text-sm">
 					{load.error?.message || "Your Submission could not be loaded."}
 				</p>
@@ -152,8 +152,8 @@ export function OwnSubmissionEditor({ id, customNames, onBack }: { id: string; c
 	let validation = ""
 	if (!prepared.ok) validation = prepared.error
 	if (draft.customVariantName) validation = "Choose a file for the Custom variant, or clear its name."
-	if (new Set(draft.assets.map((asset) => asset.variant)).size !== draft.assets.length)
-		validation = "Two files occupy the same Variant slot. Choose which file to keep."
+	const duplicate = duplicateDraftSlotError(draft)
+	if (duplicate) validation = duplicate
 	if (unassigned.length)
 		validation = `Assign a Variant to ${unassigned.length} unlabelled ${unassigned.length === 1 ? "file" : "files"} before saving. No files have been removed.`
 	const update = (patch: Partial<SubmissionDraft>) => {
