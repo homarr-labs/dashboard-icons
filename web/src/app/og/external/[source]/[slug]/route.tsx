@@ -1,10 +1,11 @@
-import { notFound } from "next/navigation"
+import { unstable_rethrow } from "next/navigation"
 import { ImageResponse } from "next/og"
-import { EXTERNAL_SOURCES, isExternalSourceId } from "@/constants"
-import { getTotalIcons } from "@/lib/api"
+import { EXTERNAL_SOURCES, type ExternalSourceId, isExternalSourceId } from "@/constants"
 import { resolveExternalIconUrl } from "@/lib/external-icon-urls"
 import { getExternalIconBySourceAndSlug } from "@/lib/external-icons"
+import { getMetadataSnapshot } from "@/lib/icons/service"
 import { rasterizeRemoteSvg } from "@/lib/rasterize-svg"
+import { cardError, cardHeaders, getIconCard, getIconCardCatalog, loadCardArtwork } from "../../../icon-card"
 
 export const contentType = "image/png"
 export const size = { width: 1200, height: 630 }
@@ -12,17 +13,19 @@ export const size = { width: 1200, height: 630 }
 export async function GET(_req: Request, { params }: { params: Promise<{ source: string; slug: string }> }) {
 	const { source, slug: rawSlug } = await params
 	if (!isExternalSourceId(source)) {
-		notFound()
+		return cardError(404)
 	}
 	const slug = rawSlug.replace(/\.png$/, "")
-	const icon = await getExternalIconBySourceAndSlug(source, slug)
+	return getIconCard(`${source}:${slug}`, () => renderIconCard(source, slug), rawSlug.endsWith(".png"))
+}
+
+async function renderIconCard(source: ExternalSourceId, slug: string) {
+	const icon = await getExternalIconBySourceAndSlug(source, slug, { throwOnError: true })
 	if (!icon) {
-		notFound()
+		return cardError(404)
 	}
 
 	const sourceConfig = EXTERNAL_SOURCES[icon.source]
-
-	const { totalIcons } = await getTotalIcons()
 	const formattedName = icon.external.name
 
 	// Build the icon URL: prefer the first available format.
@@ -33,16 +36,22 @@ export async function GET(_req: Request, { params }: { params: Promise<{ source:
 		previewUrl = resolveExternalIconUrl(icon.external, fmt)
 	}
 
-	let previewSrc: string | ArrayBuffer | undefined = previewUrl || undefined
-	let sourceIconSrc: string | ArrayBuffer | undefined = sourceConfig.icon
-	if (icon.external.source === "simpleicons") {
-		const [previewResult, sourceIconResult] = await Promise.allSettled([
-			previewUrl ? rasterizeRemoteSvg(previewUrl, 260) : Promise.resolve(undefined),
-			rasterizeRemoteSvg(sourceConfig.icon, 32),
-		])
-		previewSrc = previewResult.status === "fulfilled" ? previewResult.value : undefined
-		sourceIconSrc = sourceIconResult.status === "fulfilled" ? sourceIconResult.value : undefined
+	const simpleIcons = icon.external.source === "simpleicons"
+	const loadArtwork = (url: string, pixels: number) => {
+		if (!url) return
+		if (simpleIcons) {
+			return rasterizeRemoteSvg(url, pixels, undefined, AbortSignal.timeout(10_000)).catch((error) => {
+				unstable_rethrow(error)
+				return undefined
+			})
+		}
+		return loadCardArtwork(url)
 	}
+	const [{ totalIcons, fresh }, previewSrc, sourceIconSrc] = await Promise.all([
+		getMetadataSnapshot().then(getIconCardCatalog),
+		loadArtwork(previewUrl, 260),
+		loadArtwork(sourceConfig.icon, 32),
+	])
 
 	return new ImageResponse(
 		<div
@@ -261,11 +270,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ source:
 		</div>,
 		{
 			...size,
-			headers: {
-				"Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800",
-				"CDN-Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
-				"X-Robots-Tag": "noindex",
-			},
+			headers: cardHeaders(fresh && Boolean(sourceIconSrc) && (!previewUrl || Boolean(previewSrc))),
 		},
 	)
 }

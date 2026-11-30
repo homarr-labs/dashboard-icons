@@ -1,17 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
 const mockImageResponse = vi.fn()
-const mockNotFound = vi.fn()
 
-vi.mock("next/navigation", () => ({
-	notFound: () => {
-		mockNotFound()
-		throw new Error("NEXT_NOT_FOUND")
-	},
-}))
-
-class MockImageResponse {
+class MockImageResponse extends Response {
 	constructor(...args: unknown[]) {
+		super()
 		mockImageResponse(...args)
 	}
 }
@@ -21,7 +14,6 @@ vi.mock("next/og", () => ({
 }))
 
 const mockGetExternalIconBySourceAndSlug = vi.fn()
-const mockGetTotalIcons = vi.fn()
 const mockRasterizeRemoteSvg = vi.fn()
 
 const EXTERNAL_SOURCES_MOCK = {
@@ -47,12 +39,18 @@ const EXTERNAL_SOURCES_MOCK = {
 	},
 }
 
-vi.mock("@/lib/api", () => ({
-	getTotalIcons: (...args: unknown[]) => mockGetTotalIcons(...args),
+vi.mock("@/lib/icons/service", () => ({
+	getMetadataSnapshot: async () => ({ data: {} }),
+}))
+
+vi.mock("../icon-card", async (importOriginal) => ({
+	...(await importOriginal<typeof import("../icon-card")>()),
+	loadCardArtwork: async (url: string) => url,
 }))
 
 vi.mock("@/lib/external-icons", () => ({
 	getExternalIconBySourceAndSlug: (...args: unknown[]) => mockGetExternalIconBySourceAndSlug(...args),
+	getExternalIconsSnapshot: async () => ({ data: [], fresh: true }),
 }))
 
 vi.mock("@/lib/rasterize-svg", () => ({
@@ -100,7 +98,6 @@ function makeExternalIcon(slug: string, sourceId: string, formats: string[] = ["
 describe("OG external icon route handler", () => {
 	beforeEach(() => {
 		vi.clearAllMocks()
-		mockGetTotalIcons.mockResolvedValue({ totalIcons: 42 })
 		mockRasterizeRemoteSvg.mockResolvedValue(new ArrayBuffer(8))
 	})
 
@@ -138,21 +135,20 @@ describe("OG external icon route handler", () => {
 		const request = new Request("http://localhost/og/external/simpleicons/docker.png")
 		await GET(request, { params: Promise.resolve({ source: "simpleicons", slug: "docker.png" }) })
 
-		expect(mockGetExternalIconBySourceAndSlug).toHaveBeenCalledWith("simpleicons", "docker")
+		expect(mockGetExternalIconBySourceAndSlug).toHaveBeenCalledWith("simpleicons", "docker", { throwOnError: true })
 		expect(mockImageResponse).toHaveBeenCalled()
 	})
 
-	it("calls notFound for unknown external icons", async () => {
+	it("returns 404 for unknown external icons", async () => {
 		mockGetExternalIconBySourceAndSlug.mockResolvedValue(null)
 		mockImageResponse.mockClear()
 
 		const { GET } = await import("../external/[source]/[slug]/route")
 		const request = new Request("http://localhost/og/external/simpleicons/nonexistent")
-		await expect(GET(request, { params: Promise.resolve({ source: "simpleicons", slug: "nonexistent" }) })).rejects.toThrow(
-			"NEXT_NOT_FOUND",
-		)
+		await expect(GET(request, { params: Promise.resolve({ source: "simpleicons", slug: "nonexistent" }) })).resolves.toMatchObject({
+			status: 404,
+		})
 
-		expect(mockNotFound).toHaveBeenCalled()
 		expect(mockImageResponse).not.toHaveBeenCalled()
 	})
 
@@ -222,8 +218,18 @@ describe("OG external icon route handler", () => {
 			params: Promise.resolve({ source: "simpleicons", slug: "docker" }),
 		})
 
-		expect(mockRasterizeRemoteSvg).toHaveBeenCalledWith("https://cdn.simpleicons.org/docker/2496ED", 260)
-		expect(mockRasterizeRemoteSvg).not.toHaveBeenCalledWith(expect.stringContaining("{"), expect.anything())
+		expect(mockRasterizeRemoteSvg).toHaveBeenCalledWith(
+			"https://cdn.simpleicons.org/docker/2496ED",
+			260,
+			undefined,
+			expect.any(AbortSignal),
+		)
+		expect(mockRasterizeRemoteSvg).not.toHaveBeenCalledWith(
+			expect.stringContaining("{"),
+			expect.anything(),
+			undefined,
+			expect.any(AbortSignal),
+		)
 	})
 
 	it("handles icons with only non-standard formats", async () => {

@@ -1,0 +1,130 @@
+import "server-only"
+
+import { unstable_rethrow } from "next/navigation"
+import { getExternalIconsSnapshot } from "@/lib/external-icons"
+import type { getMetadataSnapshot } from "@/lib/icons/service"
+import { readBoundedBytes } from "@/lib/read-bounded-bytes"
+
+const MAX_CARDS = 128
+const MAX_CACHED_BYTES = 16 * 1024 * 1024
+const MAX_PENDING_CARDS = 32
+const CARD_TTL_MS = 15 * 60 * 1000
+const MAX_ARTWORK_BYTES = 8 * 1024 * 1024
+const CDN_CACHE_CONTROL = "public, max-age=86400, stale-while-revalidate=604800"
+const PUBLIC_CACHE_CONTROL = "public, s-maxage=86400, stale-while-revalidate=604800"
+
+type Card = { body: Blob; headers: Headers; status: number }
+type CachedCard = Card & { expiresAt: number }
+
+const cards = new Map<string, CachedCard>()
+const pending = new Map<string, Promise<Card>>()
+let cachedBytes = 0
+
+export function cardHeaders(complete: boolean) {
+	if (!complete) {
+		return { "Cache-Control": "no-store", "CDN-Cache-Control": "no-store", "X-Robots-Tag": "noindex" }
+	}
+	return {
+		"Cache-Control": PUBLIC_CACHE_CONTROL,
+		"CDN-Cache-Control": CDN_CACHE_CONTROL,
+		"X-Robots-Tag": "noindex",
+	}
+}
+
+export function cardError(status: number) {
+	return new Response(null, { status, headers: cardHeaders(false) })
+}
+
+function evictCard(key: string, card: CachedCard) {
+	cards.delete(key)
+	cachedBytes -= card.body.size
+}
+
+async function renderCard(key: string, render: () => Promise<Response>, store = true): Promise<Card> {
+	const response = await render()
+	const body = await response.blob()
+	const card = { body, headers: response.headers, status: response.status }
+	if (
+		!store ||
+		!response.ok ||
+		body.type !== "image/png" ||
+		response.headers.get("Cache-Control") !== PUBLIC_CACHE_CONTROL ||
+		body.size === 0 ||
+		body.size > MAX_CACHED_BYTES
+	) {
+		return card
+	}
+
+	cards.set(key, { ...card, expiresAt: Date.now() + CARD_TTL_MS })
+	cachedBytes += body.size
+	for (const [oldestKey, oldestCard] of cards) {
+		if (cards.size <= MAX_CARDS && cachedBytes <= MAX_CACHED_BYTES) break
+		evictCard(oldestKey, oldestCard)
+	}
+	return card
+}
+
+function cardResponse({ body, headers, status }: Card) {
+	return new Response(body.size ? body : null, { headers, status })
+}
+
+export async function getIconCard(key: string, render: () => Promise<Response>, pngAlias: boolean) {
+	try {
+		const response = await reuseIconCard(key, render)
+		// Keep the browser cache policy previously applied to successful .png URLs.
+		if (pngAlias && response.headers.get("Cache-Control") === PUBLIC_CACHE_CONTROL) {
+			response.headers.set("Cache-Control", CDN_CACHE_CONTROL)
+		}
+		return response
+	} catch (error) {
+		unstable_rethrow(error)
+		if (error instanceof Error) console.error("Failed to render an icon share image", error.message.slice(0, 200))
+		return cardError(503)
+	}
+}
+
+async function reuseIconCard(key: string, render: () => Promise<Response>) {
+	const cached = cards.get(key)
+	if (cached) {
+		evictCard(key, cached)
+		if (Date.now() < cached.expiresAt) {
+			cards.set(key, cached)
+			cachedBytes += cached.body.size
+			return cardResponse(cached)
+		}
+	}
+
+	const existing = pending.get(key)
+	if (existing) return cardResponse(await existing)
+	if (pending.size >= MAX_PENDING_CARDS) return cardResponse(await renderCard(key, render, false))
+
+	const rendering = renderCard(key, render).finally(() => pending.delete(key))
+	pending.set(key, rendering)
+	return cardResponse(await rendering)
+}
+
+export async function getIconCardCatalog(metadata: Awaited<ReturnType<typeof getMetadataSnapshot>>) {
+	const external = await getExternalIconsSnapshot()
+	return {
+		totalIcons: Object.keys(metadata.data).length + external.data.length,
+		fresh: metadata.retryAfter === undefined && external.fresh,
+	}
+}
+
+export async function loadCardArtwork(url: string) {
+	if (!url) return undefined
+	try {
+		const response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(10_000) })
+		if (!response.ok) return undefined
+		const bytes = await readBoundedBytes(response, MAX_ARTWORK_BYTES)
+		if (!bytes?.length) return undefined
+		const mime = response.headers.get("Content-Type")?.split(";")[0]
+		if (mime === "image/svg+xml" || mime === "application/svg+xml" || /\.svg(?:$|[?#])/.test(url)) {
+			return `data:image/svg+xml;base64,${Buffer.from(bytes.buffer).toString("base64")}`
+		}
+		return bytes.buffer
+	} catch (error) {
+		unstable_rethrow(error)
+		return undefined
+	}
+}

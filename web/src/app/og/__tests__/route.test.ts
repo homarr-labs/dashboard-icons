@@ -1,18 +1,11 @@
 import { describe, expect, it, vi } from "vitest"
 import nativeIcons from "../../../../../metadata.json"
 
-const mockNotFound = vi.fn()
 const mockImageResponse = vi.fn()
 
-vi.mock("next/navigation", () => ({
-	notFound: () => {
-		mockNotFound()
-		throw new Error("NEXT_NOT_FOUND")
-	},
-}))
-
-class MockImageResponse {
+class MockImageResponse extends Response {
 	constructor(...args: unknown[]) {
+		super()
 		mockImageResponse(...args)
 	}
 }
@@ -65,9 +58,17 @@ const mockIconsData: Record<string, unknown> = {
 	mealie: { name: "Mealie", categories: ["productivity"] },
 }
 
-vi.mock("@/lib/api", () => ({
-	getAllIcons: vi.fn(() => Promise.resolve(mockIconsData)),
-	getTotalIcons: vi.fn(() => Promise.resolve({ totalIcons: Object.keys(mockIconsData).length })),
+vi.mock("@/lib/icons/service", () => ({
+	getMetadataSnapshot: async () => ({ data: mockIconsData }),
+}))
+
+vi.mock("@/lib/external-icons", () => ({
+	getExternalIconsSnapshot: async () => ({ data: [], fresh: true }),
+}))
+
+vi.mock("../icon-card", async (importOriginal) => ({
+	...(await importOriginal<typeof import("../icon-card")>()),
+	loadCardArtwork: async (url: string) => url,
 }))
 
 vi.mock("@/constants", () => ({
@@ -130,34 +131,28 @@ describe("OG icon route handler", () => {
 
 	it("strips .png extension from icon param", async () => {
 		mockImageResponse.mockClear()
-		mockNotFound.mockClear()
 		const { GET } = await import("../[icon]/route")
 
 		const request = new Request("http://localhost/og/grafana.png")
 		await GET(request, { params: Promise.resolve({ icon: "grafana.png" }) })
 		expect(mockImageResponse).toHaveBeenCalled()
-		expect(mockNotFound).not.toHaveBeenCalled()
 	})
 
-	it("calls notFound for unknown icons", async () => {
+	it("returns 404 for unknown icons", async () => {
 		mockImageResponse.mockClear()
-		mockNotFound.mockClear()
 		const { GET } = await import("../[icon]/route")
 
 		const request = new Request("http://localhost/og/nonexistent-icon")
-		await expect(GET(request, { params: Promise.resolve({ icon: "nonexistent-icon" }) })).rejects.toThrow("NEXT_NOT_FOUND")
-		expect(mockNotFound).toHaveBeenCalled()
+		await expect(GET(request, { params: Promise.resolve({ icon: "nonexistent-icon" }) })).resolves.toMatchObject({ status: 404 })
 		expect(mockImageResponse).not.toHaveBeenCalled()
 	})
 
-	it("strips .png and calls notFound for unknown .png icons", async () => {
+	it("strips .png and returns 404 for unknown .png icons", async () => {
 		mockImageResponse.mockClear()
-		mockNotFound.mockClear()
 		const { GET } = await import("../[icon]/route")
 
 		const request = new Request("http://localhost/og/fake-icon.png")
-		await expect(GET(request, { params: Promise.resolve({ icon: "fake-icon.png" }) })).rejects.toThrow("NEXT_NOT_FOUND")
-		expect(mockNotFound).toHaveBeenCalled()
+		await expect(GET(request, { params: Promise.resolve({ icon: "fake-icon.png" }) })).resolves.toMatchObject({ status: 404 })
 	})
 
 	it("sets correct cache headers", async () => {
@@ -175,7 +170,6 @@ describe("OG icon route handler", () => {
 
 	it("handles all 25+ test icons without errors", async () => {
 		mockImageResponse.mockClear()
-		mockNotFound.mockClear()
 		const { GET } = await import("../[icon]/route")
 
 		let successCount = 0
@@ -187,7 +181,6 @@ describe("OG icon route handler", () => {
 
 		expect(successCount).toBe(validIcons.length)
 		expect(mockImageResponse).toHaveBeenCalledTimes(validIcons.length)
-		expect(mockNotFound).not.toHaveBeenCalled()
 	})
 
 	it("handles icons with dashes in name (e.g. nginx-proxy-manager)", async () => {

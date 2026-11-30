@@ -1,8 +1,8 @@
 import "server-only"
 
-export async function rasterizeRemoteSvg(url: string, size: number, fillColor?: string): Promise<ArrayBuffer> {
+export async function rasterizeRemoteSvg(url: string, size: number, fillColor?: string, signal?: AbortSignal): Promise<ArrayBuffer> {
 	const { default: sharp } = await import("sharp")
-	const response = await fetch(url)
+	const response = await fetch(url, { signal })
 	if (!response.ok) throw new Error(`Failed to fetch SVG (${response.status})`)
 
 	let svgInput: Buffer
