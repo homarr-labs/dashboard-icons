@@ -22,7 +22,7 @@ The ChatGPT plugin uses `https://dashboardicons.com/api/mcp/public` without auth
 
 ## Raycast
 
-The community [Dashboard Icons extension for Raycast](https://github.com/macx/raycast-dashboard-icons) searches the public MCP endpoint without an account or API key. Its planned website button links to the [Raycast Store listing](https://www.raycast.com/macx/dashboard-icons). The button remains in a separate draft PR until that listing is published.
+The community [Dashboard Icons extension for Raycast](https://github.com/macx/raycast-dashboard-icons) searches the public MCP endpoint without an account or API key. Install it from the [Raycast Store](https://www.raycast.com/macx/dashboard-icons).
 
 ## Claude Code
 
