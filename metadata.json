@@ -53836,5 +53836,20 @@
             "light": "nebula-sync-vector-light",
             "dark": "nebula-sync-vector-dark"
         }
+    },
+    "maubot": {
+        "base": "png",
+        "aliases": [],
+        "categories": [
+            "utility",
+            "social"
+        ],
+        "update": {
+            "timestamp": "2026-11-30T14:12:41.742Z",
+            "author": {
+                "id": 17237619,
+                "login": "bbman225"
+            }
+        }
     }
 }
