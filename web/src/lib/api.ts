@@ -2,11 +2,12 @@ import "server-only"
 
 import { unstable_cache } from "next/cache"
 import { unstable_rethrow } from "next/navigation"
+import { cache } from "react"
 import type { RelatedIcon } from "@/components/icon-details"
 import { ApiError } from "@/lib/errors"
 import * as iconService from "@/lib/icons/service"
 import { assertIconName, ValidationError } from "@/lib/icons/validate"
-import type { AuthorData, IconFile, IconWithName, NativeIconRecord } from "@/types/icons"
+import type { AuthorData, ExternalIconRecord, IconFile, IconWithName, NativeIconRecord } from "@/types/icons"
 
 const CACHE_TTL_SECONDS = 900
 const MAX_RELATED_ICONS = 16
@@ -231,25 +232,36 @@ export function computeRelatedIcons(currentIcon: string, currentCategories: stri
 		})
 }
 
-export async function getTotalIcons() {
+const nativeCountsBySnapshot = new WeakMap<IconFile, number>()
+const sourceCountsBySnapshot = new WeakMap<ExternalIconRecord[], Record<string, number>>()
+
+export const getTotalIcons = cache(async () => {
 	const { getExternalIcons } = await import("@/lib/external-icons")
 	const [iconsData, externalIcons] = await Promise.all([getAllIcons(), getExternalIcons()])
 
-	const nativeCount = Object.keys(iconsData).length
-	const externalCount = externalIcons.length
-	const sourceCounts: Record<string, number> = {}
-
-	for (const icon of externalIcons) {
-		sourceCounts[icon.source] = (sourceCounts[icon.source] ?? 0) + 1
+	let nativeCount = nativeCountsBySnapshot.get(iconsData)
+	if (nativeCount === undefined) {
+		nativeCount = Object.keys(iconsData).length
+		nativeCountsBySnapshot.set(iconsData, nativeCount)
 	}
 
+	let sourceCounts = sourceCountsBySnapshot.get(externalIcons)
+	if (!sourceCounts) {
+		sourceCounts = {}
+		for (const icon of externalIcons) {
+			sourceCounts[icon.source] = (sourceCounts[icon.source] ?? 0) + 1
+		}
+		sourceCountsBySnapshot.set(externalIcons, sourceCounts)
+	}
+
+	const externalCount = externalIcons.length
 	return {
 		totalIcons: nativeCount + externalCount,
 		nativeCount,
 		externalCount,
 		sourceCounts,
 	}
-}
+})
 
 export async function getRecentlyAddedIcons(limit = 8): Promise<IconWithName[]> {
 	return getCachedRecentlyAdded(limit)
