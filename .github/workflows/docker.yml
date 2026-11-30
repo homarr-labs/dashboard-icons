@@ -125,6 +125,13 @@ jobs:
           EXPECTED_REVISION: ${{ needs.build-images.outputs.revision }}
         run: node scripts/deploy-pocketbase.mjs --frontend
 
+      - name: Verify the public frontend release
+        id: verify_public_web
+        timeout-minutes: 4
+        env:
+          EXPECTED_WEB_RELEASE: ${{ needs.build-images.outputs.web_release }}
+        run: node scripts/verify-web-release.mjs
+
       # Notify IndexNow engines (Bing and others) of icon pages changed since the last deployment.
       - name: Ping IndexNow with changed icon pages
         continue-on-error: true
@@ -133,8 +140,15 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/ping-indexnow.mjs
 
+      - name: Report unverified public frontend
+        if: ${{ failure() && steps.verify_public_web.outcome == 'failure' }}
+        run: |
+          echo '::error::Frontend rollout completed, but the new release could not be verified through both public hostnames. Check public routing and caching.'
+          echo '### Public frontend release unverified' >> "$GITHUB_STEP_SUMMARY"
+          echo 'The backend schema was verified and the frontend rollout completed. Check the public routing and cache results above before retrying deployment.' >> "$GITHUB_STEP_SUMMARY"
+
       - name: Report incomplete deployment
-        if: ${{ failure() }}
+        if: ${{ failure() && steps.verify_public_web.outcome != 'failure' }}
         run: |
           echo '::error::Deployment incomplete. Check backend startup/schema verification before retrying the frontend rollout.'
           echo '### Deployment incomplete' >> "$GITHUB_STEP_SUMMARY"
