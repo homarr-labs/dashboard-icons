@@ -18,9 +18,67 @@
 	handle_path /pb/* {
 		reverse_proxy {$PB_UPSTREAM:127.0.0.1:8090}
 	}
+	@public_icon_document {
+		host dashboardicons.com
+		method GET
+		expression `
+			{uri}.matches('^/icons/([a-z0-9][a-z0-9-]*|directory/[1-9][0-9]*)$') &&
+			!({uri} in ['/icons/directory', '/icons/external'])
+		`
+		header Accept *text/html*
+		header X-Forwarded-Proto https
+		header !Authorization
+		header !Proxy-Authorization
+		header !Cf-Access-Jwt-Assertion
+		header !Cf-Access-Client-Id
+		header !Cf-Access-Client-Secret
+		header !Cookie
+		header !Range
+		header !If-Range
+		header !If-None-Match
+		header !If-Modified-Since
+		header !If-Match
+		header !If-Unmodified-Since
+		header !Cache-Control
+		header !Pragma
+		header !RSC
+		header !Next-Action
+		header !Next-Router-Prefetch
+		header !Next-Router-Segment-Prefetch
+		header !Next-Router-State-Tree
+		header !Next-Url
+		header !X-Middleware-Prefetch
+		header !X-Nextjs-Data
+		header !Purpose
+		header !Sec-Purpose
+	}
+	handle @public_icon_document {
+		reverse_proxy 127.0.0.1:3000 {
+			header_up X-Forwarded-For {client_ip}
+			header_down -X-Dashboard-Icons-HTML-Cache
+			@public_html {
+				status 200
+				header !Set-Cookie
+				header !Cdn-Cache-Control
+				header !Cloudflare-Cdn-Cache-Control
+				header !Surrogate-Control
+			}
+			handle_response @public_html {
+				# Require the complete values so extra cache directives or variants stay unmarked.
+				@shared_html expression `
+					{http.reverse_proxy.header.Content-Type} == 'text/html; charset=utf-8' &&
+					{http.reverse_proxy.header.Cache-Control} == 's-maxage=900, stale-while-revalidate=31535100' &&
+					{http.reverse_proxy.header.Vary} == 'rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding'
+				`
+				header @shared_html X-Dashboard-Icons-HTML-Cache public
+				copy_response
+			}
+		}
+	}
 	handle {
 		reverse_proxy 127.0.0.1:3000 {
 			header_up X-Forwarded-For {client_ip}
+			header_down -X-Dashboard-Icons-HTML-Cache
 		}
 	}
 }

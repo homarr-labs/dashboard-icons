@@ -1,0 +1,65 @@
+{
+  "phase": "http_request_cache_settings",
+  "rules": [
+    {
+      "ref": "bypass_icon_html_cache",
+      "description": "Bypass shared caching for icon documents by default",
+      "expression": "http.host eq \"dashboardicons.com\" and http.request.uri.path strict wildcard \"/icons/*\" and not (http.request.uri.path strict wildcard \"/icons/external/*\")",
+      "action": "set_cache_settings",
+      "action_parameters": {
+        "cache": false
+      }
+    },
+    {
+      "ref": "cache_public_icon_html",
+      "description": "Consider anonymous canonical icon documents for shared caching",
+      "expression": "http.host eq \"dashboardicons.com\" and ssl and http.request.method eq \"GET\" and ((http.request.uri.path strict wildcard \"/icons/*\" and not (http.request.uri.path strict wildcard \"/icons/*/*\")) or (http.request.uri.path strict wildcard \"/icons/directory/*\" and not (http.request.uri.path strict wildcard \"/icons/directory/*/*\"))) and not (http.request.uri.path in {\"/icons/\" \"/icons/external\" \"/icons/directory\" \"/icons/directory/\"}) and raw.http.request.uri eq http.request.uri.path and not (raw.http.request.uri contains \"%\") and not http.request.headers.truncated and http.cookie eq \"\" and any(http.request.headers[\"accept\"][*] contains \"text/html\") and not any(lower(http.request.headers.names[*])[*] in {\"authorization\" \"proxy-authorization\" \"cf-access-jwt-assertion\" \"cf-access-client-id\" \"cf-access-client-secret\" \"cookie\" \"range\" \"if-range\" \"if-none-match\" \"if-modified-since\" \"if-match\" \"if-unmodified-since\" \"cache-control\" \"pragma\" \"rsc\" \"next-action\" \"next-router-prefetch\" \"next-router-segment-prefetch\" \"next-router-state-tree\" \"next-url\" \"x-middleware-prefetch\" \"x-nextjs-data\" \"purpose\" \"sec-purpose\"})",
+      "action": "set_cache_settings",
+      "action_parameters": {
+        "cache": true,
+        "edge_ttl": {
+          "mode": "bypass_by_default",
+          "status_code_ttl": [
+            {
+              "status_code_range": {
+                "to": 199
+              },
+              "value": -1
+            },
+            {
+              "status_code_range": {
+                "from": 201
+              },
+              "value": -1
+            }
+          ]
+        },
+        "serve_stale": {
+          "disable_stale_while_updating": true
+        },
+        "vary": {
+          "default": {
+            "action": "bypass"
+          },
+          "headers": {
+            "accept-encoding": {
+              "action": "normalize"
+            },
+            "rsc": {
+              "action": "passthrough"
+            },
+            "next-router-state-tree": {
+              "action": "passthrough"
+            },
+            "next-router-prefetch": {
+              "action": "passthrough"
+            },
+            "next-router-segment-prefetch": {
+              "action": "passthrough"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
