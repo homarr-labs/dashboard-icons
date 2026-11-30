@@ -178,7 +178,7 @@ Submits a new Icon as the signed-in user. It becomes a pending community Submiss
 
 For an existing Icon, use `propose_icon_update`. Duplicate-name errors give the target `name` and, for a community Icon, its `submission_id`. Submission pauses if the native catalog cannot be checked for duplicates. A successful call returns `id`, `status`, `url` (the public submission page) and `dashboard_url`.
 
-Both write tools accept PNGs from direct HTTPS `.png` URLs on `upload.wikimedia.org`, `cdn.wikimg.net` and `raw.githubusercontent.com`. Pass one `png_url` for Base and, for example, `variants.custom.japanese: { "png_url": "…" }` for a localized Variant. URLs must not redirect or contain credentials, a query or a fragment. A signed-in call may import up to 8 PNGs, 5 MiB per file and 16 MiB combined. All files are downloaded before the Submission is written; if one fails, nothing is submitted. Local PNGs and other hosts still use the [website submission form](https://dashboardicons.com/submit). Inline SVGs cannot embed raster images.
+Both write tools accept PNGs from direct HTTPS `.png` URLs on `upload.wikimedia.org`, `cdn.wikimg.net` and `raw.githubusercontent.com`. Pass one `png_url` for Base and, for example, `variants.custom.japanese: { "png_url": "…" }` for a localized Variant. URLs must not redirect or contain credentials, a query or a fragment. A signed-in call may import up to 8 PNGs and 16 MiB combined. Each PNG may be up to 5 MiB, 16,777,216 pixels in total and 16,383 pixels on either side. A Submission is written only after every file downloads and validates successfully. Local PNGs and other hosts still use the [website submission form](https://dashboardicons.com/submit). Inline SVGs cannot embed raster images.
 
 #### `propose_icon_update`
 

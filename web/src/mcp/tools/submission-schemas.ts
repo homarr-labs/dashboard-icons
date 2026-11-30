@@ -15,7 +15,7 @@ const pngUrl = z
 	.url()
 	.max(2048)
 	.describe(
-		"Direct HTTPS .png URL on upload.wikimedia.org, cdn.wikimg.net or raw.githubusercontent.com. No redirects, credentials, query or fragment; 5 MiB per PNG, 8 PNGs and 16 MiB combined per Icon.",
+		"Direct HTTPS .png URL on upload.wikimedia.org, cdn.wikimg.net or raw.githubusercontent.com. No redirects, credentials, query or fragment. Up to 8 PNGs and 16 MiB combined per Icon. Each PNG may be up to 5 MiB, 16,777,216 pixels in total and 16,383 pixels on either side.",
 	)
 const artwork = z.union([svgSchema, z.strictObject({ png_url: pngUrl })])
 

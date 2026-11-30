@@ -495,7 +495,7 @@ describe("MCP over HTTP (real wiring)", () => {
 			scopes: ["account"],
 			extra: { userId: "user_123", username: "iconfan", admin: false, pbToken: "pb-old" },
 		}
-		const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a4FYAAAAASUVORK5CYII=", "base64")
+		const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=", "base64")
 		const download = vi.fn(async () => new Response(png, { headers: { "Content-Type": "image/png" } }))
 		vi.stubGlobal("fetch", download)
 		const base = "https://cdn.wikimg.net/en/base.png"

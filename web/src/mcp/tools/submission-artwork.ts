@@ -8,6 +8,8 @@ import type { submissionFields } from "@/mcp/tools/submission-schemas"
 const PNG_ORIGINS = new Set(["https://upload.wikimedia.org", "https://cdn.wikimg.net", "https://raw.githubusercontent.com"])
 const MAX_PNG_FILES = 8
 const MAX_PNG_BYTES = 16 * 1024 * 1024
+const MAX_PNG_PIXELS = 16 * 1024 * 1024
+const MAX_WEBP_DIMENSION = 16_383
 const PNG_HEADER = Buffer.from("89504e470d0a1a0a0000000d49484452", "hex")
 const PNG_END = Buffer.from("0000000049454e44ae426082", "hex")
 
@@ -47,8 +49,8 @@ export function prepareArtwork(name: string, svg: string | undefined, pngUrl: st
 			!PNG_ORIGINS.has(url.origin) ||
 			url.username ||
 			url.password ||
-			url.search ||
-			url.hash ||
+			url.href.includes("?") ||
+			url.href.includes("#") ||
 			!url.pathname.endsWith(".png")
 		)
 			return {
@@ -91,6 +93,19 @@ export async function resolveArtwork(name: string, files: Files): Promise<Result
 			const data = Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength)
 			if (data.length < 57 || !data.subarray(0, PNG_HEADER.length).equals(PNG_HEADER) || !data.subarray(-PNG_END.length).equals(PNG_END))
 				return { ok: false, error: `The ${label} file is not a complete PNG.` }
+			const width = data.readUInt32BE(PNG_HEADER.length)
+			const height = data.readUInt32BE(PNG_HEADER.length + 4)
+			if (!width || !height || width > MAX_WEBP_DIMENSION || height > MAX_WEBP_DIMENSION || width * height > MAX_PNG_PIXELS)
+				return {
+					ok: false,
+					error: `The ${label} PNG must have at most 16,777,216 pixels and at most 16,383 pixels on either side.`,
+				}
+			const { default: sharp } = await import("sharp")
+			try {
+				await sharp(data, { limitInputPixels: MAX_PNG_PIXELS, failOn: "warning" }).timeout({ seconds: 5 }).greyscale().raw().toBuffer()
+			} catch {
+				return { ok: false, error: `The ${label} file is not a readable PNG.` }
+			}
 			remaining -= bytes.byteLength
 			assets[key] = new File([bytes], `${name}${suffix}.png`, { type: "image/png" })
 		} catch {
