@@ -3,10 +3,10 @@
   "version": "0.2.0",
   "private": false,
   "scripts": {
-    "dev": "turbo run dev:backend dev:web --ui tui",
+    "dev": "turbo run dev:backend dev:web --single-package --cache-dir .turbo/cache --ui tui",
     "dev:backend": "cd backend && ./pocketbase serve",
     "dev:web": "next dev --turbopack --port 3005",
-    "build": "next build",
+    "build": "turbo run build:next --single-package --cache-dir .turbo/cache",
     "generate:icon-files": "node scripts/generate-icon-files.mjs && biome format --write src/lib/icons/native-icon-files.json",
     "generate:og": "tsx tools/generate-og-image.tsx",
     "start": "next start",
@@ -23,11 +23,12 @@
     "test:e2e:debug": "playwright test --debug",
     "test:e2e:chromium": "playwright test --project=chromium",
     "test:e2e:headed": "playwright test --headed",
-    "test:e2e:report": "playwright show-report"
+    "test:e2e:report": "playwright show-report",
+    "build:next": "next build"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
-    "@modelcontextprotocol/server": "^2.0.0",
+    "@modelcontextprotocol/server": "^2.3.0",
     "@posthog/mcp": "0.22.2",
     "@posthog/nextjs-config": "^1.9.68",
     "@radix-ui/react-accordion": "^1.2.12",
@@ -35,7 +36,7 @@
     "@radix-ui/react-aspect-ratio": "^1.1.8",
     "@radix-ui/react-avatar": "^1.1.11",
     "@radix-ui/react-checkbox": "^1.3.3",
-    "@radix-ui/react-collapsible": "^1.1.12",
+    "@radix-ui/react-collapsible": "^1.2.1",
     "@radix-ui/react-context-menu": "^2.2.16",
     "@radix-ui/react-dialog": "^1.1.15",
     "@radix-ui/react-dropdown-menu": "^2.1.16",
@@ -47,7 +48,7 @@
     "@radix-ui/react-progress": "^1.1.8",
     "@radix-ui/react-radio-group": "^1.3.8",
     "@radix-ui/react-scroll-area": "^1.2.10",
-    "@radix-ui/react-select": "^2.2.6",
+    "@radix-ui/react-select": "^2.4.1",
     "@radix-ui/react-separator": "^1.1.8",
     "@radix-ui/react-slider": "^1.3.6",
     "@radix-ui/react-slot": "^1.2.4",
@@ -72,10 +73,10 @@
     "input-otp": "^1.4.2",
     "lucide-react": "^0.553.0",
     "motion": "^12.38.0",
-    "next": "16.2.12",
+    "next": "16.4.6",
     "next-themes": "^0.4.6",
     "pocketbase": "^0.26.8",
-    "posthog-js": "^1.408.2",
+    "posthog-js": "^1.438.12",
     "posthog-node": "^5.32.1",
     "radix-ui": "^1.4.3",
     "react": "^19.2.5",
@@ -86,7 +87,7 @@
     "react-resizable-panels": "^4.13.3",
     "recharts": "^3.8.1",
     "server-only": "^0.0.1",
-    "sharp": "^0.35.3",
+    "sharp": "^0.35.5",
     "sonner": "^2.0.7",
     "tailwind-merge": "^3.5.0",
     "tailwindcss-motion": "^1.1.1",
@@ -111,34 +112,33 @@
     "tsx": "^4.23.1",
     "typescript": "^5.9.3",
     "vite": "^8.1.5",
-    "vitest": "^4.1.10"
+    "vitest": "^4.1.10",
+    "turbo": "2.11.10"
   },
   "engines": {
     "node": ">=22.22.0"
   },
-  "packageManager": "pnpm@10.18.2",
-  "pnpm": {
-    "overrides": {
-      "axios": "^1.19.0",
-      "brace-expansion": "^5.0.9",
-      "dompurify": "^3.4.12",
-      "esbuild": "^0.28.1",
-      "fast-uri": "^3.1.4",
-      "form-data": "^4.0.6",
-      "postcss": "^8.5.25",
-      "protobufjs": "^8.7.1",
-      "sharp": "^0.35.3",
-      "undici": "^8.9.0",
-      "vite": "8.1.5"
-    },
-    "onlyBuiltDependencies": [
-      "@biomejs/biome",
-      "@posthog/cli",
-      "@tailwindcss/oxide",
-      "core-js",
-      "esbuild",
-      "sharp",
-      "workerd"
-    ]
-  }
+  "packageManager": "bun@1.3.14",
+  "overrides": {
+    "axios": "^1.19.0",
+    "brace-expansion": "^5.0.9",
+    "dompurify": "^3.4.12",
+    "esbuild": "^0.28.1",
+    "fast-uri": "^3.1.4",
+    "form-data": "^4.0.6",
+    "postcss": "^8.5.25",
+    "protobufjs": "^8.7.1",
+    "sharp": "^0.35.5",
+    "undici": "^8.9.0",
+    "vite": "8.1.5"
+  },
+  "trustedDependencies": [
+    "@biomejs/biome",
+    "@posthog/cli",
+    "@tailwindcss/oxide",
+    "core-js",
+    "esbuild",
+    "sharp",
+    "workerd"
+  ]
 }
