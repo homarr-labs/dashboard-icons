@@ -40,12 +40,7 @@ export function IconsGrid({ filteredIcons, matchedAliases, matchedVariants }: Ic
  * Virtualized grid for displaying large lists of icons efficiently
  * Only renders visible rows for better performance with thousands of icons
  */
-export function VirtualizedIconsGrid({
-	filteredIcons,
-	matchedAliases,
-	matchedVariants,
-	onNavigate,
-}: IconsGridProps & { onNavigate: () => void }) {
+export function VirtualizedIconsGrid({ filteredIcons, matchedAliases, matchedVariants }: IconsGridProps) {
 	const [windowWidth, setWindowWidth] = useState(0)
 
 	useEffect(() => {
@@ -106,7 +101,6 @@ export function VirtualizedIconsGrid({
 									icon={icon}
 									matchedAlias={matchedAliases[icon.name]}
 									matchedVariant={matchedVariants?.get(icon)}
-									onNavigate={onNavigate}
 								/>
 							))}
 						</div>

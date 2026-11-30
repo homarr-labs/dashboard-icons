@@ -124,12 +124,22 @@ export function IconSearch({ icons }: IconSearchProps) {
 	}, [cancelPendingSearch, searchParams])
 
 	useEffect(() => {
+		const cancelSearchForNavigation = () => {
+			if (pendingSearchRef.current === null) return
+			cancelPendingSearch()
+			setQueryDraft(null)
+		}
 		const restoreSearch = () => {
 			cancelPendingSearch()
 			setQueryDraft(new URLSearchParams(window.location.search).get("q") ?? "")
 		}
+		// A history write during a route transition can supersede that transition.
+		window.addEventListener("dashboard-icons:navigation-start", cancelSearchForNavigation)
 		window.addEventListener("popstate", restoreSearch)
-		return () => window.removeEventListener("popstate", restoreSearch)
+		return () => {
+			window.removeEventListener("dashboard-icons:navigation-start", cancelSearchForNavigation)
+			window.removeEventListener("popstate", restoreSearch)
+		}
 	}, [cancelPendingSearch])
 
 	// Find matched aliases for display purposes
@@ -463,12 +473,7 @@ export function IconSearch({ icons }: IconSearchProps) {
 					)}
 				</div>
 			) : (
-				<VirtualizedIconsGrid
-					filteredIcons={filteredIcons}
-					matchedAliases={matchedAliases}
-					matchedVariants={matchedVariants}
-					onNavigate={cancelPendingSearch}
-				/>
+				<VirtualizedIconsGrid filteredIcons={filteredIcons} matchedAliases={matchedAliases} matchedVariants={matchedVariants} />
 			)}
 		</>
 	)
