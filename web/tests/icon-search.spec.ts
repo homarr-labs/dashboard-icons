@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test"
-import { COMPACT_SEARCH_CATALOG_URL, encodeSearchCatalog } from "../src/lib/icons/search-catalog-codec"
+import { COMPACT_SEARCH_CATALOG_URL, encodeSearchCatalog } from "../src/lib/icon-search-catalog-codec"
 
 test.beforeEach(async ({ page }) => {
 	await page.addInitScript(() => localStorage.setItem("licenseNoticeDismissed", "true"))

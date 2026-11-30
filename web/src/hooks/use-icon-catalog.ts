@@ -1,7 +1,7 @@
 "use client"
 
 import { useQuery } from "@tanstack/react-query"
-import { COMPACT_SEARCH_CATALOG_URL, decodeSearchCatalog } from "@/lib/icons/search-catalog-codec"
+import { COMPACT_SEARCH_CATALOG_URL, decodeSearchCatalog } from "@/lib/icon-search-catalog-codec"
 import type { IconSearchEntry } from "@/types/icons"
 
 const ICON_CATALOG_QUERY_KEY = ["icon-catalog"] as const

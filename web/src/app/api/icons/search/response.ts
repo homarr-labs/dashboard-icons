@@ -2,8 +2,8 @@ import "server-only"
 
 import { createHash } from "node:crypto"
 import { getExternalIconsSnapshot } from "@/lib/external-icons"
+import { encodeSearchCatalog, type SearchCatalogEntry } from "@/lib/icon-search-catalog-codec"
 import { getNativeIconPreviewFormats } from "@/lib/icons/files"
-import { encodeSearchCatalog, type SearchCatalogEntry } from "@/lib/icons/search-catalog-codec"
 import { getMetadataSnapshot } from "@/lib/icons/service"
 import type { ExternalIconRecord, IconFile, IconRecord } from "@/types/icons"
 
