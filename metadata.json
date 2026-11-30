@@ -53937,5 +53937,17 @@
                 "name": "thegaffer"
             }
         }
+    },
+    "vnc": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [],
+        "update": {
+            "timestamp": "2026-11-30T14:12:54.928Z",
+            "author": {
+                "id": 23116660,
+                "login": "jeroen-verstraete"
+            }
+        }
     }
 }
