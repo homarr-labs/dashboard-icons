@@ -21,8 +21,8 @@ const filters = {
 	compactSearch: 'clientRequestPath: "/api/icons/search/compact-v1"',
 	shareCards: 'clientRequestPath_like: "/og/%"',
 	staticAssets: 'clientRequestPath_like: "/_next/static/%"',
-	optimizedImages: 'clientRequestPath: "/_next/image"',
-	health: 'clientRequestPath: "/api/health"',
+	singleSegmentIcons: 'clientRequestPath_like: "/icons/%", clientRequestPath_notlike: "/icons/%/%", clientRequestPath_notin: ["/icons/", "/icons/directory", "/icons/external"]',
+	directoryPages: 'clientRequestPath_like: "/icons/directory/%"',
 }
 const limit = 1000
 const groups = Object.entries(filters).map(([label, filter]) => `
