@@ -6324,19 +6324,19 @@
         }
     },
     "redis": {
-        "base": "svg",
         "aliases": [
             "In-Memory Database"
         ],
+        "base": "svg",
         "categories": [
             "Databases",
             "Developer-Tools"
         ],
         "update": {
-            "timestamp": "2023-04-13T13:56:18Z",
+            "timestamp": "2026-11-30T14:12:55.633Z",
             "author": {
-                "id": 71191962,
-                "name": "walkxcode"
+                "id": 133605895,
+                "login": "junkerderprovinz"
             }
         }
     },
