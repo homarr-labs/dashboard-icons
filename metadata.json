@@ -62,15 +62,18 @@
         }
     },
     "docker": {
-        "base": "svg",
         "aliases": [],
+        "base": "svg",
         "categories": [],
         "update": {
-            "timestamp": "2022-08-16T17:22:56Z",
+            "timestamp": "2026-11-23T14:53:41.193Z",
             "author": {
-                "id": 71191962,
-                "name": "walkxcode"
+                "id": 18125347,
+                "login": "mpatfield"
             }
+        },
+        "colors": {
+            "light": "docker-light"
         }
     },
     "ceph": {
@@ -5298,11 +5301,11 @@
         }
     },
     "termix": {
-        "base": "svg",
         "aliases": [],
+        "base": "png",
         "categories": [],
         "update": {
-            "timestamp": "2026-07-28T09:51:35.921Z",
+            "timestamp": "2026-11-23T14:52:54.943Z",
             "author": {
                 "id": 97117269,
                 "login": "marcio-af-oliveira"
@@ -8891,17 +8894,28 @@
         }
     },
     "tracearr": {
-        "base": "svg",
         "aliases": [],
+        "base": "svg",
         "categories": [
-            "Media"
+            "Media",
+            "monitoring",
+            "media"
         ],
         "update": {
-            "timestamp": "2025-12-20T17:58:49.047941",
+            "timestamp": "2026-11-23T14:53:13.799Z",
             "author": {
-                "id": 10216384,
-                "login": "memesalot"
+                "id": 21372032,
+                "login": "connorgallopo"
             }
+        },
+        "colors": {
+            "light": "tracearr-light",
+            "dark": "tracearr-dark"
+        },
+        "wordmark": {
+            "default": "tracearr-wordmark",
+            "light": "tracearr-wordmark-light",
+            "dark": "tracearr-wordmark-dark"
         }
     },
     "photostructure": {
@@ -15234,15 +15248,20 @@
         }
     },
     "instagram": {
-        "base": "svg",
         "aliases": [],
+        "base": "svg",
         "categories": [],
         "update": {
-            "timestamp": "2023-04-13T13:56:18Z",
+            "timestamp": "2026-11-06T13:31:34.297Z",
             "author": {
-                "id": 71191962,
-                "name": "walkxcode"
+                "id": 151365993,
+                "login": "fabianternis"
             }
+        },
+        "variants": {
+            "icon": "instagram-icon",
+            "old-wordmark-2016": "instagram-old-wordmark-2016",
+            "old-wordmark-2022": "instagram-old-wordmark-2022"
         }
     },
     "check-cle": {
@@ -15533,14 +15552,16 @@
         }
     },
     "whats-up-docker": {
+        "aliases": [
+            "WUD"
+        ],
         "base": "svg",
-        "aliases": [],
         "categories": [],
         "update": {
-            "timestamp": "2025-05-11T20:26:17.225235",
+            "timestamp": "2026-11-23T14:52:35.318Z",
             "author": {
-                "id": 72615568,
-                "login": "pat-gal"
+                "id": 49837342,
+                "login": "ajnart"
             }
         }
     },
@@ -16403,25 +16424,28 @@
         }
     },
     "posthog": {
-        "base": "svg",
         "aliases": [
             "product-analytics-tool",
             "user-analytics"
         ],
+        "base": "svg",
         "categories": [
             "Developer-Tools",
             "Monitoring-Tools"
         ],
+        "colors": {
+            "light": "posthog-light"
+        },
         "update": {
-            "timestamp": "2024-10-20T17:24:03Z",
+            "timestamp": "2026-11-23T14:53:00.860Z",
             "author": {
-                "id": 71191962,
-                "name": "walkxcode"
+                "id": 32079912,
+                "login": "rafaeelaudibert"
             }
         },
-        "colors": {
-            "dark": "posthog",
-            "light": "posthog-light"
+        "wordmark": {
+            "default": "posthog-wordmark",
+            "light": "posthog-wordmark-light"
         }
     },
     "stb-proxy": {
@@ -18416,15 +18440,19 @@
         }
     },
     "rspamd": {
-        "base": "png",
         "aliases": [],
+        "base": "png",
         "categories": [],
         "update": {
-            "timestamp": "2025-01-07T17:54:03Z",
+            "timestamp": "2026-11-08T19:00:59.689Z",
             "author": {
-                "id": 71191962,
-                "name": "walkxcode"
+                "id": 116463,
+                "login": "zoc"
             }
+        },
+        "colors": {
+            "light": "rspamd-light",
+            "dark": "rspamd-dark"
         }
     },
     "icecast": {
@@ -25047,20 +25075,24 @@
         }
     },
     "trakt": {
-        "base": "svg",
         "aliases": [
             "Media Tracking"
         ],
+        "base": "svg",
         "categories": [
             "Media-Servers",
             "Social-Media"
         ],
         "update": {
-            "timestamp": "2025-04-06T10:49:45.530344",
+            "timestamp": "2026-11-08T19:01:31.835Z",
             "author": {
-                "id": 63781622,
-                "login": "Meierschlumpf"
+                "id": 84112,
+                "login": "macx"
             }
+        },
+        "wordmark": {
+            "light": "trakt-wordmark-light",
+            "dark": "trakt-wordmark-dark"
         }
     },
     "akkoma": {
@@ -29428,14 +29460,14 @@
         }
     },
     "dozzle": {
-        "base": "svg",
         "aliases": [],
+        "base": "svg",
         "categories": [],
         "update": {
-            "timestamp": "2025-05-11T20:18:21.889835",
+            "timestamp": "2026-10-26T14:25:26.759Z",
             "author": {
-                "id": 150048001,
-                "login": "bheberling01"
+                "id": 131440214,
+                "login": "farmatenl"
             }
         }
     },
@@ -33456,17 +33488,17 @@
         }
     },
     "memos": {
-        "base": "svg",
         "aliases": [],
+        "base": "svg",
         "categories": [
             "tools",
             "utility"
         ],
         "update": {
-            "timestamp": "2026-02-19T09:14:09.665Z",
+            "timestamp": "2026-11-16T18:42:15.433Z",
             "author": {
-                "id": 12296574,
-                "login": "baragoon"
+                "id": 107719151,
+                "login": "skroggur"
             }
         }
     },
@@ -34320,15 +34352,29 @@
         }
     },
     "plane": {
-        "base": "svg",
         "aliases": [],
-        "categories": [],
+        "base": "svg",
+        "categories": [
+            "development",
+            "tools"
+        ],
         "update": {
-            "timestamp": "2024-10-20T17:24:03Z",
+            "timestamp": "2026-11-08T19:01:25.044Z",
             "author": {
-                "id": 71191962,
-                "name": "walkxcode"
+                "id": 17690438,
+                "login": "jrmann100"
             }
+        },
+        "colors": {
+            "light": "plane-light"
+        },
+        "wordmark": {
+            "default": "plane-wordmark",
+            "light": "plane-wordmark-light"
+        },
+        "variants": {
+            "wordmark-icon": "plane-wordmark-icon",
+            "wordmark-icon-light": "plane-wordmark-icon-light"
         }
     },
     "awtrix": {
@@ -37663,16 +37709,16 @@
         }
     },
     "journiv": {
-        "base": "png",
         "aliases": [],
+        "base": "svg",
         "categories": [
             "social"
         ],
         "update": {
-            "timestamp": "2026-02-10T18:42:03.236Z",
+            "timestamp": "2026-11-23T14:52:57.116Z",
             "author": {
-                "id": 7321259,
-                "login": "michaelkrieger"
+                "id": 17237619,
+                "login": "bbman225"
             }
         }
     },
@@ -47440,20 +47486,28 @@
         }
     },
     "mos": {
+        "aliases": [
+            "MOS"
+        ],
         "base": "png",
-        "aliases": [],
         "categories": [
             "media",
-            "cloud",
             "home-automation",
-            "network"
+            "network",
+            "storage",
+            "utility",
+            "tools"
         ],
         "update": {
-            "timestamp": "2026-08-22T21:39:38.818Z",
+            "timestamp": "2026-11-08T19:00:51.078Z",
             "author": {
-                "id": 157283395,
-                "login": "Baloe2000"
+                "id": 60364963,
+                "login": "J000K3R"
             }
+        },
+        "colors": {
+            "light": "mos-light",
+            "dark": "mos-dark"
         }
     },
     "docusign": {
@@ -50643,18 +50697,16 @@
         }
     },
     "monbooru": {
-        "base": "png",
         "aliases": [
-            "monbooru",
-            "monloader",
-            "monsender"
+            "monbooru"
         ],
+        "base": "png",
         "categories": [
             "media",
             "storage"
         ],
         "update": {
-            "timestamp": "2026-09-29T07:31:45.254Z",
+            "timestamp": "2026-11-08T19:00:58.011Z",
             "author": {
                 "id": "n3tv482bfxuazxy",
                 "name": "leqwin"
@@ -51341,11 +51393,11 @@
         }
     },
     "pdf": {
-        "base": "svg",
         "aliases": [],
+        "base": "svg",
         "categories": [],
         "update": {
-            "timestamp": "2026-10-11T09:28:21.625Z",
+            "timestamp": "2026-10-26T14:24:59.672Z",
             "author": {
                 "id": 99109793,
                 "login": "hodyhq"
@@ -51365,11 +51417,11 @@
         }
     },
     "ifc": {
-        "base": "svg",
         "aliases": [],
+        "base": "svg",
         "categories": [],
         "update": {
-            "timestamp": "2026-10-11T09:28:24.016Z",
+            "timestamp": "2026-10-26T14:24:57.853Z",
             "author": {
                 "id": 99109793,
                 "login": "hodyhq"
@@ -51437,11 +51489,11 @@
         }
     },
     "text-document": {
-        "base": "svg",
         "aliases": [],
+        "base": "svg",
         "categories": [],
         "update": {
-            "timestamp": "2026-10-11T09:28:31.218Z",
+            "timestamp": "2026-10-26T14:24:56.074Z",
             "author": {
                 "id": 99109793,
                 "login": "hodyhq"
@@ -51610,11 +51662,11 @@
         }
     },
     "exe": {
-        "base": "svg",
         "aliases": [],
+        "base": "svg",
         "categories": [],
         "update": {
-            "timestamp": "2026-10-13T18:07:24.287Z",
+            "timestamp": "2026-10-26T14:25:01.766Z",
             "author": {
                 "id": 99109793,
                 "login": "hodyhq"
@@ -51634,11 +51686,11 @@
         }
     },
     "msi": {
-        "base": "svg",
         "aliases": [],
+        "base": "svg",
         "categories": [],
         "update": {
-            "timestamp": "2026-10-13T18:07:28.345Z",
+            "timestamp": "2026-10-26T14:25:05.481Z",
             "author": {
                 "id": 99109793,
                 "login": "hodyhq"
@@ -51646,11 +51698,11 @@
         }
     },
     "bat-file": {
-        "base": "svg",
         "aliases": [],
+        "base": "svg",
         "categories": [],
         "update": {
-            "timestamp": "2026-10-13T18:07:29.321Z",
+            "timestamp": "2026-10-26T14:25:14.682Z",
             "author": {
                 "id": 99109793,
                 "login": "hodyhq"
@@ -51658,11 +51710,11 @@
         }
     },
     "txt": {
-        "base": "svg",
         "aliases": [],
+        "base": "svg",
         "categories": [],
         "update": {
-            "timestamp": "2026-10-13T18:07:30.199Z",
+            "timestamp": "2026-10-26T14:25:12.612Z",
             "author": {
                 "id": 99109793,
                 "login": "hodyhq"
@@ -51670,11 +51722,11 @@
         }
     },
     "md": {
-        "base": "svg",
         "aliases": [],
+        "base": "svg",
         "categories": [],
         "update": {
-            "timestamp": "2026-10-13T18:07:31.129Z",
+            "timestamp": "2026-10-26T14:25:03.685Z",
             "author": {
                 "id": 99109793,
                 "login": "hodyhq"
@@ -51682,11 +51734,11 @@
         }
     },
     "shp": {
-        "base": "svg",
         "aliases": [],
+        "base": "svg",
         "categories": [],
         "update": {
-            "timestamp": "2026-10-13T18:07:32.023Z",
+            "timestamp": "2026-10-26T14:25:10.835Z",
             "author": {
                 "id": 99109793,
                 "login": "hodyhq"
@@ -51694,11 +51746,11 @@
         }
     },
     "shell-file": {
-        "base": "svg",
         "aliases": [],
+        "base": "svg",
         "categories": [],
         "update": {
-            "timestamp": "2026-10-13T18:07:32.914Z",
+            "timestamp": "2026-10-26T14:25:09.055Z",
             "author": {
                 "id": 99109793,
                 "login": "hodyhq"
@@ -51706,11 +51758,11 @@
         }
     },
     "powershell-file": {
-        "base": "svg",
         "aliases": [],
+        "base": "svg",
         "categories": [],
         "update": {
-            "timestamp": "2026-10-13T18:07:33.763Z",
+            "timestamp": "2026-10-26T14:25:07.274Z",
             "author": {
                 "id": 99109793,
                 "login": "hodyhq"
@@ -51809,6 +51861,3389 @@
                 "id": "sowxli2ysgkofo9",
                 "name": "0xb0ec1d"
             }
+        }
+    },
+    "coffer": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [
+            "development",
+            "utility",
+            "tools",
+            "security"
+        ],
+        "update": {
+            "timestamp": "2026-10-20T06:34:49.669Z",
+            "author": {
+                "id": "6glggqigmdexolp",
+                "name": "caglary"
+            }
+        }
+    },
+    "v-corp-international": {
+        "base": "png",
+        "aliases": [],
+        "categories": [],
+        "update": {
+            "timestamp": "2026-10-20T06:34:51.748Z",
+            "author": {
+                "id": "3vxzgt6jp9fbwhk",
+                "name": "lissett"
+            }
+        }
+    },
+    "octop": {
+        "base": "png",
+        "aliases": [],
+        "categories": [],
+        "update": {
+            "timestamp": "2026-10-20T06:34:53.064Z",
+            "author": {
+                "id": 77008922,
+                "login": "tc2664"
+            }
+        }
+    },
+    "lucky": {
+        "base": "png",
+        "aliases": [],
+        "categories": [
+            "network"
+        ],
+        "update": {
+            "timestamp": "2026-10-20T06:35:01.780Z",
+            "author": {
+                "id": 77008922,
+                "login": "tc2664"
+            }
+        }
+    },
+    "xen": {
+        "base": "svg",
+        "aliases": [
+            "Xen Hypervisor"
+        ],
+        "categories": [
+            "cloud"
+        ],
+        "update": {
+            "timestamp": "2026-10-20T06:35:07.475Z",
+            "author": {
+                "id": "sowxli2ysgkofo9",
+                "name": "0xb0ec1d"
+            }
+        }
+    },
+    "factorio": {
+        "aliases": [],
+        "base": "png",
+        "categories": [
+            "gaming"
+        ],
+        "update": {
+            "timestamp": "2026-11-08T19:01:47.851Z",
+            "author": {
+                "id": 85635561,
+                "login": "LindholmLabs"
+            }
+        }
+    },
+    "forgegate": {
+        "base": "svg",
+        "aliases": [
+            "forge",
+            "idp"
+        ],
+        "categories": [
+            "utility",
+            "automation",
+            "monitoring"
+        ],
+        "update": {
+            "timestamp": "2026-10-20T06:35:10.339Z",
+            "author": {
+                "id": 50410476,
+                "login": "deogratias-saidi"
+            }
+        }
+    },
+    "apollo": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [
+            "network",
+            "media",
+            "utility",
+            "tools"
+        ],
+        "update": {
+            "timestamp": "2026-10-20T06:35:11.709Z",
+            "author": {
+                "id": 76976661,
+                "login": "BeyondTim"
+            }
+        }
+    },
+    "craft-suite": {
+        "base": "png",
+        "aliases": [],
+        "categories": [],
+        "update": {
+            "timestamp": "2026-10-20T06:35:13.202Z",
+            "author": {
+                "id": 185259594,
+                "login": "isanto1306"
+            }
+        }
+    },
+    "akvorado": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [
+            "utility",
+            "tools",
+            "monitoring"
+        ],
+        "update": {
+            "timestamp": "2026-10-20T06:35:14.679Z",
+            "author": {
+                "id": 67982018,
+                "login": "my2kta"
+            }
+        }
+    },
+    "pterodactyl-wings": {
+        "base": "png",
+        "aliases": [],
+        "categories": [
+            "database"
+        ],
+        "update": {
+            "timestamp": "2026-10-20T06:35:15.765Z",
+            "author": {
+                "id": 93878269,
+                "login": "hanialhusein"
+            }
+        }
+    },
+    "ammds": {
+        "base": "svg",
+        "aliases": [
+            "AMMDS-Docker"
+        ],
+        "categories": [
+            "tools",
+            "entertainment",
+            "storage"
+        ],
+        "update": {
+            "timestamp": "2026-10-20T06:35:20.973Z",
+            "author": {
+                "id": 56836951,
+                "login": "QYG2297248353"
+            }
+        },
+        "colors": {
+            "light": "ammds-light",
+            "dark": "ammds-dark"
+        },
+        "wordmark": {
+            "default": "ammds-wordmark",
+            "light": "ammds-wordmark-light",
+            "dark": "ammds-wordmark-dark"
+        }
+    },
+    "applire": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [
+            "tools",
+            "utility"
+        ],
+        "update": {
+            "timestamp": "2026-10-20T06:35:22.346Z",
+            "author": {
+                "id": 164947079,
+                "login": "tobias-rosenbaum"
+            }
+        }
+    },
+    "self-host": {
+        "base": "svg",
+        "aliases": [
+            "selfhost",
+            "self-host.fyi",
+            "self-host cli"
+        ],
+        "categories": [
+            "tools",
+            "development",
+            "utility"
+        ],
+        "update": {
+            "timestamp": "2026-10-26T14:24:51.412Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart"
+            }
+        },
+        "colors": {
+            "light": "self-host-light",
+            "dark": "self-host-dark"
+        },
+        "variants": {
+            "animated-dark": "self-host-animated-dark",
+            "animated-light": "self-host-animated-light",
+            "black": "self-host-black",
+            "white": "self-host-white"
+        }
+    },
+    "lute": {
+        "base": "png",
+        "aliases": [
+            "learning-using-texts"
+        ],
+        "categories": [
+            "media",
+            "utility",
+            "tools"
+        ],
+        "update": {
+            "timestamp": "2026-10-26T14:24:53.985Z",
+            "author": {
+                "id": "ywj5yae77fhl1ze",
+                "name": "Kvarhainv"
+            }
+        }
+    },
+    "hudu": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [],
+        "update": {
+            "timestamp": "2026-10-26T14:24:55.337Z",
+            "author": {
+                "id": 99109793,
+                "login": "hodyhq"
+            }
+        }
+    },
+    "weavestream": {
+        "aliases": [],
+        "base": "svg",
+        "categories": [
+            "tools",
+            "cloud",
+            "utility"
+        ],
+        "update": {
+            "timestamp": "2026-11-08T19:01:34.904Z",
+            "author": {
+                "id": 99109793,
+                "login": "hodyhq"
+            }
+        }
+    },
+    "tmodloader": {
+        "base": "png",
+        "aliases": [
+            "tml"
+        ],
+        "categories": [
+            "gaming"
+        ],
+        "update": {
+            "timestamp": "2026-10-26T14:25:18.239Z",
+            "author": {
+                "id": 85635561,
+                "login": "LindholmLabs"
+            }
+        }
+    },
+    "mode-777": {
+        "base": "svg",
+        "aliases": [
+            "mode-777",
+            "mode-777.com",
+            "mode777"
+        ],
+        "categories": [
+            "development",
+            "cloud",
+            "automation"
+        ],
+        "update": {
+            "timestamp": "2026-10-26T14:25:22.428Z",
+            "author": {
+                "id": "h1dgiprtxgm0got",
+                "name": "Julinium"
+            }
+        },
+        "colors": {
+            "light": "mode-777-light",
+            "dark": "mode-777-dark"
+        },
+        "wordmark": {
+            "default": "mode-777-wordmark",
+            "light": "mode-777-wordmark-light",
+            "dark": "mode-777-wordmark-dark"
+        }
+    },
+    "clamav-security": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [],
+        "update": {
+            "timestamp": "2026-10-26T14:25:24.227Z",
+            "author": {
+                "id": 185259594,
+                "login": "isanto1306"
+            }
+        }
+    },
+    "zimabrain-ce": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [],
+        "update": {
+            "timestamp": "2026-10-26T14:25:26.004Z",
+            "author": {
+                "id": 185259594,
+                "login": "isanto1306"
+            }
+        }
+    },
+    "refero": {
+        "base": "svg",
+        "aliases": [
+            "refero.design",
+            "Refero"
+        ],
+        "categories": [
+            "tools",
+            "media"
+        ],
+        "update": {
+            "timestamp": "2026-10-26T14:25:30.933Z",
+            "author": {
+                "id": "ocym6fn0japiplt",
+                "name": "Jacques Visser"
+            }
+        },
+        "colors": {
+            "light": "refero-light",
+            "dark": "refero-dark"
+        },
+        "variants": {
+            "mono": "refero-mono",
+            "mono-fill": "refero-mono-fill"
+        }
+    },
+    "puddletag": {
+        "base": "png",
+        "aliases": [],
+        "categories": [
+            "media",
+            "tools",
+            "utility"
+        ],
+        "update": {
+            "timestamp": "2026-10-26T14:25:32.284Z",
+            "author": {
+                "id": "bwky23znfhtwjy6",
+                "name": "discorout"
+            }
+        }
+    },
+    "oddinpay": {
+        "base": "svg",
+        "aliases": [
+            "opay"
+        ],
+        "categories": [
+            "finance"
+        ],
+        "update": {
+            "timestamp": "2026-10-26T14:25:35.123Z",
+            "author": {
+                "id": 127573781,
+                "login": "sachinsenal0x64"
+            }
+        },
+        "colors": {
+            "light": "oddinpay-light",
+            "dark": "oddinpay-dark"
+        },
+        "wordmark": {
+            "default": "oddinpay-wordmark"
+        }
+    },
+    "bark": {
+        "base": "png",
+        "aliases": [
+            "bark-server"
+        ],
+        "categories": [
+            "cloud",
+            "monitoring",
+            "utility"
+        ],
+        "update": {
+            "timestamp": "2026-10-26T14:25:36.124Z",
+            "author": {
+                "id": "1m185810eedvrs8",
+                "name": "jsparrowio"
+            }
+        }
+    },
+    "btop": {
+        "base": "svg",
+        "aliases": [
+            "btop++"
+        ],
+        "categories": [
+            "monitoring",
+            "network",
+            "tools",
+            "utility"
+        ],
+        "update": {
+            "timestamp": "2026-10-26T14:25:38.098Z",
+            "author": {
+                "id": 17620345,
+                "login": "johnseth97"
+            }
+        },
+        "wordmark": {
+            "default": "btop-wordmark"
+        }
+    },
+    "dota-2": {
+        "base": "png",
+        "aliases": [
+            "dota"
+        ],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "variants": {
+            "icon-mono": "dota-2-icon-mono",
+            "icon": "dota-2-icon",
+            "wordmark-icon-light": "dota-2-wordmark-icon-light",
+            "wordmark-icon": "dota-2-wordmark-icon"
+        }
+    },
+    "apex-legends": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "colors": {
+            "light": "apex-legends-light"
+        },
+        "variants": {
+            "icon-app": "apex-legends-icon-app",
+            "icon-light": "apex-legends-icon-light",
+            "icon": "apex-legends-icon",
+            "upheaval": "apex-legends-upheaval",
+            "wordmark-grunge": "apex-legends-wordmark-grunge"
+        }
+    },
+    "team-fortress-2": {
+        "base": "png",
+        "aliases": [
+            "tf2"
+        ],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "variants": {
+            "icon": "team-fortress-2-icon",
+            "wordmark-icon": "team-fortress-2-wordmark-icon"
+        }
+    },
+    "cyberpunk-2077": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "colors": {
+            "dark": "cyberpunk-2077-dark"
+        },
+        "variants": {
+            "phantom-liberty": "cyberpunk-2077-phantom-liberty"
+        }
+    },
+    "warframe": {
+        "base": "png",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "colors": {
+            "light": "warframe-light"
+        },
+        "variants": {
+            "icon-app": "warframe-icon-app",
+            "icon-light": "warframe-icon-light",
+            "icon": "warframe-icon",
+            "wordmark-icon-1999": "warframe-wordmark-icon-1999",
+            "wordmark-icon-dark": "warframe-wordmark-icon-dark",
+            "wordmark-icon-light": "warframe-wordmark-icon-light"
+        }
+    },
+    "rainbow-six-siege": {
+        "base": "svg",
+        "aliases": [
+            "r6",
+            "r6s"
+        ],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "colors": {
+            "light": "rainbow-six-siege-light"
+        },
+        "wordmark": {
+            "dark": "rainbow-six-siege-wordmark-dark",
+            "light": "rainbow-six-siege-wordmark-light"
+        },
+        "variants": {
+            "icon-dark": "rainbow-six-siege-icon-dark",
+            "icon-light": "rainbow-six-siege-icon-light",
+            "rainbow-six-light": "rainbow-six-siege-rainbow-six-light",
+            "rainbow-six": "rainbow-six-siege-rainbow-six",
+            "siege-x-light": "rainbow-six-siege-siege-x-light",
+            "siege-x": "rainbow-six-siege-siege-x",
+            "wordmark-alt-dark": "rainbow-six-siege-wordmark-alt-dark",
+            "wordmark-alt-light": "rainbow-six-siege-wordmark-alt-light"
+        }
+    },
+    "overwatch-2": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "wordmark": {
+            "dark": "overwatch-2-wordmark-dark",
+            "light": "overwatch-2-wordmark-light"
+        },
+        "variants": {
+            "icon-light": "overwatch-2-icon-light",
+            "icon": "overwatch-2-icon",
+            "wordmark-icon-light": "overwatch-2-wordmark-icon-light"
+        }
+    },
+    "marvel-rivals": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "colors": {
+            "light": "marvel-rivals-light"
+        },
+        "variants": {
+            "icon": "marvel-rivals-icon"
+        }
+    },
+    "vrchat": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "wordmark": {
+            "light": "vrchat-wordmark-light"
+        },
+        "variants": {
+            "icon-dark": "vrchat-icon-dark",
+            "icon-light": "vrchat-icon-light"
+        }
+    },
+    "stardew-valley": {
+        "base": "png",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "variants": {
+            "icon-transparent": "stardew-valley-icon-transparent",
+            "icon": "stardew-valley-icon"
+        }
+    },
+    "delta-force": {
+        "base": "png",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "variants": {
+            "wordmark-icon-light": "delta-force-wordmark-icon-light"
+        }
+    },
+    "war-thunder": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "wordmark": {
+            "dark": "war-thunder-wordmark-dark",
+            "light": "war-thunder-wordmark-light"
+        },
+        "variants": {
+            "keyart-vertical": "war-thunder-keyart-vertical"
+        }
+    },
+    "project-zomboid": {
+        "base": "svg",
+        "aliases": [
+            "pz"
+        ],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "wordmark": {
+            "light": "project-zomboid-wordmark-light"
+        },
+        "variants": {
+            "icon": "project-zomboid-icon"
+        }
+    },
+    "helldivers-2": {
+        "base": "png",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "colors": {
+            "light": "helldivers-2-light"
+        },
+        "variants": {
+            "edition-escalation-of-freedom": "helldivers-2-edition-escalation-of-freedom",
+            "edition-heart-of-democracy": "helldivers-2-edition-heart-of-democracy",
+            "edition-into-the-unjust": "helldivers-2-edition-into-the-unjust",
+            "edition-machinery-of-oppression": "helldivers-2-edition-machinery-of-oppression",
+            "edition-omens-of-tyranny": "helldivers-2-edition-omens-of-tyranny",
+            "edition-super-citizen": "helldivers-2-edition-super-citizen",
+            "wordmark-icon": "helldivers-2-wordmark-icon"
+        }
+    },
+    "geometry-dash": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "variants": {
+            "icon": "geometry-dash-icon"
+        }
+    },
+    "baldurs-gate-3": {
+        "base": "png",
+        "aliases": [
+            "bg3"
+        ],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "wordmark": {
+            "default": "baldurs-gate-3-wordmark"
+        },
+        "variants": {
+            "wordmark-icon": "baldurs-gate-3-wordmark-icon"
+        }
+    },
+    "left-4-dead-2": {
+        "base": "png",
+        "aliases": [
+            "l4d2"
+        ],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "wordmark": {
+            "default": "left-4-dead-2-wordmark"
+        },
+        "variants": {
+            "icon": "left-4-dead-2-icon"
+        }
+    },
+    "the-binding-of-isaac": {
+        "base": "png",
+        "aliases": [
+            "isaac",
+            "binding-of-isaac"
+        ],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "wordmark": {
+            "dark": "the-binding-of-isaac-wordmark-dark",
+            "default": "the-binding-of-isaac-wordmark"
+        }
+    },
+    "limbus-company": {
+        "base": "png",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "wordmark": {
+            "default": "limbus-company-wordmark"
+        },
+        "variants": {
+            "icon": "limbus-company-icon",
+            "wordmark-icon": "limbus-company-wordmark-icon"
+        }
+    },
+    "repo": {
+        "base": "png",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "colors": {
+            "light": "repo-light"
+        }
+    },
+    "destiny-2": {
+        "base": "png",
+        "aliases": [
+            "destiny"
+        ],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "variants": {
+            "icon-light": "destiny-2-icon-light",
+            "icon": "destiny-2-icon",
+            "wordmark-icon-light": "destiny-2-wordmark-icon-light"
+        }
+    },
+    "dayz": {
+        "base": "png",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "colors": {
+            "light": "dayz-light"
+        },
+        "variants": {
+            "wordmark-grunge": "dayz-wordmark-grunge"
+        }
+    },
+    "pubg-battlegrounds": {
+        "base": "png",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "wordmark": {
+            "dark": "pubg-battlegrounds-wordmark-dark",
+            "light": "pubg-battlegrounds-wordmark-light",
+            "default": "pubg-battlegrounds-wordmark"
+        },
+        "variants": {
+            "icon-mono": "pubg-battlegrounds-icon-mono"
+        }
+    },
+    "rimworld": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "wordmark": {
+            "light": "rimworld-wordmark-light"
+        },
+        "variants": {
+            "icon": "rimworld-icon"
+        }
+    },
+    "grand-theft-auto-v": {
+        "base": "svg",
+        "aliases": [
+            "gta",
+            "gta5",
+            "gta-v"
+        ],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "variants": {
+            "wordmark-icon": "grand-theft-auto-v-wordmark-icon"
+        }
+    },
+    "the-elder-scrolls-v-skyrim": {
+        "base": "png",
+        "aliases": [
+            "skyrim",
+            "tes5"
+        ],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "wordmark": {
+            "light": "the-elder-scrolls-v-skyrim-wordmark-light"
+        },
+        "variants": {
+            "icon-dark": "the-elder-scrolls-v-skyrim-icon-dark",
+            "icon-light": "the-elder-scrolls-v-skyrim-icon-light",
+            "icon-outline": "the-elder-scrolls-v-skyrim-icon-outline",
+            "wordmark-dovahzul": "the-elder-scrolls-v-skyrim-wordmark-dovahzul",
+            "wordmark-icon-dark": "the-elder-scrolls-v-skyrim-wordmark-icon-dark",
+            "wordmark-icon-light": "the-elder-scrolls-v-skyrim-wordmark-icon-light"
+        }
+    },
+    "civilization-vi": {
+        "base": "svg",
+        "aliases": [
+            "civ6",
+            "civ-vi"
+        ],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "colors": {
+            "dark": "civilization-vi-dark",
+            "light": "civilization-vi-light"
+        }
+    },
+    "dont-starve-together": {
+        "base": "png",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "colors": {
+            "dark": "dont-starve-together-dark"
+        }
+    },
+    "final-fantasy-xiv": {
+        "base": "svg",
+        "aliases": [
+            "ffxiv",
+            "ff14"
+        ],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "wordmark": {
+            "default": "final-fantasy-xiv-wordmark"
+        },
+        "variants": {
+            "wordmark-2010": "final-fantasy-xiv-wordmark-2010",
+            "wordmark-icon-2010": "final-fantasy-xiv-wordmark-icon-2010",
+            "wordmark-icon-arr": "final-fantasy-xiv-wordmark-icon-arr",
+            "wordmark-jp": "final-fantasy-xiv-wordmark-jp",
+            "wordmark-xiv": "final-fantasy-xiv-wordmark-xiv"
+        }
+    },
+    "rocket-league": {
+        "base": "png",
+        "aliases": [
+            "rl",
+            "Rocket",
+            "League",
+            "Rocketleague"
+        ],
+        "categories": [
+            "videogames",
+            "entertainment",
+            "gaming"
+        ],
+        "update": {
+            "timestamp": "2026-11-08T19:01:14.325Z",
+            "author": {
+                "id": 190380981,
+                "login": "Shakinoz"
+            }
+        },
+        "wordmark": {
+            "dark": "rocket-league-wordmark-dark",
+            "light": "rocket-league-wordmark-light"
+        },
+        "variants": {
+            "icon": "rocket-league-icon",
+            "wordmark-icon-light": "rocket-league-wordmark-icon-light",
+            "wordmark-icon": "rocket-league-wordmark-icon"
+        },
+        "colors": {
+            "light": "rocket-league-light"
+        }
+    },
+    "the-witcher-3": {
+        "base": "svg",
+        "aliases": [
+            "witcher-3",
+            "witcher3"
+        ],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "wordmark": {
+            "light": "the-witcher-3-wordmark-light"
+        },
+        "variants": {
+            "wordmark-cz": "the-witcher-3-wordmark-cz",
+            "wordmark-pl": "the-witcher-3-wordmark-pl",
+            "wordmark-ru": "the-witcher-3-wordmark-ru",
+            "wordmark-zh": "the-witcher-3-wordmark-zh"
+        }
+    },
+    "elden-ring": {
+        "base": "svg",
+        "aliases": [
+            "eldenring"
+        ],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "colors": {
+            "light": "elden-ring-light"
+        },
+        "variants": {
+            "icon": "elden-ring-icon",
+            "shadow-of-the-erdtree": "elden-ring-shadow-of-the-erdtree",
+            "wordmark-icon": "elden-ring-wordmark-icon"
+        }
+    },
+    "the-sims-4": {
+        "base": "svg",
+        "aliases": [
+            "sims-4",
+            "sims4"
+        ],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "variants": {
+            "icon": "the-sims-4-icon",
+            "wordmark-icon": "the-sims-4-wordmark-icon"
+        }
+    },
+    "garrys-mod": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "wordmark": {
+            "light": "garrys-mod-wordmark-light",
+            "default": "garrys-mod-wordmark"
+        },
+        "variants": {
+            "icon-alt": "garrys-mod-icon-alt"
+        }
+    },
+    "7-days-to-die": {
+        "base": "png",
+        "aliases": [
+            "7dtd"
+        ],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "variants": {
+            "icon": "7-days-to-die-icon"
+        }
+    },
+    "beamng-drive": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "colors": {
+            "light": "beamng-drive-light"
+        },
+        "variants": {
+            "icon": "beamng-drive-icon",
+            "wordmark-icon": "beamng-drive-wordmark-icon"
+        }
+    },
+    "mount-blade-ii-bannerlord": {
+        "base": "png",
+        "aliases": [
+            "bannerlord"
+        ],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "variants": {
+            "war-sails": "mount-blade-ii-bannerlord-war-sails"
+        }
+    },
+    "naraka-bladepoint": {
+        "base": "png",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "colors": {
+            "light": "naraka-bladepoint-light"
+        },
+        "variants": {
+            "wordmark-bladepoint-light": "naraka-bladepoint-wordmark-bladepoint-light",
+            "wordmark-bladepoint": "naraka-bladepoint-wordmark-bladepoint"
+        }
+    },
+    "farming-simulator": {
+        "base": "png",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "variants": {
+            "fs17": "farming-simulator-fs17",
+            "fs19": "farming-simulator-fs19",
+            "fs22": "farming-simulator-fs22"
+        }
+    },
+    "black-desert-online": {
+        "base": "png",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "wordmark": {
+            "default": "black-desert-online-wordmark"
+        }
+    },
+    "crusader-kings-iii": {
+        "base": "png",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "variants": {
+            "wordmark-icon-dark": "crusader-kings-iii-wordmark-icon-dark",
+            "wordmark-icon-light": "crusader-kings-iii-wordmark-icon-light"
+        }
+    },
+    "fallout-4": {
+        "base": "png",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "wordmark": {
+            "dark": "fallout-4-wordmark-dark",
+            "light": "fallout-4-wordmark-light"
+        },
+        "variants": {
+            "dlc-far-harbor": "fallout-4-dlc-far-harbor",
+            "dlc-nuka-world-light": "fallout-4-dlc-nuka-world-light",
+            "dlc-nuka-world": "fallout-4-dlc-nuka-world",
+            "vault-tec-wordmark": "fallout-4-vault-tec-wordmark",
+            "vault-tec": "fallout-4-vault-tec"
+        }
+    },
+    "no-mans-sky": {
+        "base": "svg",
+        "aliases": [
+            "nms"
+        ],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "wordmark": {
+            "light": "no-mans-sky-wordmark-light"
+        }
+    },
+    "street-fighter-6": {
+        "base": "png",
+        "aliases": [
+            "sf6"
+        ],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "variants": {
+            "wordmark-icon-light": "street-fighter-6-wordmark-icon-light"
+        }
+    },
+    "euro-truck-simulator-2": {
+        "base": "png",
+        "aliases": [
+            "ets2"
+        ],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "variants": {
+            "wordmark-icon": "euro-truck-simulator-2-wordmark-icon"
+        }
+    },
+    "black-myth-wukong": {
+        "base": "png",
+        "aliases": [
+            "wukong"
+        ],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "colors": {
+            "light": "black-myth-wukong-light"
+        },
+        "variants": {
+            "wordmark-chinese": "black-myth-wukong-wordmark-chinese",
+            "wordmark-seal": "black-myth-wukong-wordmark-seal"
+        }
+    },
+    "phasmophobia": {
+        "base": "png",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "wordmark": {
+            "dark": "phasmophobia-wordmark-dark"
+        }
+    },
+    "resident-evil-4": {
+        "base": "svg",
+        "aliases": [
+            "re4"
+        ],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "colors": {
+            "light": "resident-evil-4-light"
+        },
+        "variants": {
+            "wordmark-ja": "resident-evil-4-wordmark-ja"
+        }
+    },
+    "warhammer-40000-space-marine-2": {
+        "base": "png",
+        "aliases": [
+            "space-marine-2"
+        ],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "variants": {
+            "icon": "warhammer-40000-space-marine-2-icon"
+        }
+    },
+    "hollow-knight": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "wordmark": {
+            "light": "hollow-knight-wordmark-light"
+        },
+        "variants": {
+            "icon": "hollow-knight-icon",
+            "wordmark-ornate-light": "hollow-knight-wordmark-ornate-light"
+        }
+    },
+    "balatro": {
+        "base": "png",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "colors": {
+            "dark": "balatro-dark",
+            "light": "balatro-light"
+        },
+        "variants": {
+            "icon-mono": "balatro-icon-mono",
+            "keyart": "balatro-keyart"
+        }
+    },
+    "kingdom-come-deliverance-2": {
+        "base": "png",
+        "aliases": [
+            "kcd2"
+        ],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "wordmark": {
+            "dark": "kingdom-come-deliverance-2-wordmark-dark",
+            "light": "kingdom-come-deliverance-2-wordmark-light"
+        }
+    },
+    "diablo-iv": {
+        "base": "png",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "wordmark": {
+            "default": "diablo-iv-wordmark"
+        },
+        "variants": {
+            "wordmark-icon-voh": "diablo-iv-wordmark-icon-voh",
+            "wordmark-text": "diablo-iv-wordmark-text",
+            "wordmark-ue": "diablo-iv-wordmark-ue"
+        }
+    },
+    "cities-skylines-ii": {
+        "base": "svg",
+        "aliases": [
+            "cities-skylines-2"
+        ],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "variants": {
+            "icon-light": "cities-skylines-ii-icon-light",
+            "icon": "cities-skylines-ii-icon",
+            "wordmark-icon-light": "cities-skylines-ii-wordmark-icon-light",
+            "wordmark-icon-stacked-light": "cities-skylines-ii-wordmark-icon-stacked-light",
+            "wordmark-icon-stacked": "cities-skylines-ii-wordmark-icon-stacked",
+            "wordmark-icon": "cities-skylines-ii-wordmark-icon"
+        }
+    },
+    "tekken-8": {
+        "base": "svg",
+        "aliases": [
+            "tekken"
+        ],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "wordmark": {
+            "light": "tekken-8-wordmark-light"
+        },
+        "variants": {
+            "wordmark-series": "tekken-8-wordmark-series"
+        }
+    },
+    "roblox": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "wordmark": {
+            "light": "roblox-wordmark-light"
+        },
+        "variants": {
+            "icon-light": "roblox-icon-light"
+        }
+    },
+    "fortnite": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "wordmark": {
+            "light": "fortnite-wordmark-light"
+        },
+        "variants": {
+            "festival": "fortnite-festival",
+            "icon": "fortnite-icon",
+            "wordmark-battle-royale": "fortnite-wordmark-battle-royale"
+        }
+    },
+    "genshin-impact": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "colors": {
+            "light": "genshin-impact-light"
+        },
+        "variants": {
+            "icon": "genshin-impact-icon",
+            "wordmark-jp": "genshin-impact-wordmark-jp",
+            "wordmark-kr": "genshin-impact-wordmark-kr",
+            "wordmark-zh-hans": "genshin-impact-wordmark-zh-hans",
+            "wordmark-zh-hant": "genshin-impact-wordmark-zh-hant"
+        }
+    },
+    "valorant": {
+        "base": "svg",
+        "aliases": [
+            "val"
+        ],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "wordmark": {
+            "light": "valorant-wordmark-light"
+        },
+        "variants": {
+            "champions-2022": "valorant-champions-2022",
+            "icon-dark": "valorant-icon-dark",
+            "icon-light": "valorant-icon-light",
+            "icon": "valorant-icon",
+            "wordmark-icon-dark": "valorant-wordmark-icon-dark",
+            "wordmark-icon": "valorant-wordmark-icon"
+        }
+    },
+    "league-of-legends": {
+        "base": "svg",
+        "aliases": [
+            "lol"
+        ],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "variants": {
+            "icon": "league-of-legends-icon"
+        }
+    },
+    "undertale": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "wordmark": {
+            "light": "undertale-wordmark-light"
+        },
+        "variants": {
+            "icon": "undertale-icon"
+        }
+    },
+    "grand-theft-auto-vi": {
+        "base": "svg",
+        "aliases": [
+            "gta6",
+            "gta-vi"
+        ],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "variants": {
+            "logo-no-palms": "grand-theft-auto-vi-logo-no-palms",
+            "logo-outline": "grand-theft-auto-vi-logo-outline"
+        }
+    },
+    "hogwarts-legacy": {
+        "base": "png",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "colors": {
+            "light": "hogwarts-legacy-light"
+        },
+        "variants": {
+            "wordmark-icon": "hogwarts-legacy-wordmark-icon"
+        }
+    },
+    "deep-rock-galactic": {
+        "base": "png",
+        "aliases": [
+            "drg"
+        ],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "wordmark": {
+            "default": "deep-rock-galactic-wordmark"
+        }
+    },
+    "ghost-of-yotei": {
+        "base": "png",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-04T17:30:00Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart",
+                "name": "Thomas"
+            }
+        },
+        "wordmark": {
+            "default": "ghost-of-yotei-wordmark"
+        }
+    },
+    "dashboard": {
+        "base": "svg",
+        "aliases": [
+            "homelab-dashboard"
+        ],
+        "categories": [
+            "home-automation"
+        ],
+        "update": {
+            "timestamp": "2026-11-06T13:31:24.219Z",
+            "author": {
+                "id": 1297864,
+                "login": "stefanrenne"
+            }
+        }
+    },
+    "duckduckgo-ai": {
+        "base": "svg",
+        "aliases": [
+            "ai",
+            "private-ai"
+        ],
+        "categories": [],
+        "update": {
+            "timestamp": "2026-11-06T13:31:26.397Z",
+            "author": {
+                "id": 199529053,
+                "login": "jade-city2"
+            }
+        }
+    },
+    "microsoft-powerapps": {
+        "base": "svg",
+        "aliases": [
+            "powerapps",
+            "power-apps",
+            "mspowerapps"
+        ],
+        "categories": [],
+        "update": {
+            "timestamp": "2026-11-06T13:31:28.282Z",
+            "author": {
+                "id": 29456736,
+                "login": "savage4618"
+            }
+        }
+    },
+    "visual-studio-2022": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [
+            "development"
+        ],
+        "update": {
+            "timestamp": "2026-11-06T13:31:29.889Z",
+            "author": {
+                "id": 57889852,
+                "login": "STY1001"
+            }
+        }
+    },
+    "visual-studio-2026": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [
+            "development"
+        ],
+        "update": {
+            "timestamp": "2026-11-06T13:31:31.389Z",
+            "author": {
+                "id": 57889852,
+                "login": "STY1001"
+            }
+        }
+    },
+    "canva": {
+        "base": "png",
+        "aliases": [],
+        "categories": [],
+        "update": {
+            "timestamp": "2026-11-06T13:31:33.485Z",
+            "author": {
+                "id": 238691132,
+                "login": "munier-ie"
+            }
+        }
+    },
+    "quickline": {
+        "base": "png",
+        "aliases": [],
+        "categories": [],
+        "update": {
+            "timestamp": "2026-11-08T19:00:55.868Z",
+            "author": {
+                "id": "mvwyxlwx8xa2kww",
+                "name": "alfl87"
+            }
+        },
+        "variants": {
+            "tv": "quickline-tv"
+        }
+    },
+    "monloader": {
+        "base": "png",
+        "aliases": [
+            "monloader",
+            "monsender"
+        ],
+        "categories": [
+            "media",
+            "storage"
+        ],
+        "update": {
+            "timestamp": "2026-11-08T19:00:57.135Z",
+            "author": {
+                "id": "n3tv482bfxuazxy",
+                "name": "leqwin"
+            }
+        }
+    },
+    "audiobookshelf-hardcover-sync": {
+        "base": "svg",
+        "aliases": [
+            "abs-hc-sync"
+        ],
+        "categories": [
+            "automation",
+            "entertainment",
+            "social",
+            "utility"
+        ],
+        "update": {
+            "timestamp": "2026-11-08T19:01:03.089Z",
+            "author": {
+                "id": 61921871,
+                "login": "the-wondersmith"
+            }
+        }
+    },
+    "s3": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [],
+        "update": {
+            "timestamp": "2026-11-08T19:01:04.419Z",
+            "author": {
+                "id": 99109793,
+                "login": "hodyhq"
+            }
+        }
+    },
+    "oxynote": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [
+            "development",
+            "tools"
+        ],
+        "update": {
+            "timestamp": "2026-11-08T19:01:06.620Z",
+            "author": {
+                "id": 58231312,
+                "login": "davseby"
+            }
+        },
+        "colors": {
+            "light": "oxynote-light",
+            "dark": "oxynote-dark"
+        }
+    },
+    "cashquack": {
+        "base": "png",
+        "aliases": [],
+        "categories": [],
+        "update": {
+            "timestamp": "2026-11-08T19:01:08.111Z",
+            "author": {
+                "id": 88396610,
+                "login": "FistOfDen"
+            }
+        }
+    },
+    "blombooru": {
+        "base": "png",
+        "aliases": [
+            "Blombooru"
+        ],
+        "categories": [
+            "media",
+            "storage"
+        ],
+        "update": {
+            "timestamp": "2026-11-08T19:01:09.465Z",
+            "author": {
+                "id": 63555404,
+                "login": "mrblomblo"
+            }
+        }
+    },
+    "netskope": {
+        "base": "svg",
+        "aliases": [
+            "Netskope"
+        ],
+        "categories": [],
+        "update": {
+            "timestamp": "2026-11-08T19:01:10.623Z",
+            "author": {
+                "id": 3473729,
+                "login": "eidolumbra"
+            }
+        }
+    },
+    "nexusai": {
+        "base": "png",
+        "aliases": [
+            "NexusAi",
+            "Technology",
+            "Nexus",
+            "AI",
+            "Tools",
+            "Directory",
+            "Discovery",
+            "Platform"
+        ],
+        "categories": [
+            "tools",
+            "development",
+            "automation"
+        ],
+        "update": {
+            "timestamp": "2026-11-08T19:01:12.621Z",
+            "author": {
+                "id": "bv8734bcs2dt655",
+                "name": "nexusai"
+            }
+        },
+        "colors": {
+            "light": "nexusai-light",
+            "dark": "nexusai-dark"
+        }
+    },
+    "hostlegio": {
+        "base": "png",
+        "aliases": [
+            "HostLegio"
+        ],
+        "categories": [
+            "database",
+            "development",
+            "utility"
+        ],
+        "update": {
+            "timestamp": "2026-11-08T19:01:17.693Z",
+            "author": {
+                "id": 289141042,
+                "login": "sagar902722"
+            }
+        },
+        "colors": {
+            "light": "hostlegio-light",
+            "dark": "hostlegio-dark"
+        },
+        "wordmark": {
+            "default": "hostlegio-wordmark",
+            "light": "hostlegio-wordmark-light",
+            "dark": "hostlegio-wordmark-dark"
+        }
+    },
+    "bytesized": {
+        "base": "png",
+        "aliases": [],
+        "categories": [
+            "media",
+            "database",
+            "storage",
+            "cloud"
+        ],
+        "update": {
+            "timestamp": "2026-11-08T19:01:18.655Z",
+            "author": {
+                "id": 62458225,
+                "login": "Rodnic80"
+            }
+        }
+    },
+    "xormon": {
+        "base": "png",
+        "aliases": [
+            "XorMon"
+        ],
+        "categories": [
+            "monitoring",
+            "tools",
+            "network"
+        ],
+        "update": {
+            "timestamp": "2026-11-08T19:01:19.614Z",
+            "author": {
+                "id": 352616195,
+                "login": "pavelhampl-tech"
+            }
+        }
+    },
+    "ferret": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [],
+        "update": {
+            "timestamp": "2026-11-08T19:01:20.712Z",
+            "author": {
+                "id": 95475404,
+                "login": "UmbrellaCodr"
+            }
+        }
+    },
+    "orqest": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [],
+        "update": {
+            "timestamp": "2026-11-08T19:01:21.842Z",
+            "author": {
+                "id": "2fv8xi7nyww02a2",
+                "name": "ectonstore"
+            }
+        }
+    },
+    "silver-peak": {
+        "base": "png",
+        "aliases": [],
+        "categories": [],
+        "update": {
+            "timestamp": "2026-11-08T19:01:23.010Z",
+            "author": {
+                "id": "z00yglez0gjsy34",
+                "name": "Antrax_XP"
+            }
+        }
+    },
+    "yuvomi": {
+        "base": "svg",
+        "aliases": [
+            "oikos"
+        ],
+        "categories": [
+            "utility"
+        ],
+        "update": {
+            "timestamp": "2026-11-08T19:01:24.314Z",
+            "author": {
+                "id": 108589275,
+                "login": "ulsklyc"
+            }
+        }
+    },
+    "hacker-tube-icon": {
+        "base": "png",
+        "aliases": [],
+        "categories": [],
+        "update": {
+            "timestamp": "2026-11-08T19:01:31.174Z",
+            "author": {
+                "id": 326481924,
+                "login": "enki0do"
+            }
+        },
+        "variants": {
+            "icon": "hacker-tube-icon-icon"
+        }
+    },
+    "speediness": {
+        "base": "svg",
+        "aliases": [
+            "speediness",
+            "internet-speed"
+        ],
+        "categories": [
+            "network",
+            "utility"
+        ],
+        "update": {
+            "timestamp": "2026-11-08T19:01:37.526Z",
+            "author": {
+                "id": 6170808,
+                "login": "carloluis"
+            }
+        },
+        "variants": {
+            "icon-app": "speediness-icon-app"
+        }
+    },
+    "apple-touch-icon-rex": {
+        "base": "png",
+        "aliases": [],
+        "categories": [],
+        "update": {
+            "timestamp": "2026-11-08T19:01:38.698Z",
+            "author": {
+                "id": 6170808,
+                "login": "carloluis"
+            }
+        }
+    },
+    "rex": {
+        "base": "svg",
+        "aliases": [
+            "rex",
+            "terminal",
+            "superlogical"
+        ],
+        "categories": [
+            "tools",
+            "development"
+        ],
+        "update": {
+            "timestamp": "2026-11-08T19:01:40.334Z",
+            "author": {
+                "id": 6170808,
+                "login": "carloluis"
+            }
+        },
+        "variants": {
+            "icon-app": "rex-icon-app"
+        }
+    },
+    "recordly": {
+        "base": "svg",
+        "aliases": [
+            "recordly",
+            "record-screen"
+        ],
+        "categories": [
+            "tools"
+        ],
+        "update": {
+            "timestamp": "2026-11-08T19:01:42.087Z",
+            "author": {
+                "id": 6170808,
+                "login": "carloluis"
+            }
+        },
+        "variants": {
+            "icon-app": "recordly-icon-app"
+        }
+    },
+    "keymapp": {
+        "base": "svg",
+        "aliases": [
+            "keymapp",
+            "zsa",
+            "keyboard",
+            "keyboard-layout"
+        ],
+        "categories": [
+            "tools",
+            "utility"
+        ],
+        "update": {
+            "timestamp": "2026-11-08T19:01:43.744Z",
+            "author": {
+                "id": 6170808,
+                "login": "carloluis"
+            }
+        },
+        "variants": {
+            "icon-app": "keymapp-icon-app"
+        }
+    },
+    "kiosk-satellite": {
+        "base": "svg",
+        "aliases": [
+            "ks"
+        ],
+        "categories": [
+            "home-automation"
+        ],
+        "update": {
+            "timestamp": "2026-11-08T19:01:44.978Z",
+            "author": {
+                "id": 64123611,
+                "login": "proud-nerd"
+            }
+        }
+    },
+    "hermes-webui": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [],
+        "update": {
+            "timestamp": "2026-11-08T19:01:47.229Z",
+            "author": {
+                "id": "xnn6ppdb0j5tyz5",
+                "name": "Scroop"
+            }
+        },
+        "colors": {
+            "light": "hermes-webui-light",
+            "dark": "hermes-webui-dark"
+        }
+    },
+    "calibre-web-nextgen": {
+        "base": "svg",
+        "aliases": [
+            "calibre-web-nextgen"
+        ],
+        "categories": [
+            "entertainment",
+            "media",
+            "utility"
+        ],
+        "update": {
+            "timestamp": "2026-11-08T19:01:49.176Z",
+            "author": {
+                "id": 40286677,
+                "login": "SpookyUSAF"
+            }
+        }
+    },
+    "rogueforge": {
+        "base": "png",
+        "aliases": [],
+        "categories": [
+            "automation",
+            "development",
+            "home-automation",
+            "monitoring",
+            "network",
+            "utility"
+        ],
+        "update": {
+            "timestamp": "2026-11-08T19:01:53.936Z",
+            "author": {
+                "id": "tq2227o2e00okmj",
+                "name": "rogue@roguegaming.com.au"
+            }
+        },
+        "colors": {
+            "light": "rogueforge-light",
+            "dark": "rogueforge-dark"
+        },
+        "wordmark": {
+            "light": "rogueforge-wordmark-light",
+            "dark": "rogueforge-wordmark-dark"
+        }
+    },
+    "vpn-sentinel": {
+        "base": "svg",
+        "aliases": [
+            "vpnsentinel"
+        ],
+        "categories": [
+            "monitoring",
+            "network",
+            "security"
+        ],
+        "update": {
+            "timestamp": "2026-11-16T18:41:33.040Z",
+            "author": {
+                "id": 6804522,
+                "login": "agigante80"
+            }
+        }
+    },
+    "cpu": {
+        "base": "svg",
+        "aliases": [
+            "processor",
+            "chip",
+            "central processing unit"
+        ],
+        "categories": [
+            "utility",
+            "tools"
+        ],
+        "update": {
+            "timestamp": "2026-11-16T18:41:35.515Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart"
+            }
+        },
+        "colors": {
+            "light": "cpu-light"
+        }
+    },
+    "globe": {
+        "base": "svg",
+        "aliases": [
+            "internet",
+            "world",
+            "network"
+        ],
+        "categories": [
+            "network",
+            "utility"
+        ],
+        "update": {
+            "timestamp": "2026-11-16T18:41:37.874Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart"
+            }
+        },
+        "colors": {
+            "light": "globe-light",
+            "dark": "globe-dark"
+        }
+    },
+    "settings": {
+        "base": "svg",
+        "aliases": [
+            "setting",
+            "gear",
+            "settings gear"
+        ],
+        "categories": [
+            "utility"
+        ],
+        "update": {
+            "timestamp": "2026-11-16T18:41:40.139Z",
+            "author": {
+                "id": 49837342,
+                "login": "ajnart"
+            }
+        },
+        "colors": {
+            "light": "settings-light",
+            "dark": "settings-dark"
+        }
+    },
+    "size-xs": {
+        "base": "png",
+        "aliases": [
+            "size-xs",
+            "extra-small",
+            "small",
+            "t-shirt"
+        ],
+        "categories": [
+            "development"
+        ],
+        "update": {
+            "timestamp": "2026-11-16T18:41:43.754Z",
+            "author": {
+                "id": 3303753,
+                "login": "frops"
+            }
+        },
+        "colors": {
+            "light": "size-xs-light",
+            "dark": "size-xs-dark"
+        },
+        "wordmark": {
+            "default": "size-xs-wordmark",
+            "light": "size-xs-wordmark-light",
+            "dark": "size-xs-wordmark-dark"
+        }
+    },
+    "size-s": {
+        "base": "png",
+        "aliases": [
+            "size",
+            "t-shirt",
+            "size-s",
+            "small"
+        ],
+        "categories": [
+            "development"
+        ],
+        "update": {
+            "timestamp": "2026-11-16T18:41:45.225Z",
+            "author": {
+                "id": 3303753,
+                "login": "frops"
+            }
+        }
+    },
+    "size-m": {
+        "base": "png",
+        "aliases": [
+            "size",
+            "t-shirt",
+            "medium",
+            "m"
+        ],
+        "categories": [
+            "development"
+        ],
+        "update": {
+            "timestamp": "2026-11-16T18:41:46.353Z",
+            "author": {
+                "id": 3303753,
+                "login": "frops"
+            }
+        }
+    },
+    "size-l": {
+        "base": "png",
+        "aliases": [
+            "size",
+            "t-shirt",
+            "large",
+            "l"
+        ],
+        "categories": [
+            "tools",
+            "development",
+            "utility"
+        ],
+        "update": {
+            "timestamp": "2026-11-16T18:41:47.333Z",
+            "author": {
+                "id": 3303753,
+                "login": "frops"
+            }
+        }
+    },
+    "size-xl": {
+        "base": "png",
+        "aliases": [
+            "size",
+            "t-shirt",
+            "extra-large",
+            "xl"
+        ],
+        "categories": [
+            "development",
+            "tools",
+            "utility"
+        ],
+        "update": {
+            "timestamp": "2026-11-16T18:41:48.549Z",
+            "author": {
+                "id": 3303753,
+                "login": "frops"
+            }
+        }
+    },
+    "roboform": {
+        "base": "png",
+        "aliases": [
+            "password",
+            "manager"
+        ],
+        "categories": [],
+        "update": {
+            "timestamp": "2026-11-16T18:41:50.075Z",
+            "author": {
+                "id": 292285727,
+                "login": "Kengkorok"
+            }
+        },
+        "colors": {
+            "light": "roboform-light"
+        }
+    },
+    "gather": {
+        "base": "png",
+        "aliases": [],
+        "categories": [
+            "development"
+        ],
+        "update": {
+            "timestamp": "2026-11-16T18:41:53.564Z",
+            "author": {
+                "id": 2863673,
+                "login": "grantstephens"
+            }
+        },
+        "colors": {
+            "light": "gather-light",
+            "dark": "gather-dark"
+        },
+        "wordmark": {
+            "default": "gather-wordmark",
+            "light": "gather-wordmark-light",
+            "dark": "gather-wordmark-dark"
+        }
+    },
+    "haste": {
+        "base": "png",
+        "aliases": [],
+        "categories": [
+            "videogames"
+        ],
+        "update": {
+            "timestamp": "2026-11-16T18:41:58.002Z",
+            "author": {
+                "id": 114338572,
+                "login": "BajekekButLost"
+            }
+        },
+        "colors": {
+            "light": "haste-light"
+        },
+        "wordmark": {
+            "default": "haste-wordmark",
+            "light": "haste-wordmark-light"
+        },
+        "variants": {
+            "subtitle-included": "haste-subtitle-included"
+        }
+    },
+    "csp": {
+        "base": "png",
+        "aliases": [
+            "clip-studio-pain"
+        ],
+        "categories": [],
+        "update": {
+            "timestamp": "2026-11-16T18:42:01.080Z",
+            "author": {
+                "id": 313751149,
+                "login": "brotasangre"
+            }
+        },
+        "colors": {
+            "light": "csp-light",
+            "dark": "csp-dark"
+        }
+    },
+    "piskel-logo": {
+        "base": "png",
+        "aliases": [],
+        "categories": [],
+        "update": {
+            "timestamp": "2026-11-16T18:42:02.422Z",
+            "author": {
+                "id": 313751149,
+                "login": "brotasangre"
+            }
+        }
+    },
+    "excaliself": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [
+            "tools"
+        ],
+        "update": {
+            "timestamp": "2026-11-16T18:42:03.659Z",
+            "author": {
+                "id": 77489537,
+                "login": "maciekzygmunt"
+            }
+        }
+    },
+    "arr-media-guard": {
+        "base": "svg",
+        "aliases": [
+            "AMG"
+        ],
+        "categories": [
+            "automation",
+            "media",
+            "utility"
+        ],
+        "update": {
+            "timestamp": "2026-11-16T18:42:04.889Z",
+            "author": {
+                "id": "x5eo2cnyac0b0r9",
+                "name": "arcanemagus"
+            }
+        }
+    },
+    "gridlock": {
+        "base": "svg",
+        "aliases": [
+            "gridlock"
+        ],
+        "categories": [
+            "entertainment",
+            "social"
+        ],
+        "update": {
+            "timestamp": "2026-11-16T18:42:07.060Z",
+            "author": {
+                "id": "yarhr7vwsi7n0jz",
+                "name": "goosekai"
+            }
+        },
+        "colors": {
+            "light": "gridlock-light",
+            "dark": "gridlock-dark"
+        }
+    },
+    "modan": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [
+            "security",
+            "network"
+        ],
+        "update": {
+            "timestamp": "2026-11-16T18:42:08.272Z",
+            "author": {
+                "id": 147527091,
+                "login": "mayberryjp"
+            }
+        }
+    },
+    "miren": {
+        "base": "png",
+        "aliases": [],
+        "categories": [
+            "network"
+        ],
+        "update": {
+            "timestamp": "2026-11-16T18:42:09.863Z",
+            "author": {
+                "id": 147527091,
+                "login": "mayberryjp"
+            }
+        }
+    },
+    "feedkeeper": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [
+            "cloud",
+            "utility"
+        ],
+        "update": {
+            "timestamp": "2026-11-16T18:42:10.986Z",
+            "author": {
+                "id": 1937591,
+                "login": "visualfusion"
+            }
+        }
+    },
+    "alpine": {
+        "base": "svg",
+        "aliases": [
+            "Alpines"
+        ],
+        "categories": [],
+        "update": {
+            "timestamp": "2026-11-16T18:42:13.096Z",
+            "author": {
+                "id": 167616802,
+                "login": "Taglhydz"
+            }
+        },
+        "colors": {
+            "light": "alpine-light",
+            "dark": "alpine-dark"
+        }
+    },
+    "minios": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [],
+        "update": {
+            "timestamp": "2026-11-23T14:52:26.159Z",
+            "author": {
+                "id": 1015200,
+                "login": "tas50"
+            }
+        }
+    },
+    "evigo": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [
+            "utility",
+            "tools",
+            "network",
+            "monitoring"
+        ],
+        "update": {
+            "timestamp": "2026-11-23T14:52:28.106Z",
+            "author": {
+                "id": 31845161,
+                "login": "Jack-Overflow"
+            }
+        }
+    },
+    "lurker": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [
+            "social",
+            "tools"
+        ],
+        "update": {
+            "timestamp": "2026-11-23T14:52:31.948Z",
+            "author": {
+                "id": 249737766,
+                "login": "headscarf737"
+            }
+        }
+    },
+    "yattee": {
+        "base": "png",
+        "aliases": [
+            "yattee-server",
+            "yattee-client"
+        ],
+        "categories": [],
+        "update": {
+            "timestamp": "2026-11-23T14:52:34.398Z",
+            "author": {
+                "id": "di5g6rivw5r9xsh",
+                "name": "FishHatchery"
+            }
+        }
+    },
+    "nordpass": {
+        "base": "png",
+        "aliases": [],
+        "categories": [],
+        "update": {
+            "timestamp": "2026-11-23T14:52:37.576Z",
+            "author": {
+                "id": 292285727,
+                "login": "Kengkorok"
+            }
+        },
+        "variants": {
+            "icon": "nordpass-icon"
+        }
+    },
+    "halesis": {
+        "base": "svg",
+        "aliases": [
+            "Secton",
+            "halesis.com"
+        ],
+        "categories": [
+            "cloud",
+            "development"
+        ],
+        "update": {
+            "timestamp": "2026-11-23T14:52:40.806Z",
+            "author": {
+                "id": 74821251,
+                "login": "leeteral"
+            }
+        },
+        "wordmark": {
+            "light": "halesis-wordmark-light",
+            "dark": "halesis-wordmark-dark"
+        }
+    },
+    "ph-intercept": {
+        "base": "svg",
+        "aliases": [
+            "phintercept"
+        ],
+        "categories": [
+            "network",
+            "monitoring"
+        ],
+        "update": {
+            "timestamp": "2026-11-23T14:52:43.802Z",
+            "author": {
+                "id": 53917237,
+                "login": "m00grin"
+            }
+        },
+        "colors": {
+            "light": "ph-intercept-light",
+            "dark": "ph-intercept-dark"
+        }
+    },
+    "notiforwarder": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [
+            "tools",
+            "utility",
+            "monitoring",
+            "automation"
+        ],
+        "update": {
+            "timestamp": "2026-11-23T14:52:45.345Z",
+            "author": {
+                "id": 66271788,
+                "login": "tianyu-00"
+            }
+        }
+    },
+    "printview3d": {
+        "base": "png",
+        "aliases": [
+            "3d-printer",
+            "slicer"
+        ],
+        "categories": [],
+        "update": {
+            "timestamp": "2026-11-23T14:52:47.901Z",
+            "author": {
+                "id": 56670426,
+                "login": "sevagjb"
+            }
+        },
+        "colors": {
+            "light": "printview3d-light",
+            "dark": "printview3d-dark"
+        }
+    },
+    "tilemark": {
+        "base": "png",
+        "aliases": [
+            "docker",
+            "dockge",
+            "home-assistant-apps"
+        ],
+        "categories": [],
+        "update": {
+            "timestamp": "2026-11-23T14:52:50.211Z",
+            "author": {
+                "id": 56670426,
+                "login": "sevagjb"
+            }
+        },
+        "wordmark": {
+            "default": "tilemark-wordmark"
+        }
+    },
+    "redterm": {
+        "base": "png",
+        "aliases": [
+            "redterm",
+            "termux",
+            "terminal"
+        ],
+        "categories": [
+            "tools",
+            "development"
+        ],
+        "update": {
+            "timestamp": "2026-11-23T14:52:54.102Z",
+            "author": {
+                "id": 166284738,
+                "login": "GlobalTechInfo"
+            }
+        },
+        "colors": {
+            "light": "redterm-light",
+            "dark": "redterm-dark"
+        },
+        "wordmark": {
+            "default": "redterm-wordmark",
+            "light": "redterm-wordmark-light",
+            "dark": "redterm-wordmark-dark"
+        }
+    },
+    "newsnow": {
+        "base": "svg",
+        "aliases": [
+            "newsnow"
+        ],
+        "categories": [],
+        "update": {
+            "timestamp": "2026-11-23T14:52:59.926Z",
+            "author": {
+                "id": 53457984,
+                "login": "chendada00"
+            }
+        }
+    },
+    "monize-logo": {
+        "base": "svg",
+        "aliases": [
+            "selfhost",
+            "monize",
+            "finance"
+        ],
+        "categories": [
+            "home-automation",
+            "tools",
+            "finance",
+            "database"
+        ],
+        "update": {
+            "timestamp": "2026-11-23T14:53:06.117Z",
+            "author": {
+                "id": 103329842,
+                "login": "TheLumoc"
+            }
+        }
+    },
+    "codetta": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [
+            "development",
+            "media",
+            "monitoring"
+        ],
+        "update": {
+            "timestamp": "2026-11-23T14:53:11.451Z",
+            "author": {
+                "id": 133070834,
+                "login": "gavndev"
+            }
+        },
+        "colors": {
+            "light": "codetta-light",
+            "dark": "codetta-dark"
+        },
+        "wordmark": {
+            "default": "codetta-wordmark",
+            "light": "codetta-wordmark-light",
+            "dark": "codetta-wordmark-dark"
+        }
+    },
+    "gtsuite": {
+        "base": "svg",
+        "aliases": [
+            "gtise"
+        ],
+        "categories": [
+            "utility",
+            "automation"
+        ],
+        "update": {
+            "timestamp": "2026-11-23T14:53:12.971Z",
+            "author": {
+                "id": 126305018,
+                "login": "OzmaXochi"
+            }
+        }
+    },
+    "actual-mcp-server": {
+        "base": "svg",
+        "aliases": [
+            "actual-mcp",
+            "actual-budget-mcp"
+        ],
+        "categories": [
+            "finance",
+            "tools"
+        ],
+        "update": {
+            "timestamp": "2026-11-23T14:53:22.993Z",
+            "author": {
+                "id": 6804522,
+                "login": "agigante80"
+            }
+        },
+        "colors": {
+            "light": "actual-mcp-server-light"
+        }
+    },
+    "encrivolabs": {
+        "base": "svg",
+        "aliases": [
+            "EncrivoLabs"
+        ],
+        "categories": [],
+        "update": {
+            "timestamp": "2026-11-23T14:53:28.713Z",
+            "author": {
+                "id": 28524634,
+                "login": "dizzpy"
+            }
+        },
+        "colors": {
+            "light": "encrivolabs-light",
+            "dark": "encrivolabs-dark"
+        },
+        "wordmark": {
+            "default": "encrivolabs-wordmark",
+            "light": "encrivolabs-wordmark-light",
+            "dark": "encrivolabs-wordmark-dark"
+        }
+    },
+    "arrowloop": {
+        "base": "svg",
+        "aliases": [
+            "ArrowLoop"
+        ],
+        "categories": [
+            "storage",
+            "utility"
+        ],
+        "update": {
+            "timestamp": "2026-11-23T14:53:30.259Z",
+            "author": {
+                "id": 133605895,
+                "login": "junkerderprovinz"
+            }
+        }
+    },
+    "bombvault": {
+        "base": "svg",
+        "aliases": [
+            "BombVault"
+        ],
+        "categories": [
+            "storage",
+            "utility"
+        ],
+        "update": {
+            "timestamp": "2026-11-23T14:53:31.847Z",
+            "author": {
+                "id": 133605895,
+                "login": "junkerderprovinz"
+            }
+        }
+    },
+    "cannoncommander": {
+        "base": "svg",
+        "aliases": [
+            "CannonCommander"
+        ],
+        "categories": [
+            "tools",
+            "storage"
+        ],
+        "update": {
+            "timestamp": "2026-11-23T14:53:33.518Z",
+            "author": {
+                "id": 133605895,
+                "login": "junkerderprovinz"
+            }
+        }
+    },
+    "castleparcel": {
+        "base": "svg",
+        "aliases": [
+            "CastleParcel"
+        ],
+        "categories": [
+            "storage",
+            "utility"
+        ],
+        "update": {
+            "timestamp": "2026-11-23T14:53:35.052Z",
+            "author": {
+                "id": 133605895,
+                "login": "junkerderprovinz"
+            }
+        }
+    },
+    "knightloader": {
+        "base": "svg",
+        "aliases": [
+            "KnightLoader"
+        ],
+        "categories": [
+            "tools",
+            "utility"
+        ],
+        "update": {
+            "timestamp": "2026-11-23T14:53:36.540Z",
+            "author": {
+                "id": 133605895,
+                "login": "junkerderprovinz"
+            }
+        }
+    },
+    "parleyport": {
+        "base": "svg",
+        "aliases": [
+            "ParleyPort"
+        ],
+        "categories": [
+            "network"
+        ],
+        "update": {
+            "timestamp": "2026-11-23T14:53:38.759Z",
+            "author": {
+                "id": 133605895,
+                "login": "junkerderprovinz"
+            }
+        },
+        "colors": {
+            "dark": "parleyport-dark"
+        }
+    },
+    "trickwork": {
+        "base": "svg",
+        "aliases": [
+            "TrickWork"
+        ],
+        "categories": [
+            "tools",
+            "media"
+        ],
+        "update": {
+            "timestamp": "2026-11-23T14:53:40.302Z",
+            "author": {
+                "id": 133605895,
+                "login": "junkerderprovinz"
+            }
+        }
+    },
+    "metalzone": {
+        "base": "png",
+        "aliases": [
+            "metalzone"
+        ],
+        "categories": [
+            "cloud",
+            "entertainment"
+        ],
+        "update": {
+            "timestamp": "2026-11-23T14:53:44.783Z",
+            "author": {
+                "id": 213477120,
+                "login": "vcaligiuri"
+            }
+        }
+    },
+    "rascal": {
+        "base": "svg",
+        "aliases": [
+            "file-manager",
+            "finder"
+        ],
+        "categories": [
+            "utility"
+        ],
+        "update": {
+            "timestamp": "2026-11-23T14:53:47.301Z",
+            "author": {
+                "id": 6170808,
+                "login": "carloluis"
+            }
+        },
+        "variants": {
+            "icon-app": "rascal-icon-app"
+        }
+    },
+    "tinyhand": {
+        "base": "svg",
+        "aliases": [
+            "cursor",
+            "pointer"
+        ],
+        "categories": [
+            "utility"
+        ],
+        "update": {
+            "timestamp": "2026-11-23T14:53:50.058Z",
+            "author": {
+                "id": 6170808,
+                "login": "carloluis"
+            }
+        },
+        "variants": {
+            "icon-app": "tinyhand-icon-app"
+        }
+    },
+    "purewiki": {
+        "base": "svg",
+        "aliases": [
+            "pure-wiki",
+            "flat-file-wiki",
+            "knowledge-base"
+        ],
+        "categories": [
+            "tools",
+            "development"
+        ],
+        "update": {
+            "timestamp": "2026-11-23T14:53:53.977Z",
+            "author": {
+                "id": 71061042,
+                "login": "OliverWeinhold"
+            }
+        },
+        "wordmark": {
+            "default": "purewiki-wordmark",
+            "light": "purewiki-wordmark-light",
+            "dark": "purewiki-wordmark-dark"
         }
     }
 }
