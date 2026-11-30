@@ -52243,25 +52243,27 @@
         }
     },
     "grand-theft-auto-vi": {
-        "base": "svg",
         "aliases": [
             "gta6",
             "gta-vi"
         ],
+        "base": "svg",
         "categories": [
             "videogames"
         ],
         "update": {
-            "timestamp": "2026-11-04T17:30:00Z",
+            "timestamp": "2026-11-30T14:12:46.432Z",
             "author": {
                 "id": 49837342,
-                "login": "ajnart",
-                "name": "Thomas"
+                "login": "ajnart"
             }
         },
         "variants": {
             "logo-no-palms": "grand-theft-auto-vi-logo-no-palms",
             "logo-outline": "grand-theft-auto-vi-logo-outline"
+        },
+        "wordmark": {
+            "default": "grand-theft-auto-vi-wordmark"
         }
     },
     "hogwarts-legacy": {
