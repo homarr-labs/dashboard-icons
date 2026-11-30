@@ -28,7 +28,7 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
-    "@modelcontextprotocol/server": "^2.0.0",
+    "@modelcontextprotocol/server": "^2.3.0",
     "@posthog/mcp": "0.22.2",
     "@posthog/nextjs-config": "^1.9.68",
     "@radix-ui/react-accordion": "^1.2.12",
