@@ -53920,5 +53920,22 @@
         "variants": {
             "wordmark-icon": "simpletasks-wordmark-icon"
         }
+    },
+    "winify": {
+        "base": "svg",
+        "aliases": [],
+        "categories": [
+            "development",
+            "entertainment",
+            "media",
+            "monitoring"
+        ],
+        "update": {
+            "timestamp": "2026-11-30T14:12:53.608Z",
+            "author": {
+                "id": "4zgmhza6em9biku",
+                "name": "thegaffer"
+            }
+        }
     }
 }
