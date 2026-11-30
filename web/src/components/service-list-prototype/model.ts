@@ -27,14 +27,13 @@ export type ServiceListAction = { type: "confirm" | "skip" | "undo-skip" | "reop
 
 function toCandidate(icon: IconSearchEntry): ServiceListCandidate | null {
 	const slug = icon.slug ?? icon.name
-	const url = getIconImageUrl(icon, slug)
 	try {
-		const { protocol } = new URL(url)
+		const { href, protocol } = new URL(getIconImageUrl(icon, slug))
 		if (protocol !== "https:" && protocol !== "http:") return null
+		return { icon, slug, url: href }
 	} catch {
 		return null
 	}
-	return { icon, slug, url }
 }
 
 function buildLookup(icons: IconSearchEntry[]) {
@@ -141,8 +140,11 @@ export function updateReviewRow(row: ServiceListRow, action: ServiceListAction):
 }
 
 function tsvName(name: string): string {
-	if (name.includes("\t") || name.includes('"')) return `"${name.replaceAll('"', '""')}"`
-	return name
+	let text = name.replace(/[\t\r\n]/g, " ")
+	// Quoting alone does not keep spreadsheets from interpreting a name as a formula.
+	if (/^[\s\p{Cc}\p{Cf}]*[=+@＝＋－＠-]/u.test(text)) text = `'${text}`
+	if (text.includes('"')) return `"${text.replaceAll('"', '""')}"`
+	return text
 }
 
 export function buildReviewTsv(rows: ServiceListRow[]): string {
