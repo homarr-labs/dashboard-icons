@@ -25,9 +25,11 @@ The following behaviors are unacceptable:
 
 If you experience or witness behavior that violates this code:
 
-1. Contact us at [homarr-labs@proton.me](mailto:homarr-labs@proton.me)
+1. [Contact us by email](https://dashboardicons.com/contact)
 2. Provide as much detail as possible about the incident
 3. All reports will be reviewed confidentially
+
+If email reveal is unavailable, join the [project Discord](https://discord.com/invite/aCsmEV5Rg0) and ask a moderator for a private conversation. Do not post report details in a public channel.
 
 ## Enforcement
 

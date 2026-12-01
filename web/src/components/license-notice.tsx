@@ -48,9 +48,9 @@ export function LicenseNotice() {
 									license
 								</Link>{" "}
 								or{" "}
-								<a href="mailto:homarr-labs@proton.me" className="underline hover:text-foreground">
+								<Link href="/contact" className="underline hover:text-foreground">
 									contact us
-								</a>
+								</Link>
 								.
 							</p>
 						</div>

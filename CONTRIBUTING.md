@@ -62,7 +62,7 @@ For monochrome or single-color icons:
 > [!IMPORTANT]
 > If you would like to help review, approve, or reject icon submissions, contact us:
 > - **Discord:** https://discord.com/invite/aCsmEV5RgA
-> - **Email:** homarr-labs@proton.me
+> - **Email:** [dashboardicons.com/contact](https://dashboardicons.com/contact)
 >
 > If you want to be an admin for dashboardicons.com, tell us (via Discord or email) why you'd like to help and what you bring to the project!
 
@@ -100,4 +100,4 @@ By contributing, you agree to abide by our [Code of Conduct](CODE_OF_CONDUCT.md)
 
 ## Questions?
 
-If you have any questions or need assistance, contact us at [homarr-labs@proton.me](mailto:homarr-labs@proton.me).
+If you have any questions or need assistance, [email us](https://dashboardicons.com/contact).

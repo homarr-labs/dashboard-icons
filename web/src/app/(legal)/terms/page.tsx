@@ -16,7 +16,7 @@ export default function TermsPage() {
 			<p>
 				These terms govern your use of the dashboardicons.com website and MCP service, maintained by Homarr Labs. By using the service, you
 				agree to these terms. If you do not agree, please stop using it. These terms do not replace licenses that apply to individual assets
-				or open-source code. Contact <a href="mailto:homarr-labs@proton.me">homarr-labs@proton.me</a> with questions.
+				or open-source code. <Link href="/contact">Email us</Link> with questions.
 			</p>
 
 			<h2>The service</h2>
@@ -73,9 +73,9 @@ export default function TermsPage() {
 
 			<h2 id="rights-complaints">Rights complaints</h2>
 			<p>
-				If an asset infringes your rights, email <a href="mailto:homarr-labs@proton.me">homarr-labs@proton.me</a> with the affected URL, the
-				work or mark involved, your relationship to the rights holder, and a way to contact you. We will review the request and may remove
-				or correct the listing. Do not include sensitive personal information in public GitHub issues.
+				If an asset infringes your rights, <Link href="/contact">email us</Link> with the affected URL, the work or mark involved, your
+				relationship to the rights holder, and a way to contact you. We will review the request and may remove or correct the listing. Do
+				not include sensitive personal information in public GitHub issues.
 			</p>
 
 			<h2>Third parties and privacy</h2>

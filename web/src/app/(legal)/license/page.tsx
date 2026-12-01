@@ -28,9 +28,8 @@ export default function LicensePage() {
 			<h2>Request removal</h2>
 			<p>
 				If you own a logo or mark and want an icon changed or removed, follow the{" "}
-				<Link href="/terms#rights-complaints">rights complaint process</Link> in our Terms of Service, or email{" "}
-				<a href="mailto:homarr-labs@proton.me">homarr-labs@proton.me</a> with the affected icon page and your relationship to the rights
-				holder.
+				<Link href="/terms#rights-complaints">rights complaint process</Link> in our Terms of Service, or{" "}
+				<Link href="/contact">email us</Link> with the affected icon page and your relationship to the rights holder.
 			</p>
 		</>
 	)

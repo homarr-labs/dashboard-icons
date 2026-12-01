@@ -38,7 +38,7 @@ jobs:
 
       - name: Commit and Push Changes
         run: |
-          git config --global user.email "homarr-labs@proton.me"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config --global user.name "Dashboard Icons Bot"
           git add png/ svg/ webp/
           git commit -m "ci(github-actions): compress icons" || exit 0
