@@ -106,7 +106,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
 	return (
-		<html lang="en" data-web-release={process.env.NEXT_PUBLIC_WEB_RELEASE || undefined} suppressHydrationWarning>
+		<html lang="en" suppressHydrationWarning>
 			<head>
 				<link rel="preconnect" href="https://cdn.jsdelivr.net" />
 				<link rel="preconnect" href="https://raw.githubusercontent.com" />

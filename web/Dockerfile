@@ -21,22 +21,16 @@ ARG NEXT_PUBLIC_POSTHOG_KEY
 ARG NEXT_PUBLIC_POSTHOG_HOST
 ARG NEXT_PUBLIC_DISABLE_POSTHOG=true
 ARG NEXT_PUBLIC_POCKETBASE_URL=/pb
-ARG NEXT_PUBLIC_WEB_RELEASE
 ENV NEXT_TELEMETRY_DISABLED=1 \
     ICON_METADATA_HASH=${ICON_METADATA_HASH} \
     NEXT_PUBLIC_POSTHOG_KEY=${NEXT_PUBLIC_POSTHOG_KEY} \
     NEXT_PUBLIC_POSTHOG_HOST=${NEXT_PUBLIC_POSTHOG_HOST} \
     NEXT_PUBLIC_DISABLE_POSTHOG=${NEXT_PUBLIC_DISABLE_POSTHOG} \
     NEXT_PUBLIC_POCKETBASE_URL=${NEXT_PUBLIC_POCKETBASE_URL} \
-    NEXT_PUBLIC_WEB_RELEASE=${NEXT_PUBLIC_WEB_RELEASE} \
     PB_URL=http://127.0.0.1:8090 \
     PRERENDER_ICON_PAGES=false
 COPY --from=pocketbase /usr/local/bin/pocketbase /pb/pocketbase
 COPY . .
-RUN if [ -n "$NEXT_PUBLIC_WEB_RELEASE" ]; then \
-      mkdir -p public/.well-known/dashboard-icons-build && \
-      printf '%s\n' "$NEXT_PUBLIC_WEB_RELEASE" >"public/.well-known/dashboard-icons-build/$NEXT_PUBLIC_WEB_RELEASE.txt"; \
-    fi
 # Build against an isolated database, never a production PocketBase instance.
 RUN --mount=type=cache,target=/app/.next/cache \
     --mount=type=cache,target=/app/.turbo \
