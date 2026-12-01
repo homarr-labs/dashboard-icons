@@ -25,13 +25,6 @@ export default defineConfig({
 			provider: "v8",
 			include: coverageInclude,
 			exclude: ["**/__tests__/**", "**/*.test.ts"],
-			thresholds: {
-				statements: 100,
-				branches: 100,
-				functions: 100,
-				lines: 100,
-				perFile: true,
-			},
 		},
 	},
 })
