@@ -15,7 +15,7 @@ export default function PrivacyPage() {
 			<p>
 				Dashboard Icons is an open-source project maintained by Homarr Labs. This policy explains how we handle information on
 				dashboardicons.com and its MCP endpoints. It does not cover independently hosted copies or third-party sites linked from our
-				catalog. For privacy questions or requests, contact <a href="mailto:homarr-labs@proton.me">homarr-labs@proton.me</a>.
+				catalog. For privacy questions or requests, <Link href="/contact">email us</Link>.
 			</p>
 
 			<h2>Information we handle</h2>
@@ -117,8 +117,8 @@ export default function PrivacyPage() {
 			<p>
 				Depending on your location, you may have rights to access, correct, delete, or obtain a copy of personal information, object to or
 				restrict processing, and withdraw consent where processing relies on it. You may also complain to your local data-protection
-				authority. Send requests to <a href="mailto:homarr-labs@proton.me">homarr-labs@proton.me</a>; we may need to verify account
-				ownership before acting. Please do not send passwords or identity documents in an initial request.
+				authority. <Link href="/contact">Send requests by email</Link>. We may need to verify account ownership before acting. Please do not
+				send passwords or identity documents in an initial request.
 			</p>
 
 			<h2>Children and policy updates</h2>

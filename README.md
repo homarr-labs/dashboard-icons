@@ -127,7 +127,7 @@ Need an icon that's not in our collection?
 > If you would like to help review, approve, or reject icon submissions, contact us:
 >
 > - **Discord:** https://discord.com/invite/aCsmEV5RgA
-> - **Email:** homarr-labs@proton.me
+> - **Email:** [dashboardicons.com/contact](https://dashboardicons.com/contact)
 >
 > If you want to be an admin for dashboardicons.com, tell us (via Discord or email) why you'd like to help and what you bring to the project!
 
@@ -147,7 +147,7 @@ Want to help with the repository itself?
 
 - **Icon submissions**: [dashboardicons.com/submit](https://dashboardicons.com/submit)
 - **GitHub Issues**: Report bugs
-- **Email**: [homarr-labs@proton.me](mailto:homarr-labs@proton.me)
+- **Email**: [dashboardicons.com/contact](https://dashboardicons.com/contact)
 
 ## Legal
 

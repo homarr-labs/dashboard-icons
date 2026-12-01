@@ -394,6 +394,12 @@ Set runtime `MCP_OAUTH_SECRET` (at least 32 bytes, e.g. `openssl rand -hex 48`)
 and `MCP_OAUTH_ISSUER` (your public origin, e.g. `https://dashboardicons.com`) to
 enable MCP sign-in and the account tools; see [docs/MCP-AUTH.md](docs/MCP-AUTH.md).
 
+To enable `/contact`, create a [Managed Cloudflare Turnstile widget](https://developers.cloudflare.com/turnstile/get-started/)
+for the site's hostname. Set `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, and `CONTACT_EMAIL`
+in the frontend runtime environment. `TURNSTILE_HOSTNAME` defaults to `dashboardicons.com`.
+For a different host, set it to the exact hostname visitors use, without a scheme or port.
+The host and action checks require a real widget key pair.
+
 The build uses an isolated, empty PocketBase database and never copies local
 `pb_data` or `.env` files. Native metadata and CDN icon files still come from the
 upstream Dashboard Icons repository; external catalogues must be imported into

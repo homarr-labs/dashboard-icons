@@ -52,7 +52,7 @@ jobs:
 
       - name: Commit and Push Changes
         run: |
-          git config --global user.email "homarr-labs@proton.me"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config --global user.name "Dashboard Icons Bot"
           git add png/ webp/
           git commit -m "ci(github-actions): convert SVG assets to PNG and WEBP" || exit 0
@@ -78,7 +78,7 @@ jobs:
 
       - name: Commit and Push Changes
         run: |
-          git config --global user.email "homarr-labs@proton.me"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config --global user.name "Dashboard Icons Bot"
           git add tree.json
           git commit -m "ci(github-actions): generate file tree" || exit 0
@@ -103,7 +103,7 @@ jobs:
 
       - name: Commit and Push Changes
         run: |
-          git config --global user.email "homarr-labs@proton.me"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config --global user.name "Dashboard Icons Bot"
           git pull --rebase origin ${{ github.ref_name }}
           git push origin HEAD:${{ github.ref_name }}

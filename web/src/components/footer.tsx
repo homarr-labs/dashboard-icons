@@ -23,9 +23,9 @@ export function Footer() {
 						<Link href="/license" className={footerLinkClass}>
 							License
 						</Link>
-						<a href="mailto:homarr-labs@proton.me" className={footerLinkClass}>
+						<Link href="/contact" className={footerLinkClass}>
 							Contact
-						</a>
+						</Link>
 						<a href={REPO_PATH} target="_blank" rel="noreferrer" className={footerLinkClass}>
 							GitHub
 						</a>
