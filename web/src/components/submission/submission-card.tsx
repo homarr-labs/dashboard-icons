@@ -438,13 +438,14 @@ export function SubmissionCard({
 								Aliases
 							</label>
 							<TagInput
+								kind="alias"
 								id={`aliases-${draft.id}`}
 								value={splitAliases(draft.aliases)}
 								onValueChange={(aliases) => onChange({ aliases: aliases.join(", ") })}
 								placeholder="Alternative names or abbreviations"
 								className="min-h-11 bg-background"
 							/>
-							<p className="text-xs text-muted-foreground">Space, comma or Enter adds an alias. Backspace removes the last one.</p>
+							<p className="text-xs text-muted-foreground">Press comma or Enter to add an alias. Spaces become hyphens.</p>
 						</div>
 						<fieldset className="flex flex-col gap-2">
 							<legend className="mb-2 text-sm font-medium">Categories</legend>

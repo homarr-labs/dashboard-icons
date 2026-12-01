@@ -7,25 +7,34 @@ import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
 
 type TagInputProps = Omit<React.ComponentProps<"input">, "value" | "onChange"> & {
+	kind: "alias" | "category"
 	value: string[]
 	onValueChange: (value: string[]) => void
 	maxTags?: number
 	tagClassName?: string
 }
 
-const SEPARATOR = /[\s,]+/
+const SEPARATORS = { alias: /,/, category: /[\s,]+/ }
 
-function TagInput({ value, onValueChange, maxTags, className, tagClassName, placeholder, disabled, id, ...props }: TagInputProps) {
+function TagInput({ kind, value, onValueChange, maxTags, className, tagClassName, placeholder, disabled, id, ...props }: TagInputProps) {
 	const [draft, setDraft] = React.useState("")
 	const inputRef = React.useRef<HTMLInputElement>(null)
 
+	const separator = SEPARATORS[kind]
+
+	function normalize(tag: string) {
+		const trimmed = tag.trim()
+		if (kind === "alias") return trimmed.replace(/\s+/g, "-")
+		return trimmed
+	}
+
 	function commit(text: string) {
 		const next = [...value]
-		for (const tag of text.split(SEPARATOR)) {
-			const trimmed = tag.trim()
-			if (!trimmed || next.some((existing) => existing.toLowerCase() === trimmed.toLowerCase())) continue
+		for (const part of text.split(separator)) {
+			const tag = normalize(part)
+			if (!tag || next.some((existing) => normalize(existing).toLowerCase() === tag.toLowerCase())) continue
 			if (maxTags !== undefined && next.length >= maxTags) break
-			next.push(trimmed)
+			next.push(tag)
 		}
 		if (next.length !== value.length) onValueChange(next)
 		setDraft("")
@@ -73,10 +82,11 @@ function TagInput({ value, onValueChange, maxTags, className, tagClassName, plac
 				className="placeholder:text-muted-foreground h-7 min-w-24 flex-1 bg-transparent px-1.5 text-base outline-none md:text-sm"
 				onChange={(event) => {
 					const text = event.target.value
-					if (SEPARATOR.test(text)) commit(text)
+					if (!(event.nativeEvent as InputEvent).isComposing && separator.test(text)) commit(text)
 					else setDraft(text)
 				}}
 				onKeyDown={(event) => {
+					if (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return
 					if (event.key === "Enter" && draft.trim()) {
 						event.preventDefault()
 						commit(draft)
@@ -87,7 +97,7 @@ function TagInput({ value, onValueChange, maxTags, className, tagClassName, plac
 					}
 				}}
 				onBlur={(event) => {
-					if (draft.trim()) commit(draft)
+					if (draft) commit(draft)
 					props.onBlur?.(event)
 				}}
 			/>

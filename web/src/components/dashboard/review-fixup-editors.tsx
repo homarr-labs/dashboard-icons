@@ -119,12 +119,15 @@ export function ReviewMetadataEditor({
 				if (onStage(next)) setEditing(false)
 			}}
 		>
-			<p className="text-xs text-muted-foreground">Press Enter, comma or space to add a value. Leave a field empty to clear it.</p>
+			<p className="text-xs text-muted-foreground">
+				Press comma or Enter to add a value. Spaces become hyphens in aliases and separate categories. Leave a field empty to clear it.
+			</p>
 			<div className="space-y-1.5">
 				<label htmlFor="review-aliases" className="text-sm font-medium">
 					Aliases
 				</label>
 				<TagInput
+					kind="alias"
 					id="review-aliases"
 					value={aliasList}
 					maxTags={100}
@@ -141,6 +144,7 @@ export function ReviewMetadataEditor({
 					Categories
 				</label>
 				<TagInput
+					kind="category"
 					id="review-categories"
 					value={categoryList}
 					maxTags={100}
