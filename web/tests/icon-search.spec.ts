@@ -1,5 +1,4 @@
 import { expect, test } from "@playwright/test"
-import { COMPACT_SEARCH_CATALOG_URL, encodeSearchCatalog } from "../src/lib/icon-search-catalog-codec"
 
 test.beforeEach(async ({ page }) => {
 	await page.addInitScript(() => localStorage.setItem("licenseNoticeDismissed", "true"))
@@ -8,17 +7,16 @@ test.beforeEach(async ({ page }) => {
 for (const query of ["", "openai", "   "]) {
 	for (const sort of ["", "invalid"]) {
 		test(`automatic sort for query ${JSON.stringify(query)} and sort ${JSON.stringify(sort)}`, async ({ page }) => {
-			await page.route(`**${COMPACT_SEARCH_CATALOG_URL}`, (route) => route.fulfill({
-				json: encodeSearchCatalog([
+			await page.route("**/api/icons/search", (route) => route.fulfill({
+				json: [
 					{ name: "openai", timestamp: "2020-01-01T00:00:00Z", aliases: [] },
 					{ name: "claude-ai", timestamp: "2024-01-01T00:00:00Z", aliases: [] },
 					{ name: "sonarr", timestamp: "2026-01-01T00:00:00Z", aliases: ["openai"] },
 				].map(({ name, timestamp, aliases }) => ({
 					name,
-					slug: name,
 					source: "native",
 					data: { base: "svg", aliases, categories: [], update: { timestamp, author: { id: 1 } } },
-				}))),
+				})),
 			}))
 			const params = new URLSearchParams({ q: query })
 			if (sort) params.set("sort", sort)

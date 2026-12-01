@@ -53,7 +53,6 @@ scripts/*
 !scripts/download-pocketbase.mjs
 !scripts/deploy-pocketbase.mjs
 !scripts/verify-pocketbase-schema.mjs
-!scripts/verify-web-release.mjs
 !scripts/icon-blacklist.ts
 !scripts/external-icon-import.ts
 !scripts/import-selfhst.ts

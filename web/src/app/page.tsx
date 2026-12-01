@@ -9,7 +9,8 @@ import { REPO_NAME, WEB_URL } from "@/constants"
 import { getRecentlyAddedIcons, getTotalIcons } from "@/lib/api"
 
 export default async function Home() {
-	const [iconStats, recentIcons] = await Promise.all([getTotalIcons(), getRecentlyAddedIcons(20)])
+	const iconStats = await getTotalIcons()
+	const recentIcons = await getRecentlyAddedIcons(20)
 
 	const websiteJsonLd = {
 		"@context": "https://schema.org",

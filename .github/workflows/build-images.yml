@@ -24,8 +24,6 @@ on:
         value: ${{ jobs.merge.outputs.digest }}
       revision:
         value: ${{ jobs.prepare.outputs.revision }}
-      web_release:
-        value: ${{ jobs.prepare.outputs.web_release }}
 
 permissions:
   contents: read
@@ -47,7 +45,6 @@ jobs:
     timeout-minutes: 10
     outputs:
       revision: ${{ steps.revision.outputs.sha }}
-      web_release: ${{ steps.revision.outputs.web_release }}
       metadata: ${{ steps.revision.outputs.metadata }}
     steps:
       - uses: actions/checkout@v4
@@ -57,9 +54,7 @@ jobs:
       - name: Record build inputs
         id: revision
         run: |
-          revision=$(git rev-parse HEAD)
-          echo "sha=$revision" >> "$GITHUB_OUTPUT"
-          echo "web_release=$revision-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           echo "metadata=$(sha256sum metadata.json | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
         with:
@@ -167,7 +162,6 @@ jobs:
             NEXT_PUBLIC_POSTHOG_HOST=${{ env.NEXT_PUBLIC_POSTHOG_HOST }}
             NEXT_PUBLIC_DISABLE_POSTHOG=${{ env.NEXT_PUBLIC_DISABLE_POSTHOG }}
             NEXT_PUBLIC_POCKETBASE_URL=${{ env.NEXT_PUBLIC_POCKETBASE_URL }}
-            NEXT_PUBLIC_WEB_RELEASE=${{ needs.prepare.outputs.web_release }}
             MCP_SERVER_BUILD=${{ needs.prepare.outputs.revision }}
           secrets: |
             github_token=${{ secrets.GITHUB_TOKEN }}
