@@ -7,6 +7,7 @@ import { getIconsArray } from "./api"
 
 const EXTERNAL_REVALIDATE_SECONDS = 900
 const EXTERNAL_TTL_MS = EXTERNAL_REVALIDATE_SECONDS * 1000
+const EXTERNAL_FETCH_TIMEOUT_MS = 10_000
 
 let _memCache: { data: ExternalIconRecord[]; ts: number } | null = null
 let _hasLoggedFetchFailure = false
@@ -97,7 +98,7 @@ function toExternalIconRecord(icon: ExternalIcon, { lite = false } = {}): Extern
 	}
 }
 
-async function fetchExternalIconsForSource(sourceId: ExternalSourceId): Promise<ExternalIconRecord[]> {
+async function fetchExternalIconsForSource(sourceId: ExternalSourceId, signal: AbortSignal): Promise<ExternalIconRecord[]> {
 	const pb = createServerPB()
 	const sourceConfig = getExternalSource(sourceId)
 	const records = await pb.collection("external_icons").getFullList<ExternalIcon>({
@@ -106,14 +107,22 @@ async function fetchExternalIconsForSource(sourceId: ExternalSourceId): Promise<
 		batch: 500,
 		sort: "name",
 		requestKey: null,
+		signal,
 	})
 
 	return records.map((r) => toExternalIconRecord(r, { lite: true }))
 }
 
 async function fetchAllExternalIcons(): Promise<ExternalIconRecord[]> {
-	const results = await Promise.all(EXTERNAL_SOURCE_IDS.map(fetchExternalIconsForSource))
-	return results.flat()
+	const controller = new AbortController()
+	const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(EXTERNAL_FETCH_TIMEOUT_MS)])
+	try {
+		const results = await Promise.all(EXTERNAL_SOURCE_IDS.map((sourceId) => fetchExternalIconsForSource(sourceId, signal)))
+		return results.flat()
+	} catch (error) {
+		controller.abort()
+		throw error
+	}
 }
 
 type ExternalIconsSnapshot = { data: ExternalIconRecord[]; fresh: boolean }
@@ -157,6 +166,7 @@ export async function getExternalIconBySourceAndSlug(
 			filter: pb.filter("source = {:source} && slug = {:slug}", { source, slug }),
 			skipTotal: true,
 			requestKey: null,
+			signal: AbortSignal.timeout(EXTERNAL_FETCH_TIMEOUT_MS),
 		})
 		const [record] = items
 		if (!record) return null

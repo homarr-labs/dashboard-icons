@@ -12,6 +12,7 @@ const MAX_PENDING_CARDS = 8
 const RETRY_AFTER_SECONDS = 2
 const CARD_TTL_MS = 15 * 60 * 1000
 const MAX_ARTWORK_BYTES = 8 * 1024 * 1024
+const ARTWORK_ORIGINS = new Set(["https://cdn.jsdelivr.net", "https://raw.githubusercontent.com"])
 const CDN_CACHE_CONTROL = "public, max-age=86400, stale-while-revalidate=604800"
 const PUBLIC_CACHE_CONTROL = "public, s-maxage=86400, stale-while-revalidate=604800"
 
@@ -139,12 +140,20 @@ export async function getIconCardCatalog(metadata: Awaited<ReturnType<typeof get
 export async function loadCardArtwork(url: string) {
 	if (!url) return undefined
 	try {
-		const response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(10_000) })
+		const artworkUrl = new URL(url)
+		if (artworkUrl.protocol !== "https:" || !ARTWORK_ORIGINS.has(artworkUrl.origin) || artworkUrl.username || artworkUrl.password) {
+			return undefined
+		}
+		const response = await fetch(artworkUrl.href, {
+			cache: "no-store",
+			redirect: "error",
+			signal: AbortSignal.timeout(10_000),
+		})
 		if (!response.ok) return undefined
 		const bytes = await readBoundedBytes(response, MAX_ARTWORK_BYTES)
 		if (!bytes?.length) return undefined
 		const mime = response.headers.get("Content-Type")?.split(";")[0]
-		if (mime === "image/svg+xml" || mime === "application/svg+xml" || /\.svg(?:$|[?#])/.test(url)) {
+		if (mime === "image/svg+xml" || mime === "application/svg+xml" || artworkUrl.pathname.endsWith(".svg")) {
 			return `data:image/svg+xml;base64,${Buffer.from(bytes.buffer).toString("base64")}`
 		}
 		return bytes.buffer
