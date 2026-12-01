@@ -12,12 +12,14 @@ const MAX_PENDING_CARDS = 8
 const RETRY_AFTER_SECONDS = 2
 const CARD_TTL_MS = 15 * 60 * 1000
 const MAX_ARTWORK_BYTES = 8 * 1024 * 1024
+const MAX_ARTWORK_PIXELS = 4096 * 4096
 const ARTWORK_ORIGINS = new Set(["https://cdn.jsdelivr.net", "https://raw.githubusercontent.com"])
 const CDN_CACHE_CONTROL = "public, max-age=86400, stale-while-revalidate=604800"
 const PUBLIC_CACHE_CONTROL = "public, s-maxage=86400, stale-while-revalidate=604800"
 
 type Card = { body: Blob; headers: Headers; status: number }
 type CachedCard = Card & { expiresAt: number }
+type RenderCard = (withoutArtwork: boolean) => Promise<Response>
 
 const cards = new Map<string, CachedCard>()
 const pending = new Map<string, Promise<Card>>()
@@ -45,9 +47,16 @@ function evictCard(key: string, card: CachedCard) {
 	cachedBytes -= card.body.size
 }
 
-async function renderCard(key: string, render: () => Promise<Response>): Promise<Card> {
-	const response = await render()
-	const body = await response.blob()
+async function renderCard(key: string, render: RenderCard): Promise<Card> {
+	let response = await render(false)
+	let body: Blob
+	try {
+		body = await response.blob()
+	} catch (error) {
+		unstable_rethrow(error)
+		response = await render(true)
+		body = await response.blob()
+	}
 	const card = { body, headers: response.headers, status: response.status }
 	if (
 		!response.ok ||
@@ -68,7 +77,7 @@ async function renderCard(key: string, render: () => Promise<Response>): Promise
 	return card
 }
 
-async function scheduleRender(key: string, render: () => Promise<Response>) {
+async function scheduleRender(key: string, render: RenderCard) {
 	if (activeRenders >= MAX_ACTIVE_RENDERS) {
 		await new Promise<void>((resolve) => waitingForRender.push(resolve))
 	} else {
@@ -90,7 +99,7 @@ function cardResponse({ body, headers, status }: Card) {
 	return new Response(body.size ? body : null, { headers, status })
 }
 
-export async function getIconCard(key: string, render: () => Promise<Response>, pngAlias: boolean) {
+export async function getIconCard(key: string, render: RenderCard, pngAlias: boolean) {
 	try {
 		const response = await reuseIconCard(key, render)
 		// Keep the browser cache policy previously applied to successful .png URLs.
@@ -105,7 +114,7 @@ export async function getIconCard(key: string, render: () => Promise<Response>, 
 	}
 }
 
-async function reuseIconCard(key: string, render: () => Promise<Response>) {
+async function reuseIconCard(key: string, render: RenderCard) {
 	const cached = cards.get(key)
 	if (cached) {
 		evictCard(key, cached)
@@ -152,9 +161,12 @@ export async function loadCardArtwork(url: string) {
 		if (!response.ok) return undefined
 		const bytes = await readBoundedBytes(response, MAX_ARTWORK_BYTES)
 		if (!bytes?.length) return undefined
-		const mime = response.headers.get("Content-Type")?.split(";")[0]
-		if (mime === "image/svg+xml" || mime === "application/svg+xml" || artworkUrl.pathname.endsWith(".svg")) {
-			return `data:image/svg+xml;base64,${Buffer.from(bytes.buffer).toString("base64")}`
+		const { default: sharp } = await import("sharp")
+		const input = Buffer.from(bytes.buffer)
+		const { format, width, height } = await sharp(input, { limitInputPixels: MAX_ARTWORK_PIXELS }).metadata()
+		if (!width || !height || width * height > MAX_ARTWORK_PIXELS) return undefined
+		if (format === "svg") {
+			return `data:image/svg+xml;base64,${input.toString("base64")}`
 		}
 		return bytes.buffer
 	} catch (error) {

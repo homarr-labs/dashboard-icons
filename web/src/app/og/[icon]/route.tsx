@@ -11,10 +11,10 @@ const size = { width: 1200, height: 630 }
 export async function GET(_req: Request, { params }: { params: Promise<{ icon: string }> }) {
 	const { icon: rawIcon } = await params
 	const icon = rawIcon.replace(/\.png$/, "")
-	return getIconCard(`native:${icon}`, () => renderIconCard(icon), rawIcon.endsWith(".png"))
+	return getIconCard(`native:${icon}`, (withoutArtwork) => renderIconCard(icon, withoutArtwork), rawIcon.endsWith(".png"))
 }
 
-async function renderIconCard(icon: string) {
+async function renderIconCard(icon: string, withoutArtwork: boolean) {
 	const metadata = await getMetadataSnapshot()
 	const iconsData = metadata.data
 	if (!Object.hasOwn(iconsData, icon)) {
@@ -29,8 +29,8 @@ async function renderIconCard(icon: string) {
 	if (formats.includes("png")) imageFormat = "png"
 	const [{ totalIcons, fresh }, artwork, logo] = await Promise.all([
 		getIconCardCatalog(metadata),
-		loadCardArtwork(buildIconUrl(icon, imageFormat)),
-		loadCardArtwork(DASHBOARD_ICONS_ICON),
+		withoutArtwork ? undefined : loadCardArtwork(buildIconUrl(icon, imageFormat)),
+		withoutArtwork ? undefined : loadCardArtwork(DASHBOARD_ICONS_ICON),
 	])
 
 	return new ImageResponse(

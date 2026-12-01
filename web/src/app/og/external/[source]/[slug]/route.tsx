@@ -16,10 +16,10 @@ export async function GET(_req: Request, { params }: { params: Promise<{ source:
 		return cardError(404)
 	}
 	const slug = rawSlug.replace(/\.png$/, "")
-	return getIconCard(`${source}:${slug}`, () => renderIconCard(source, slug), rawSlug.endsWith(".png"))
+	return getIconCard(`${source}:${slug}`, (withoutArtwork) => renderIconCard(source, slug, withoutArtwork), rawSlug.endsWith(".png"))
 }
 
-async function renderIconCard(source: ExternalSourceId, slug: string) {
+async function renderIconCard(source: ExternalSourceId, slug: string, withoutArtwork: boolean) {
 	const icon = await getExternalIconBySourceAndSlug(source, slug, { throwOnError: true })
 	if (!icon) {
 		return cardError(404)
@@ -38,7 +38,7 @@ async function renderIconCard(source: ExternalSourceId, slug: string) {
 
 	const simpleIcons = icon.external.source === "simpleicons"
 	const loadArtwork = (url: string, pixels: number) => {
-		if (!url) return
+		if (withoutArtwork || !url) return
 		if (simpleIcons) {
 			return rasterizeRemoteSvg(url, pixels, undefined, AbortSignal.timeout(10_000)).catch((error) => {
 				unstable_rethrow(error)
@@ -270,7 +270,7 @@ async function renderIconCard(source: ExternalSourceId, slug: string) {
 		</div>,
 		{
 			...size,
-			headers: cardHeaders(fresh && Boolean(sourceIconSrc) && (!previewUrl || Boolean(previewSrc))),
+			headers: cardHeaders(fresh && Boolean(sourceIconSrc && previewSrc)),
 		},
 	)
 }
