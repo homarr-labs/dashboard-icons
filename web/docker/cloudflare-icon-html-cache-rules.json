@@ -36,6 +36,9 @@
             }
           ]
         },
+        "browser_ttl": {
+          "mode": "respect_origin"
+        },
         "serve_stale": {
           "disable_stale_while_updating": true
         },
