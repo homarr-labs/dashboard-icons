@@ -340,18 +340,19 @@ async function measure({ port, pbPort, pids, pbPid, rate, sharePercent, sharePat
 	}
 }
 
-async function run(replicas, attempt, pbPort, pb) {
+async function runSample(replicas, attempt, sampleIndex, pbPort, pb, { rate, sharePercent, sharePaths }) {
+	const sampleName = `${attempt}-${sampleIndex}`
 	const apps = []
 	const directories = []
 	const ports = []
 	for (let i = 0; i < replicas; i++) {
-		const app = join(root, `app-${attempt}-${i}`)
+		const app = join(root, `app-${sampleName}-${i}`)
 		cpSync(sourceApp, app, { recursive: true })
 		directories.push(app)
 		const port = await reservePort()
 		ports.push(port)
 		apps.push(
-			child(process.execPath, ["--require", fixtures, "server.js"], `web-${attempt}-${i}`, {
+			child(process.execPath, ["--require", fixtures, "server.js"], `web-${sampleName}-${i}`, {
 				cwd: app,
 				env: {
 					PATH: process.env.PATH,
@@ -382,7 +383,7 @@ http://127.0.0.1:${port} {
 }
 `,
 	)
-	const proxy = child(caddy, ["run", "--config", config, "--adapter", "caddyfile"], `caddy-${attempt}`)
+	const proxy = child(caddy, ["run", "--config", config, "--adapter", "caddyfile"], `caddy-${sampleName}`)
 	try {
 		const nativeCount = Object.keys(nativeIcons).length
 		const expectedIcons = nativeCount + external.length
@@ -391,19 +392,15 @@ http://127.0.0.1:${port} {
 			await warm(appPort, expectedIcons)
 		}
 		await ready(port, "/api/health", proxy)
-		print({ attempt, replicas, warm: await warm(port, expectedIcons) })
+		print({ attempt, replicas, rate, sharePercent, warm: await warm(port, expectedIcons) })
 		const pids = [pb.pid, proxy.pid, ...apps.map((app) => app.pid)]
-		for (const sharePercent of attempt % 2 ? [10, 2] : [2, 10]) {
-			for (const { rate, sharePaths } of samplesByMix.get(sharePercent)) {
-				print({ attempt, replicas, ...(await measure({ port, pbPort, pids, pbPid: pb.pid, rate, sharePercent, sharePaths })) })
-			}
-		}
+		print({ attempt, replicas, ...(await measure({ port, pbPort, pids, pbPid: pb.pid, rate, sharePercent, sharePaths })) })
 	} finally {
 		await Promise.all([proxy, ...apps].map(stop))
 		for (const directory of directories) rmSync(directory, { recursive: true })
 	}
 	for (let i = 0; i < replicas; i++) {
-		if (/CAPACITY_BLOCKED_/.test(readFileSync(join(root, `web-${attempt}-${i}.log`), "utf8"))) {
+		if (/CAPACITY_BLOCKED_/.test(readFileSync(join(root, `web-${sampleName}-${i}.log`), "utf8"))) {
 			throw new Error(`An external request was blocked; consult ${root}`)
 		}
 	}
@@ -438,7 +435,11 @@ try {
 	const pbPort = await reservePort()
 	const pb = child(pocketbase, ["serve", "--http", `127.0.0.1:${pbPort}`, ...pbArgs], "pocketbase")
 	await ready(pbPort, "/api/health", pb)
-	for (let i = 0; i < order.length; i++) await run(order[i], i, pbPort, pb)
+	for (const [attempt, replicas] of order.entries()) {
+		const mixes = attempt % 2 ? [10, 2] : [2, 10]
+		const samples = mixes.flatMap((sharePercent) => samplesByMix.get(sharePercent).map((sample) => ({ ...sample, sharePercent })))
+		for (const [sampleIndex, sample] of samples.entries()) await runSample(replicas, attempt, sampleIndex, pbPort, pb, sample)
+	}
 } finally {
 	await cleanup()
 }

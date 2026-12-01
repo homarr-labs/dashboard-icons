@@ -14,12 +14,15 @@ taskset -c 10 node scripts/bench-capacity.mjs \
   --pocketbase /tmp/capacity-pocketbase \
   --caddy /path/to/caddy \
   --catalogue /path/to/search-snapshot.json \
-  --cpu 8 > capacity.jsonl
+  --cpu 8 > capacity.incomplete.jsonl &&
+  mv capacity.incomplete.jsonl capacity.jsonl
 ```
 
 Choose the CPU IDs with `lscpu -e=CPU,CORE`. Use the same total CPU set on the VPS for each topology. Run the comparison on a separate machine or staging copy during a quiet period. For a target with a hard memory limit, set the same limit across the complete server group and compare swap and out-of-memory events as well.
 
-Each route is warmed on every replica before timing. Measured share cards use distinct native slugs that are excluded from warmup; cohorts are reused across topologies but do not overlap between measured samples on the same replicas. Caddy distributes requests round-robin and negotiates gzip. The generator schedules requests at fixed rates even when earlier requests are pending. This makes queueing show up in latency. It records elapsed request time, completed throughput, errors, server CPU, and sampled aggregate RSS and PSS. A small indexed PocketBase read each second tracks database latency under the same CPU budget. PSS divides shared pages among processes, so it is the more useful starting point for the VPS memory estimate.
+Use results only if the harness exits successfully. A failed run can leave partial or invalid measurements in `capacity.incomplete.jsonl`.
+
+Each sample starts fresh web and Caddy processes so requests that timed out on the client cannot consume render CPU during the next sample. Each route is warmed on every replica before timing. Measured share cards use distinct native slugs excluded from warmup; both topologies use the same cohort for each rate and mix. Caddy distributes requests round-robin and negotiates gzip. The generator schedules requests at fixed rates even when earlier requests are pending. This makes queueing show up in latency. It records elapsed request time, completed throughput, errors, server CPU, and sampled aggregate RSS and PSS. A small indexed PocketBase read each second tracks database latency under the same CPU budget. PSS divides shared pages among processes, so it is the more useful starting point for the VPS memory estimate.
 
 Both mixes include 18% external detail, 17% browse and directory, 9% homepage, and 16% full search responses. The first mix includes 38% native detail and 2% uncached share images. The second has 30% native detail and 10% uncached share images. Requests use the actual application routes and local PocketBase records. GitHub metadata and CDN artwork are served from local fixtures. The harness uses 12 seconds at each of 4, 10, and 20 origin requests per second by default and runs one, three, three, and one replicas in order.
 
@@ -31,7 +34,7 @@ For sizing, look at the highest offered rate where throughput keeps pace and eve
 
 ## November 2026 baseline
 
-The run used the published Linux amd64 build from commit `8c880e68`, build ID `_AQjjbWE6pAGEzShuhrF7`, with native metadata and artwork from `3ddc5fe5`. The public search snapshot seeded 6,262 external records. The measured search response contained 9,768 records and sent about 411 kB of gzip. The server processes shared one logical CPU of an Intel Core i5-13500. The generator used a different physical core. Versions were Node.js 24.22.3, Next.js 16.4.6, Caddy 2.11.2, and PocketBase 0.40.5. [Published image](https://github.com/homarr-labs/dashboard-icons/actions/runs/46432087339)
+The run used the published Linux amd64 build from commit `8c880e68`, build ID `_AQjjbWE6pAGEzShuhrF7`, with native metadata and artwork from `3ddc5fe5`. It predates the rendered share-card cache and reused web processes between samples. The public search snapshot seeded 6,262 external records. The measured search response contained 9,768 records and sent about 411 kB of gzip. The server processes shared one logical CPU of an Intel Core i5-13500. The generator used a different physical core. Versions were Node.js 24.22.3, Next.js 16.4.6, Caddy 2.11.2, and PocketBase 0.40.5. [Published image](https://github.com/homarr-labs/dashboard-icons/actions/runs/46432087339)
 
 The table shows ranges across two rounds per replica count. The latency columns use successful responses. Browser includes the search API. Throughput includes queue drain time and timeouts have a 10-second request deadline. The light mix has one to five share responses per round at the tested rates, so its share p95 is descriptive.
 
