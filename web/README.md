@@ -191,6 +191,13 @@ expected revision is passed and logged for traceability, not independently read
 from the running image: Swarm service/task inspection does not expose baked OCI
 labels, and task labels are not image labels.
 
+Main CI also checks the public `/icons` release marker and its linked JavaScript
+and stylesheets on both production hostnames. Traefik currently prefers the
+separately managed Brainzilla frontend and uses the Dokploy frontend as failover.
+Update Brainzilla to the same immutable digest after Dokploy converges, then run
+`EXPECTED_WEB_RELEASE=<release-id> node scripts/verify-web-release.mjs` from `web/`.
+A healthy Swarm rollout alone does not update the public primary.
+
 Dashboard publication runs `Add Icon to Collection`, followed by `Update Icons
 and Resources`. When the resource workflow succeeds on `main`, Main CI builds
 and pushes the updated image, verifies the backend, and deploys the frontend through
