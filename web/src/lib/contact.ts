@@ -10,6 +10,9 @@ export function getContactConfig() {
 	const email = process.env.CONTACT_EMAIL?.trim()
 	if (!siteKey || !secretKey || !email) return null
 
-	const hostname = process.env.TURNSTILE_HOSTNAME?.trim().toLowerCase() || new URL(WEB_URL).hostname
-	return { siteKey, secretKey, email, hostname }
+	const canonicalHost = new URL(WEB_URL).hostname
+	const customHost = process.env.TURNSTILE_HOSTNAME?.trim().toLowerCase()
+	const hostnames = [canonicalHost, `www.${canonicalHost}`]
+	if (customHost) return { siteKey, secretKey, email, hostnames: [customHost] }
+	return { siteKey, secretKey, email, hostnames }
 }

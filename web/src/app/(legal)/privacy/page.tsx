@@ -78,6 +78,11 @@ export default function PrivacyPage() {
 
 			<h2>Advertising and external services</h2>
 			<p>
+				When you choose to reveal our email address on the contact page, Cloudflare Turnstile checks the request. Cloudflare processes
+				information such as your IP address and browser signals under its{" "}
+				<a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a>.
+			</p>
+			<p>
 				We display Carbon Ads on icon detail pages to support the project. Loading or interacting with an ad sends information such as your
 				IP address, browser details, and referring page to the advertising service. Its use of cookies and other identifiers is governed by{" "}
 				<a href="https://www.carbonads.net/privacy.php">Carbon Ads&apos; privacy policy</a>.

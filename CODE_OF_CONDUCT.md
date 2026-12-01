@@ -29,6 +29,8 @@ If you experience or witness behavior that violates this code:
 2. Provide as much detail as possible about the incident
 3. All reports will be reviewed confidentially
 
+If email reveal is unavailable, join the [project Discord](https://discord.com/invite/aCsmEV5Rg0) and ask a moderator for a private conversation. Do not post report details in a public channel.
+
 ## Enforcement
 
 Violations of this code may result in:

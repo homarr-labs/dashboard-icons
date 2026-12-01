@@ -18,6 +18,10 @@ export default async function ContactPage() {
 			<h1>Contact</h1>
 			{config && <ContactChallenge siteKey={config.siteKey} action={CONTACT_TURNSTILE_ACTION} />}
 			{!config && <p>Email contact is currently unavailable.</p>}
+			<p>
+				If you cannot use the verification check, you can <a href="https://discord.com/invite/aCsmEV5Rg0">join the project Discord</a> and
+				ask a moderator for a private conversation.
+			</p>
 		</>
 	)
 }
