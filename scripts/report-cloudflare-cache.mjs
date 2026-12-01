@@ -22,7 +22,7 @@ const filters = {
 	shareCards: 'clientRequestPath_like: "/og/%"',
 	staticAssets: 'clientRequestPath_like: "/_next/static/%"',
 	singleSegmentIcons: 'clientRequestPath_like: "/icons/%", clientRequestPath_notlike: "/icons/%/%", clientRequestPath_notin: ["/icons/", "/icons/directory", "/icons/external"]',
-	directoryPages: 'clientRequestPath_like: "/icons/directory/%"',
+	directoryPages: 'clientRequestPath_like: "/icons/directory/%", clientRequestPath_notlike: "/icons/directory/%/%", clientRequestPath_notin: ["/icons/directory/"]',
 }
 const limit = 1000
 const groups = Object.entries(filters).map(([label, filter]) => `
