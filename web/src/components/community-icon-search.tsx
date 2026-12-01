@@ -1,15 +1,13 @@
 "use client"
 
-import { ArrowDownAZ, ArrowRight, ArrowUpZA, Calendar, Filter, Search, SortAsc, X } from "lucide-react"
-import Link from "next/link"
+import { ArrowDownAZ, ArrowUpZA, Calendar, Filter, Search, SortAsc, X } from "lucide-react"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { IconCard } from "@/components/icon-card"
-import { GRID_CLASSES, ICONS_GRID_LIMIT } from "@/components/icon-grid"
-import { MagicCardPointerProvider } from "@/components/magicui/magic-card-pointer"
+import { IconsGrid } from "@/components/icon-grid"
 import { StatusBadge } from "@/components/status-badge"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Card, CardContent } from "@/components/ui/card"
 import {
 	DropdownMenu,
 	DropdownMenuCheckboxItem,
@@ -23,19 +21,16 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
 import { Separator } from "@/components/ui/separator"
-import type { CommunityGalleryEntry, CommunityUpdate } from "@/lib/community"
 import { filterAndSortIcons, type SortOption } from "@/lib/utils"
+import type { IconWithName } from "@/types/icons"
+
+type IconWithStatus = IconWithName & { status: string }
 
 interface CommunityIconSearchProps {
-	submissions: CommunityGalleryEntry[]
+	icons: IconWithStatus[]
 }
 
-function formatSubmissionCount(count: number): string {
-	if (count === 1) return "1 submission"
-	return `${count} submissions`
-}
-
-export function CommunityIconSearch({ submissions }: CommunityIconSearchProps) {
+export function CommunityIconSearch({ icons }: CommunityIconSearchProps) {
 	const searchParams = useSearchParams()
 	const initialQuery = searchParams.get("q")
 	const initialCategories = searchParams.getAll("category")
@@ -56,24 +51,15 @@ export function CommunityIconSearch({ submissions }: CommunityIconSearchProps) {
 		return () => clearTimeout(timer)
 	}, [searchQuery])
 
-	const searchEntries = useMemo(
-		() =>
-			submissions.map((entry) => {
-				if (entry.kind === "icon") return { name: entry.iconSlug, data: entry.data, entry }
-				return { name: entry.iconSlug, data: { ...entry.data, base: "" }, entry }
-			}),
-		[submissions],
-	)
-
 	const allCategories = useMemo(() => {
 		const categories = new Set<string>()
-		for (const { data } of searchEntries) {
-			for (const category of data.categories) {
+		for (const icon of icons) {
+			for (const category of icon.data.categories) {
 				categories.add(category.toLowerCase())
 			}
 		}
 		return Array.from(categories).sort()
-	}, [searchEntries])
+	}, [icons])
 
 	const matchedAliases = useMemo(() => {
 		if (!searchQuery.trim()) return {}
@@ -81,59 +67,53 @@ export function CommunityIconSearch({ submissions }: CommunityIconSearchProps) {
 		const q = searchQuery.toLowerCase()
 		const matches: Record<string, string> = {}
 
-		for (const { kind, iconSlug, submissionId, data } of submissions) {
-			if (kind === "icon" && !iconSlug.toLowerCase().includes(q)) {
+		for (const { name, data } of icons) {
+			if (!name.toLowerCase().includes(q)) {
 				const matchingAlias = data.aliases.find((alias) => alias.toLowerCase().includes(q))
 				if (matchingAlias) {
-					matches[submissionId] = matchingAlias
+					matches[name] = matchingAlias
 				}
 			}
 		}
 
 		return matches
-	}, [submissions, searchQuery])
+	}, [icons, searchQuery])
 
-	const filteredEntries = useMemo(() => {
-		const search = { icons: searchEntries, query: debouncedQuery, categories: selectedCategories, sort: sortOption }
-		const idQuery = debouncedQuery.trim().toLowerCase()
-		if (idQuery) {
-			const idMatches = searchEntries.filter(
-				({ entry }) =>
-					entry.submissionId.toLowerCase() === idQuery || (entry.kind === "update" && entry.targetSubmissionId?.toLowerCase() === idQuery),
-			)
-			if (idMatches.length > 0) {
-				search.icons = idMatches
-				search.query = ""
-			}
-		}
-		return filterAndSortIcons(search).map(({ entry }) => entry)
-	}, [searchEntries, debouncedQuery, selectedCategories, sortOption])
+	const filteredIcons = useMemo(() => {
+		const result = filterAndSortIcons({
+			icons,
+			query: debouncedQuery,
+			categories: selectedCategories,
+			sort: sortOption,
+		}) as IconWithStatus[]
 
-	const groupedEntries = useMemo(() => {
+		return result
+	}, [icons, debouncedQuery, selectedCategories, sortOption])
+
+	const groupedIcons = useMemo(() => {
 		const statusPriority = { pending: 0, approved: 2, rejected: 3, added_to_collection: 1 }
-		const groups: Partial<Record<CommunityGalleryEntry["status"], CommunityGalleryEntry[]>> = {}
 
-		for (const entry of filteredEntries) {
-			const status = entry.status || "pending"
-			groups[status] ??= []
-			groups[status].push(entry)
+		const groups: Record<string, IconWithStatus[]> = {}
+
+		for (const icon of filteredIcons) {
+			const iconWithStatus = icon as IconWithStatus
+			const status = iconWithStatus.status || "pending"
+
+			if (!groups[status]) {
+				groups[status] = []
+			}
+			groups[status].push(iconWithStatus)
 		}
 
-		return Object.entries(groups).sort(([a], [b]) => {
-			return (statusPriority[a as keyof typeof statusPriority] ?? 999) - (statusPriority[b as keyof typeof statusPriority] ?? 999)
-		})
-	}, [filteredEntries])
-
-	const cancelSearchNavigation = useCallback(() => {
-		if (timeoutRef.current) {
-			clearTimeout(timeoutRef.current)
-			timeoutRef.current = null
-		}
-	}, [])
+		return Object.entries(groups)
+			.sort(([a], [b]) => {
+				return (statusPriority[a as keyof typeof statusPriority] ?? 999) - (statusPriority[b as keyof typeof statusPriority] ?? 999)
+			})
+			.map(([status, items]) => ({ status, items }))
+	}, [filteredIcons])
 
 	const updateResults = useCallback(
 		(query: string, categories: string[], sort: SortOption) => {
-			cancelSearchNavigation()
 			const params = new URLSearchParams()
 			if (query) params.set("q", query)
 
@@ -148,18 +128,20 @@ export function CommunityIconSearch({ submissions }: CommunityIconSearchProps) {
 			const newUrl = params.toString() ? `${pathname}?${params.toString()}` : pathname
 			router.push(newUrl, { scroll: false })
 		},
-		[pathname, router, initialSort, cancelSearchNavigation],
+		[pathname, router, initialSort],
 	)
 
 	const handleSearch = useCallback(
 		(query: string) => {
 			setSearchQuery(query)
-			cancelSearchNavigation()
+			if (timeoutRef.current) {
+				clearTimeout(timeoutRef.current)
+			}
 			timeoutRef.current = setTimeout(() => {
 				updateResults(query, selectedCategories, sortOption)
 			}, 200)
 		},
-		[updateResults, selectedCategories, sortOption, cancelSearchNavigation],
+		[updateResults, selectedCategories, sortOption],
 	)
 
 	const handleCategoryChange = useCallback(
@@ -194,7 +176,13 @@ export function CommunityIconSearch({ submissions }: CommunityIconSearchProps) {
 		updateResults("", [], "relevance")
 	}, [updateResults])
 
-	useEffect(() => cancelSearchNavigation, [cancelSearchNavigation])
+	useEffect(() => {
+		return () => {
+			if (timeoutRef.current) {
+				clearTimeout(timeoutRef.current)
+			}
+		}
+	}, [])
 
 	if (!searchParams) return null
 
@@ -237,8 +225,7 @@ export function CommunityIconSearch({ submissions }: CommunityIconSearchProps) {
 					</div>
 					<Input
 						type="search"
-						aria-label="Search community submissions"
-						placeholder="Search by icon name, alias, category, or submission ID"
+						placeholder="Search icons by name, alias, or category..."
 						className="w-full h-10 pl-9 cursor-text transition-all duration-300 text-sm md:text-base border-border shadow-sm"
 						value={searchQuery}
 						onChange={(e) => handleSearch(e.target.value)}
@@ -367,101 +354,43 @@ export function CommunityIconSearch({ submissions }: CommunityIconSearchProps) {
 				<Separator className="my-2" />
 			</div>
 
-			{filteredEntries.length === 0 ? (
+			{filteredIcons.length === 0 ? (
 				<div className="flex flex-col gap-8 py-12 px-2 w-full max-w-full sm:max-w-2xl mx-auto items-center overflow-x-hidden">
 					<div className="text-center w-full">
-						<h2 className="text-3xl sm:text-5xl font-semibold">No submissions found</h2>
+						<h2 className="text-3xl sm:text-5xl font-semibold">No icons found</h2>
 						<p className="text-lg text-muted-foreground mt-2">Try adjusting your search or filters</p>
 					</div>
 				</div>
 			) : (
 				<div className="space-y-8">
 					<div className="flex justify-between items-center">
-						<p className="text-sm text-muted-foreground">Found {formatSubmissionCount(filteredEntries.length)}.</p>
+						<p className="text-sm text-muted-foreground">
+							Found {filteredIcons.length} icon
+							{filteredIcons.length !== 1 ? "s" : ""}.
+						</p>
 						<div className="flex items-center gap-1 text-xs text-muted-foreground">
 							{getSortIcon(sortOption)}
 							<span>{getSortLabel(sortOption)}</span>
 						</div>
 					</div>
 
-					{groupedEntries.map(([status, entries]) => {
-						let iconsShown = 0
-						return (
-							<section key={status} className="space-y-4">
-								<div className="flex items-center gap-3">
-									<h2>
-										<StatusBadge status={status} showCollectionStatus />
-									</h2>
-									<span className="text-sm text-muted-foreground">{formatSubmissionCount(entries.length)}</span>
-								</div>
-								<MagicCardPointerProvider>
-									<ul className={GRID_CLASSES}>
-										{entries.map((entry) => {
-											if (entry.kind === "update") {
-												return <CommunityUpdateRow key={entry.submissionId} entry={entry} onNavigate={cancelSearchNavigation} />
-											}
-											if (iconsShown >= ICONS_GRID_LIMIT) return null
-											iconsShown++
-											return (
-												<li key={entry.submissionId}>
-													<IconCard
-														icon={{ name: entry.iconSlug, data: entry.data, slug: entry.submissionId }}
-														matchedAlias={matchedAliases[entry.submissionId]}
-														onNavigate={cancelSearchNavigation}
-													/>
-												</li>
-											)
-										})}
-									</ul>
-								</MagicCardPointerProvider>
-							</section>
-						)
-					})}
+					{groupedIcons.map(({ status, items }) => (
+						<section key={status} className="space-y-4">
+							<div className="flex items-center gap-3">
+								<StatusBadge status={status} showCollectionStatus />
+								<span className="text-sm text-muted-foreground">
+									{items.length} {items.length === 1 ? "icon" : "icons"}
+								</span>
+							</div>
+							<Card className="bg-background/50 border shadow-lg">
+								<CardContent>
+									<IconsGrid filteredIcons={items} matchedAliases={matchedAliases} />
+								</CardContent>
+							</Card>
+						</section>
+					))}
 				</div>
 			)}
 		</>
-	)
-}
-
-function CommunityUpdateRow({ entry, onNavigate }: { entry: CommunityUpdate; onNavigate: () => void }) {
-	const titleId = `community-target-${entry.submissionId}`
-	const actionId = `community-action-${entry.submissionId}`
-	const summaryId = `community-summary-${entry.submissionId}`
-	const authorId = `community-author-${entry.submissionId}`
-	let action = "View submission"
-	if (entry.hasComparison) action = "View comparison"
-
-	return (
-		<li className="col-span-full">
-			<Link
-				href={`/community/submissions/${entry.submissionId}`}
-				aria-labelledby={`${actionId} ${titleId} ${authorId}`}
-				aria-describedby={summaryId}
-				onNavigate={onNavigate}
-				prefetch={false}
-				className="group block rounded-lg border bg-background/75 shadow-sm hover:border-primary/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-			>
-				<article className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 p-4">
-					<header className="min-w-0 space-y-1.5">
-						<div className="flex flex-wrap items-center gap-2">
-							<h3 id={titleId} className="break-all font-medium">
-								{entry.iconSlug}
-							</h3>
-							<Badge variant="outline">Update proposal</Badge>
-							<StatusBadge status={entry.status} showCollectionStatus />
-						</div>
-						<p id={summaryId} className="break-words text-sm text-muted-foreground">
-							{entry.summary}
-						</p>
-						<p id={authorId} className="break-all text-xs text-muted-foreground">
-							Submitted by {entry.data.update.author.name}
-						</p>
-					</header>
-					<span id={actionId} className="flex items-center gap-1.5 text-sm font-medium group-hover:text-primary">
-						{action} <ArrowRight className="size-4" aria-hidden />
-					</span>
-				</article>
-			</Link>
-		</li>
 	)
 }
