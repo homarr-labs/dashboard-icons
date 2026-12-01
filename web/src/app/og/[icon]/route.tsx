@@ -1,30 +1,37 @@
-import { notFound } from "next/navigation"
 import { ImageResponse } from "next/og"
 import { DASHBOARD_ICONS_ICON } from "@/constants"
-import { getAllIcons, getTotalIcons } from "@/lib/api"
 import { getNativeIconFormats } from "@/lib/icons/files"
+import { getMetadataSnapshot } from "@/lib/icons/service"
 import { buildIconUrl, getBaseIconFormat } from "@/lib/icons/urls"
 import { formatIconName } from "@/lib/utils"
+import { cardError, cardHeaders, getIconCard, getIconCardCatalog, loadCardArtwork } from "../icon-card"
 
 const size = { width: 1200, height: 630 }
 
 export async function GET(_req: Request, { params }: { params: Promise<{ icon: string }> }) {
 	const { icon: rawIcon } = await params
 	const icon = rawIcon.replace(/\.png$/, "")
+	return getIconCard(`native:${icon}`, (withoutArtwork) => renderIconCard(icon, withoutArtwork), rawIcon.endsWith(".png"))
+}
 
-	const iconsData = await getAllIcons()
-	if (!iconsData[icon]) {
-		notFound()
+async function renderIconCard(icon: string, withoutArtwork: boolean) {
+	const metadata = await getMetadataSnapshot()
+	const iconsData = metadata.data
+	if (!Object.hasOwn(iconsData, icon)) {
+		if (metadata.retryAfter !== undefined) return cardError(503)
+		return cardError(404)
 	}
-
-	const { totalIcons } = await getTotalIcons()
 
 	const formattedName = formatIconName(icon, { capitalize: true, aliases: iconsData[icon].aliases })
 
 	const formats = getNativeIconFormats(icon) ?? [getBaseIconFormat(iconsData[icon].base)]
 	let imageFormat = formats[0]
 	if (formats.includes("png")) imageFormat = "png"
-	const iconUrl = buildIconUrl(icon, imageFormat)
+	const [{ totalIcons, fresh }, artwork, logo] = await Promise.all([
+		getIconCardCatalog(metadata),
+		withoutArtwork ? undefined : loadCardArtwork(buildIconUrl(icon, imageFormat)),
+		withoutArtwork ? undefined : loadCardArtwork(DASHBOARD_ICONS_ICON),
+	])
 
 	return new ImageResponse(
 		<div
@@ -104,17 +111,20 @@ export async function GET(_req: Request, { params }: { params: Promise<{ icon: s
 							background: "linear-gradient(145deg, #ffffff 0%, #f8fafc 100%)",
 						}}
 					/>
-					{/* biome-ignore lint/performance/noImgElement: ImageResponse uses Satori which requires native HTML img elements */}
-					<img
-						src={iconUrl}
-						alt={formattedName}
-						width={260}
-						height={260}
-						style={{
-							objectFit: "contain",
-							position: "relative",
-						}}
-					/>
+					{artwork ? (
+						// biome-ignore lint/performance/noImgElement: ImageResponse uses Satori which requires native HTML img elements
+						<img
+							// @ts-expect-error Satori accepts ArrayBuffer image sources at runtime.
+							src={artwork}
+							alt={formattedName}
+							width={260}
+							height={260}
+							style={{
+								objectFit: "contain",
+								position: "relative",
+							}}
+						/>
+					) : null}
 				</div>
 
 				{/* Text content */}
@@ -203,19 +213,24 @@ export async function GET(_req: Request, { params }: { params: Promise<{ icon: s
 						gap: 10,
 					}}
 				>
-					{/* biome-ignore lint/performance/noImgElement: ImageResponse uses Satori which requires native HTML img elements */}
-					<img src={DASHBOARD_ICONS_ICON} alt="dashboardicons.com" width={32} height={32} style={{ marginRight: 2 }} />
+					{logo ? (
+						// biome-ignore lint/performance/noImgElement: ImageResponse uses Satori which requires native HTML img elements
+						<img
+							// @ts-expect-error Satori accepts ArrayBuffer image sources at runtime.
+							src={logo}
+							alt="dashboardicons.com"
+							width={32}
+							height={32}
+							style={{ marginRight: 2 }}
+						/>
+					) : null}
 					dashboardicons.com
 				</div>
 			</div>
 		</div>,
 		{
 			...size,
-			headers: {
-				"Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800",
-				"CDN-Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
-				"X-Robots-Tag": "noindex",
-			},
+			headers: cardHeaders(fresh && Boolean(artwork && logo)),
 		},
 	)
 }

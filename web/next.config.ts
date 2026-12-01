@@ -103,19 +103,19 @@ const nextConfig: NextConfig = {
 				],
 			},
 			{
-				source: "/((?!api/icons/external/simpleicons/).*)\\.png",
+				source: "/((?!api/icons/external/simpleicons/|og/).*)\\.png",
 				headers: [
 					{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
 				],
 			},
 			{
-				source: "/:path*.svg",
+				source: "/((?!og/).*)\\.svg",
 				headers: [
 					{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
 				],
 			},
 			{
-				source: "/:path*.webp",
+				source: "/((?!og/).*)\\.webp",
 				headers: [
 					{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
 				],
