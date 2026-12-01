@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto"
 import { execFileSync, spawn } from "node:child_process"
-import { closeSync, cpSync, mkdtempSync, openSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { closeSync, cpSync, mkdtempSync, openSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs"
 import { readFile } from "node:fs/promises"
 import { Agent, get } from "node:http"
 import { createServer } from "node:net"
@@ -45,6 +45,8 @@ const web = join(dirname(scripts), "web")
 const caddy = resolve(values.caddy)
 const pocketbase = resolve(values.pocketbase)
 const sourceApp = resolve(values.app)
+const assetRoot = resolve(values.assets)
+const nativeIcons = JSON.parse(readFileSync(join(assetRoot, "metadata.json")))
 const fixtures = join(scripts, "capacity-fixtures.cjs")
 const migrations = join(web, "backend/pb_migrations")
 const hooks = join(web, "backend/pb_hooks")
@@ -53,7 +55,7 @@ const external = snapshots.filter((record) => record.external)
 const databaseDir = join(root, "pb_data")
 const tickRate = Number(execFileSync("getconf", ["CLK_TCK"]))
 const agent = new Agent({ keepAlive: true })
-const paths = {
+const warmPaths = {
 	native: ["/icons/sonarr", "/icons/openai", "/icons/nodejs", "/icons/grafana"],
 	external: ["/icons/external/selfhst/immich"],
 	browse: ["/icons", "/icons/directory/2"],
@@ -67,6 +69,28 @@ const pbArgs = ["--dir", databaseDir, "--migrationsDir", migrations, "--hooksDir
 const children = new Set()
 const print = (row) => console.log(JSON.stringify(row))
 const round = (n) => Math.round(n * 100) / 100
+const warmedShareSlugs = new Set(warmPaths.share.map((path) => path.slice("/og/".length).replace(/\.png$/, "")))
+const coldSharePaths = readdirSync(join(assetRoot, "png"))
+	.filter((file) => file.endsWith(".png"))
+	.map((file) => file.slice(0, -4))
+	.filter((slug) => Object.hasOwn(nativeIcons, slug) && !warmedShareSlugs.has(slug))
+	.sort()
+	.map((slug, index) => `/og/${slug}${index % 2 ? ".png" : ""}`)
+const samplesByMix = new Map()
+let shareOffset = 0
+for (const sharePercent of [2, 10]) {
+	const sequence = workload(sharePercent)
+	const samples = rates.map((rate) => {
+		const count = rate * seconds
+		const perCycle = Math.floor(count / sequence.length) * sharePercent
+		const remainder = sequence.slice(0, count % sequence.length).filter((route) => route === "share").length
+		const shareCount = perCycle + remainder
+		const sharePaths = coldSharePaths.slice(shareOffset, shareOffset + shareCount)
+		shareOffset += shareCount
+		return { rate, sharePaths, shareCount }
+	})
+	samplesByMix.set(sharePercent, samples)
+}
 
 function seedDatabase() {
 	execFileSync(pocketbase, ["migrate", "up", ...pbArgs], { stdio: ["ignore", "ignore", "inherit"] })
@@ -171,7 +195,7 @@ function decode(response) {
 
 async function warm(port, expectedIcons) {
 	const summary = {}
-	for (const [route, choices] of Object.entries(paths)) {
+	for (const [route, choices] of Object.entries(warmPaths)) {
 		for (const path of choices) {
 			const response = await request(port, path, true)
 			if (response.status !== 200 || !response.headers["content-type"]?.startsWith(expectedType[route] ?? "text/html")) {
@@ -229,7 +253,7 @@ function workload(sharePercent) {
 	return Array.from({ length: 100 }, (_, i) => weighted[(37 * i) % 100])
 }
 
-async function measure({ port, pbPort, pids, pbPid, rate, sharePercent }) {
+async function measure({ port, pbPort, pids, pbPid, rate, sharePercent, sharePaths }) {
 	const memorySamples = [await memory(pids)]
 	const before = await Promise.all(pids.map(ticks))
 	const list = workload(sharePercent)
@@ -266,7 +290,9 @@ async function measure({ port, pbPort, pids, pbPid, rate, sharePercent }) {
 		if (wait > 1) await delay(wait)
 		const route = list[i % list.length]
 		seen[route] = (seen[route] ?? -1) + 1
-		const path = paths[route][seen[route] % paths[route].length]
+		const choices = route === "share" ? sharePaths : warmPaths[route]
+		let path = choices[seen[route]]
+		if (route !== "share") path = choices[seen[route] % choices.length]
 		pending.push(
 			request(port, path).then(
 				(response) => {
@@ -301,7 +327,7 @@ async function measure({ port, pbPort, pids, pbPid, rate, sharePercent }) {
 		browserP95Ms: percentile(ok.filter(({ route }) => route !== "share").map(({ ms }) => ms)),
 		shareSamples: ok.filter(({ route }) => route === "share").length,
 		byRoute: Object.fromEntries(
-			Object.keys(paths).map((route) => [route, percentile(ok.filter((res) => res.route === route).map(({ ms }) => ms))]),
+			Object.keys(warmPaths).map((route) => [route, percentile(ok.filter((res) => res.route === route).map(({ ms }) => ms))]),
 		),
 		cpuSeconds: round(cpuSeconds.reduce((a, b) => a + b, 0)),
 		pbCpuSeconds: cpuSeconds[pids.indexOf(pbPid)],
@@ -334,7 +360,7 @@ async function run(replicas, attempt, pbPort, pb) {
 					NEXT_TELEMETRY_DISABLED: "1",
 					PB_URL: `http://127.0.0.1:${pbPort}`,
 					NEXT_PUBLIC_DISABLE_POSTHOG: "true",
-					CAPACITY_ASSETS: resolve(values.assets),
+					CAPACITY_ASSETS: assetRoot,
 				},
 			}),
 		)
@@ -358,7 +384,7 @@ http://127.0.0.1:${port} {
 	)
 	const proxy = child(caddy, ["run", "--config", config, "--adapter", "caddyfile"], `caddy-${attempt}`)
 	try {
-		const nativeCount = Object.keys(JSON.parse(readFileSync(join(resolve(values.assets), "metadata.json")))).length
+		const nativeCount = Object.keys(nativeIcons).length
 		const expectedIcons = nativeCount + external.length
 		await Promise.all(apps.map((app, i) => ready(ports[i], "/api/health", app)))
 		for (const appPort of ports) {
@@ -368,8 +394,8 @@ http://127.0.0.1:${port} {
 		print({ attempt, replicas, warm: await warm(port, expectedIcons) })
 		const pids = [pb.pid, proxy.pid, ...apps.map((app) => app.pid)]
 		for (const sharePercent of attempt % 2 ? [10, 2] : [2, 10]) {
-			for (const rate of rates) {
-				print({ attempt, replicas, ...(await measure({ port, pbPort, pids, pbPid: pb.pid, rate, sharePercent })) })
+			for (const { rate, sharePaths } of samplesByMix.get(sharePercent)) {
+				print({ attempt, replicas, ...(await measure({ port, pbPort, pids, pbPid: pb.pid, rate, sharePercent, sharePaths })) })
 			}
 		}
 	} finally {
@@ -394,6 +420,10 @@ for (const signal of ["SIGINT", "SIGTERM"])
 		process.exit(1)
 	})
 try {
+	const samples = [...samplesByMix.values()].flat()
+	if (samples.some(({ sharePaths, shareCount }) => sharePaths.length !== shareCount)) {
+		throw new Error("Not enough distinct native share-card fixtures for the selected rates and duration")
+	}
 	print({
 		build: readFileSync(join(sourceApp, ".next/BUILD_ID"), "utf8").trim(),
 		node: process.version,
