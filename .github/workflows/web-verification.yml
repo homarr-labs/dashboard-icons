@@ -55,7 +55,7 @@ jobs:
         run: bun run -- next typegen
       - name: Typecheck
         run: bun run -- tsc --noEmit --incremental false
-      - name: Run full suite with enforced coverage
+      - name: Run full suite and report coverage
         run: bun run test --coverage
       - name: Download pinned PocketBase
         run: bun run backend:download
