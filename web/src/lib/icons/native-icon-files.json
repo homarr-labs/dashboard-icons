@@ -2471,6 +2471,8 @@
 		"pigallery2",
 		"pigallery2-dark",
 		"pigeonpod",
+		"piik",
+		"piik-light",
 		"pikapods",
 		"pikvm",
 		"pikvm-light",
@@ -4981,5 +4983,5 @@
 		"zotero-wordmark-light",
 		"zwavejs2mqtt"
 	],
-	"svg": ["icon", "piik", "piik-light"]
+	"svg": ["icon"]
 }
