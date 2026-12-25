@@ -55449,5 +55449,23 @@
             "logo-final-mono-dark": "web-researcher-mcp-logo-logo-final-mono-dark",
             "logo-final-mono-white": "web-researcher-mcp-logo-logo-final-mono-white"
         }
+    },
+    "openbin": {
+        "base": "svg",
+        "aliases": [
+            "inventory-management",
+            "bin-inventory"
+        ],
+        "categories": [
+            "Organization",
+            "AI-&-LLM-Platforms"
+        ],
+        "update": {
+            "timestamp": "2026-12-25T17:41:22.895Z",
+            "author": {
+                "id": 18017189,
+                "login": "nicolasluckie"
+            }
+        }
     }
 }
