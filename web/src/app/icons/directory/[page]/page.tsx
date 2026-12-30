@@ -3,7 +3,7 @@ import { notFound, permanentRedirect } from "next/navigation"
 import { cache } from "react"
 import { IconDirectory } from "@/components/icon-directory"
 import { Button } from "@/components/ui/button"
-import { WEB_URL } from "@/constants"
+import { DEFAULT_OG_IMAGE, WEB_URL } from "@/constants"
 import { getIconDirectoryPage, getIconDirectoryPath } from "@/lib/icon-directory"
 
 export const revalidate = 900
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: PageProps<"/icons/directory/[
 		title,
 		description,
 		alternates: { canonical: url },
-		openGraph: { title, description, type: "website", url },
+		openGraph: { title, description, type: "website", url, images: [DEFAULT_OG_IMAGE] },
 	}
 }
 

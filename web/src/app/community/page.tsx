@@ -4,7 +4,7 @@ export const dynamic = "force-dynamic"
 import type { Metadata } from "next"
 import { Suspense } from "react"
 import { CommunityIconSearch } from "@/components/community-icon-search"
-import { WEB_URL } from "@/constants"
+import { DEFAULT_OG_IMAGE, WEB_URL } from "@/constants"
 import { getCommunitySubmissions } from "@/lib/community"
 
 export const revalidate = 900
@@ -33,6 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
 			description: `Search and browse through ${totalIcons} community-submitted icons and logos awaiting review and addition to the Dashboard Icons collection.`,
 			type: "website",
 			url: `${WEB_URL}/community`,
+			images: [DEFAULT_OG_IMAGE],
 		},
 		twitter: {
 			card: "summary_large_image",

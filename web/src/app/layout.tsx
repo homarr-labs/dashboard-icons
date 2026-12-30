@@ -5,7 +5,7 @@ import { Footer } from "@/components/footer"
 import { HeaderWrapper } from "@/components/header-wrapper"
 import { LicenseNotice } from "@/components/license-notice"
 import { PostHogProvider } from "@/components/PostHogProvider"
-import { getDescription, WEB_URL, websiteTitle } from "@/constants"
+import { DEFAULT_OG_IMAGE, getDescription, WEB_URL, websiteTitle } from "@/constants"
 import { getTotalIcons } from "@/lib/api"
 import "./globals.css"
 import { Providers } from "@/components/providers"
@@ -61,15 +61,7 @@ export async function generateMetadata(): Promise<Metadata> {
 			title: websiteTitle,
 			url: WEB_URL,
 			description: getDescription(totalIcons),
-			images: [
-				{
-					url: "/og-image.png",
-					width: 1200,
-					height: 630,
-					alt: "Dashboard Icons - Free icons and logos for self-hosted services",
-					type: "image/png",
-				},
-			],
+			images: [DEFAULT_OG_IMAGE],
 		},
 		twitter: {
 			card: "summary_large_image",

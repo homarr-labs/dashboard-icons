@@ -5,7 +5,7 @@ import { IconDirectory } from "@/components/icon-directory"
 import { IconsBrowser } from "@/components/icons-browser"
 import { parseServiceListLayout } from "@/components/service-list-prototype/layouts"
 import { Button } from "@/components/ui/button"
-import { WEB_URL } from "@/constants"
+import { DEFAULT_OG_IMAGE, WEB_URL } from "@/constants"
 import { ApiError } from "@/lib/errors"
 import { getIconDirectoryPage } from "@/lib/icon-directory"
 
@@ -32,6 +32,7 @@ export const metadata: Metadata = {
 		description: "Search and browse thousands of curated icons and logos for dashboards and app directories.",
 		type: "website",
 		url: `${WEB_URL}/icons`,
+		images: [DEFAULT_OG_IMAGE],
 	},
 	twitter: {
 		card: "summary_large_image",
