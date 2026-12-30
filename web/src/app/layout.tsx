@@ -56,6 +56,7 @@ export async function generateMetadata(): Promise<Metadata> {
 			googleBot: "index, follow",
 		},
 		openGraph: {
+			type: "website",
 			siteName: "Dashboard Icons",
 			title: websiteTitle,
 			url: WEB_URL,
@@ -108,6 +109,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 	return (
 		<html lang="en" data-web-release={process.env.NEXT_PUBLIC_WEB_RELEASE || undefined} suppressHydrationWarning>
 			<head>
+				<link rel="describedby" type="text/plain" href={`${WEB_URL}/llms.txt`} />
+				<link rel="service-desc" type="application/json" href={`${WEB_URL}/.well-known/mcp/server-card.json`} />
+				<link rel="describedby" type="application/json" href={`${WEB_URL}/.well-known/poppy.json`} />
 				<link rel="preconnect" href="https://cdn.jsdelivr.net" />
 				<link rel="preconnect" href="https://raw.githubusercontent.com" />
 				<link rel="preconnect" href="https://api.github.com" />

@@ -1,0 +1,14 @@
+# Dashboard Icons
+
+> Find icons and logos for self-hosted services, applications and developer tools. Check each icon's source and license before reuse.
+
+## Find icons
+
+- [Icon catalog](https://dashboardicons.com/icons): Search across collections. Use the `q` query parameter for a service name.
+- [Example search](https://dashboardicons.com/icons?q=homarr): Find Homarr icons and inspect the available formats and variants.
+- [Licensing](https://dashboardicons.com/license): Review usage terms and third-party rights.
+
+## Agent access
+
+- [MCP guide](https://github.com/homarr-labs/dashboard-icons/blob/main/web/docs/MCP.md): Connect to the public server for read-only searches and icon URLs without signing in.
+- [Public MCP endpoint](https://dashboardicons.com/api/mcp/public): Send MCP requests over Streamable HTTP.

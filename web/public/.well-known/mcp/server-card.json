@@ -1,0 +1,14 @@
+{
+	"$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+	"name": "com.dashboardicons/dashboard-icons",
+	"title": "Dashboard Icons",
+	"version": "1.0.0",
+	"description": "Search and fetch icons for self-hosted services, dashboards, and app directories.",
+	"websiteUrl": "https://dashboardicons.com",
+	"remotes": [
+		{
+			"type": "streamable-http",
+			"url": "https://dashboardicons.com/api/mcp/public"
+		}
+	]
+}
