@@ -55449,5 +55449,27 @@
             "logo-final-mono-dark": "web-researcher-mcp-logo-logo-final-mono-dark",
             "logo-final-mono-white": "web-researcher-mcp-logo-logo-final-mono-white"
         }
+    },
+    "piik": {
+        "base": "svg",
+        "aliases": [
+            "Piik"
+        ],
+        "categories": [
+            "media",
+            "entertainment",
+            "tools"
+        ],
+        "update": {
+            "timestamp": "2026-12-21T15:34:54.296Z",
+            "author": {
+                "id": 35992542,
+                "name": "TNTcraftHIM",
+                "login": "TNTcraftHIM"
+            }
+        },
+        "colors": {
+            "light": "piik-light"
+        }
     }
 }
