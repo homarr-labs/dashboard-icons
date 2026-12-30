@@ -5,7 +5,7 @@ import { Footer } from "@/components/footer"
 import { HeaderWrapper } from "@/components/header-wrapper"
 import { LicenseNotice } from "@/components/license-notice"
 import { PostHogProvider } from "@/components/PostHogProvider"
-import { getDescription, WEB_URL, websiteTitle } from "@/constants"
+import { DEFAULT_OG_IMAGE, getDescription, WEB_URL, websiteTitle } from "@/constants"
 import { getTotalIcons } from "@/lib/api"
 import "./globals.css"
 import { Providers } from "@/components/providers"
@@ -56,19 +56,12 @@ export async function generateMetadata(): Promise<Metadata> {
 			googleBot: "index, follow",
 		},
 		openGraph: {
+			type: "website",
 			siteName: "Dashboard Icons",
 			title: websiteTitle,
 			url: WEB_URL,
 			description: getDescription(totalIcons),
-			images: [
-				{
-					url: "/og-image.png",
-					width: 1200,
-					height: 630,
-					alt: "Dashboard Icons - Free icons and logos for self-hosted services",
-					type: "image/png",
-				},
-			],
+			images: [DEFAULT_OG_IMAGE],
 		},
 		twitter: {
 			card: "summary_large_image",
@@ -108,6 +101,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 	return (
 		<html lang="en" data-web-release={process.env.NEXT_PUBLIC_WEB_RELEASE || undefined} suppressHydrationWarning>
 			<head>
+				<link rel="describedby" type="text/plain" href={`${WEB_URL}/llms.txt`} />
+				<link rel="service-desc" type="application/json" href={`${WEB_URL}/.well-known/mcp/server-card.json`} />
+				<link rel="describedby" type="application/json" href={`${WEB_URL}/.well-known/poppy.json`} />
 				<link rel="preconnect" href="https://cdn.jsdelivr.net" />
 				<link rel="preconnect" href="https://raw.githubusercontent.com" />
 				<link rel="preconnect" href="https://api.github.com" />

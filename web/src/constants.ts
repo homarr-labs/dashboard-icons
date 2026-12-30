@@ -3,6 +3,13 @@ export const DASHBOARD_ICONS_ICON = `${BASE_URL}/svg/dashboard-icons.svg`
 export const REPO_PATH = "https://github.com/homarr-labs/dashboard-icons"
 export const METADATA_URL = "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/refs/heads/main/metadata.json"
 export const WEB_URL = "https://dashboardicons.com"
+export const DEFAULT_OG_IMAGE = {
+	url: `${WEB_URL}/og-image.png`,
+	width: 1200,
+	height: 630,
+	alt: "Dashboard Icons - Free icons and logos for self-hosted services",
+	type: "image/png",
+}
 export const REPO_NAME = "homarr-labs/dashboard-icons"
 export const APACHE_LICENSE_URL = "https://www.apache.org/licenses/LICENSE-2.0"
 export const SIMPLE_ICONS_DISCLAIMER_URL = "https://github.com/simple-icons/simple-icons/blob/develop/DISCLAIMER.md"
@@ -22,6 +29,7 @@ export interface ExternalSourceConfig {
 	icon: string
 	cdnBase: string
 	website: string
+	repositoryUrl: string
 	supportUrl: string
 	authorName: string
 	authorLogin: string
@@ -39,6 +47,7 @@ export const EXTERNAL_SOURCES: Record<ExternalSourceId, ExternalSourceConfig> = 
 		label: "selfh.st",
 		cdnBase: "https://cdn.jsdelivr.net/gh/selfhst/icons",
 		website: "https://selfh.st/icons/",
+		repositoryUrl: "https://github.com/selfhst/icons",
 		supportUrl: "https://selfh.st/support/",
 		icon: "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/selfh-st.svg",
 		authorName: "selfh.st/icons",
@@ -56,6 +65,7 @@ export const EXTERNAL_SOURCES: Record<ExternalSourceId, ExternalSourceConfig> = 
 		icon: "https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/dark/lobehub-color.png",
 		cdnBase: "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest",
 		website: "https://icons.lobehub.com/",
+		repositoryUrl: "https://github.com/lobehub/lobe-icons",
 		supportUrl: "https://opencollective.com/lobehub",
 		authorName: "LobeHub Icons",
 		authorLogin: "lobehub",
@@ -72,6 +82,7 @@ export const EXTERNAL_SOURCES: Record<ExternalSourceId, ExternalSourceConfig> = 
 		icon: "https://cdn.simpleicons.org/simpleicons/111111/FFFFFF",
 		cdnBase: "https://cdn.simpleicons.org",
 		website: "https://simpleicons.org/",
+		repositoryUrl: "https://github.com/simple-icons/simple-icons",
 		supportUrl: "https://opencollective.com/simple-icons",
 		authorName: "Simple Icons",
 		authorLogin: "simple-icons",

@@ -95,6 +95,10 @@ const nextConfig: NextConfig = {
 				headers: securityHeaders,
 			},
 			{
+				source: "/llms.txt",
+				headers: [{ key: "Accept-Signature", value: 'sig1=("@method" "@authority" "@path")' }],
+			},
+			{
 				source: "/api/mcp/:path*",
 				headers: [
 					{ key: "X-Content-Type-Options", value: "nosniff" },

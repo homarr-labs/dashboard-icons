@@ -367,6 +367,41 @@ interface SearchInputProps {
 }
 
 function SearchInput({ searchQuery, setSearchQuery, totalIcons }: SearchInputProps) {
+	useEffect(() => {
+		if (
+			!("modelContext" in document) ||
+			!document.modelContext ||
+			typeof document.modelContext !== "object" ||
+			!("registerTool" in document.modelContext) ||
+			typeof document.modelContext.registerTool !== "function"
+		) {
+			return
+		}
+
+		const controller = new AbortController()
+		const registration = document.modelContext.registerTool(
+			{
+				name: "prepare_icon_search",
+				description: "Fill the Dashboard Icons search field with a service or application name for the user to review and submit.",
+				inputSchema: {
+					type: "object",
+					properties: { q: { type: "string", description: "Service or application name", minLength: 1 } },
+					required: ["q"],
+					additionalProperties: false,
+				},
+				async execute({ q }: { q: string }) {
+					setSearchQuery(q)
+					return { content: [{ type: "text", text: "Search prepared. Press Enter in the search field to view results." }] }
+				},
+			},
+			{ signal: controller.signal },
+		)
+		Promise.resolve(registration).catch((error: unknown) => {
+			if (!controller.signal.aborted) console.warn("Could not register the icon search tool", error)
+		})
+		return () => controller.abort()
+	}, [setSearchQuery])
+
 	return (
 		<form action="/icons" method="GET" className="relative group">
 			<Input

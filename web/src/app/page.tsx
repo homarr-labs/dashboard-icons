@@ -18,17 +18,21 @@ export default async function Home() {
 		url: WEB_URL,
 		description: `A collection of ${iconStats.totalIcons} curated icons and logos for services, applications and tools, designed specifically for dashboards and app directories.`,
 		inLanguage: "en",
-		publisher: {
-			"@type": "Organization",
-			name: "Homarr Labs",
-		},
+		publisher: { "@id": `${WEB_URL}/#organization` },
 	}
 
 	const organizationJsonLd = {
 		"@context": "https://schema.org",
+		"@id": `${WEB_URL}/#organization`,
 		"@type": "Organization",
 		name: "Homarr Labs",
+		description: "Homarr Labs maintains Dashboard Icons, an open-source catalog of icons and logos for dashboards and app directories.",
 		url: WEB_URL,
+		contactPoint: {
+			"@type": "ContactPoint",
+			contactType: "support",
+			url: `${WEB_URL}/contact`,
+		},
 		logo: {
 			"@type": "ImageObject",
 			url: `${WEB_URL}/og-image.png`,

@@ -155,7 +155,14 @@ export default async function ExternalIconPage({ params }: { params: Params }) {
 						creator: {
 							"@type": "Organization",
 							name: sourceConfig.authorName,
-							url: sourceConfig.authorUrl,
+							description: `Maintainers of the icons published by ${sourceConfig.label}.`,
+							url: sourceConfig.website,
+							sameAs: [sourceConfig.repositoryUrl],
+							contactPoint: {
+								"@type": "ContactPoint",
+								contactType: "Issue reports",
+								url: `${sourceConfig.repositoryUrl}/issues`,
+							},
 						},
 					}).replace(/</g, "\\u003c"),
 				}}

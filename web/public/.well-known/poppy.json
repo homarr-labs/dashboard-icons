@@ -1,0 +1,16 @@
+{
+	"protocol_version": "1.0",
+	"organization": {
+		"name": "Homarr Labs",
+		"domain": "dashboardicons.com"
+	},
+	"auth": { "disabled": true },
+	"web": {},
+	"apis": [
+		{
+			"type": "mcp",
+			"url": "https://dashboardicons.com/api/mcp/public",
+			"description": "Search the public icon catalog and retrieve icon URLs without signing in."
+		}
+	]
+}
