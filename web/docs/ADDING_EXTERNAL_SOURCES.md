@@ -72,11 +72,16 @@ export const EXTERNAL_SOURCES: Record<ExternalSourceId, ExternalSourceConfig> = 
     icon: "https://cdn.jsdelivr.net/gh/org/repo/icon.svg",      // Small icon for badges/dropdowns
     cdnBase: "https://cdn.jsdelivr.net/gh/org/repo",             // Base URL for asset resolution
     website: "https://yoursource.com/icons/",                    // Link in detail page
+    repositoryUrl: "https://github.com/org/repo",
+    supportUrl: "https://yoursource.com/support/",
     authorName: "Your Source Icons",                              // Attribution text
     authorLogin: "yoursource",                                   // GitHub org/user
     authorUrl: "https://yoursource.com/icons/",                  // Author link
     license: "MIT",                                               // License displayed in UI + metadata
+    licenseUrl: "https://github.com/org/repo/blob/main/LICENSE",
     pbFilter: "yoursource",                                       // Value stored in PocketBase `source` field
+    toneKeys: { light: "light", dark: "dark" },
+    monochromeTones: false,
   },
 }
 ```
@@ -89,12 +94,17 @@ export const EXTERNAL_SOURCES: Record<ExternalSourceId, ExternalSourceConfig> = 
 | `label` | Badge text on `IconCard`, `IconDetails`, source filter dropdown, CMD+K results, hero popover |
 | `icon` | Source icon in card badges, detail page badges, filter dropdown, CMD+K results, "View on" button |
 | `cdnBase` | Fallback URL pattern in `resolveExternalIconUrl()` when `url_templates` is empty |
-| `website` | "View on" button href on the detail page |
+| `website` | "View on" button href on the detail page and JSON-LD `creator.url` |
+| `repositoryUrl` | Public repository URL without a trailing slash. JSON-LD uses it for `creator.sameAs` and appends `/issues` for `creator.contactPoint.url`. Verify that the issue tracker is public. |
+| `supportUrl` | Link to support the project |
 | `authorName` | JSON-LD `creator.name`, author display in detail page sidebar |
 | `authorLogin` | Author login used in data layer |
-| `authorUrl` | JSON-LD `creator.url`, author link on detail page |
+| `authorUrl` | Author link on the detail page |
 | `license` | Displayed in metadata `description`, attribution block, JSON-LD `license` |
+| `licenseUrl` | Link to the source license |
 | `pbFilter` | Value passed to PocketBase `filter("source = {:source}")` queries |
+| `toneKeys` | Maps light and dark tones to the source's variant keys |
+| `monochromeTones` | Indicates whether the source uses monochrome tones |
 
 ### Interface reference
 
@@ -105,11 +115,16 @@ export interface ExternalSourceConfig {
   icon: string
   cdnBase: string
   website: string
+  repositoryUrl: string
+  supportUrl: string
   authorName: string
   authorLogin: string
   authorUrl: string
   license: string
+  licenseUrl: string
   pbFilter: string
+  toneKeys: Record<ExternalToneKey, ExternalToneKey>
+  monochromeTones: boolean
 }
 ```
 
