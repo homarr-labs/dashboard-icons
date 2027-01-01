@@ -40934,7 +40934,7 @@
             }
         }
     },
-    "litlellm": {
+    "litellm": {
         "base": "svg",
         "aliases": [],
         "categories": [
