@@ -71,6 +71,17 @@ const nextConfig: NextConfig = {
 		],
 	},
 	output: "standalone",
+	async redirects() {
+		return [
+			// Legacy icon names renamed in metadata.json keep their bookmarked pages working.
+			// The alias in metadata.json only fixes catalog lookups, not these routes.
+			{
+				source: "/icons/litlellm",
+				destination: "/icons/litellm",
+				permanent: true,
+			},
+		];
+	},
 	outputFileTracingIncludes: {
 		"/*": ["node_modules/@img/sharp-libvips-*/**"],
 	},

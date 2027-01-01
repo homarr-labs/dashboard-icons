@@ -40934,9 +40934,11 @@
             }
         }
     },
-    "litlellm": {
+    "litellm": {
         "base": "svg",
-        "aliases": [],
+        "aliases": [
+            "litlellm"
+        ],
         "categories": [
             "cloud",
             "development"
