@@ -305,6 +305,11 @@ def icon_variant_stems(icon_name, icon_data):
     custom = icon_data.get('variants')
     if isinstance(custom, dict):
         stems.extend(stem for stem in custom.values() if isinstance(stem, str) and stem)
+    # Aliases of renamed icons keep their legacy asset copies alive
+    # without this, clean_up_files would delete the compat copies.
+    aliases = icon_data.get('aliases')
+    if isinstance(aliases, list):
+        stems.extend(alias for alias in aliases if isinstance(alias, str) and alias)
     return stems
 
 def get_all_icon_variants(metadata):
