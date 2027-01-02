@@ -1,0 +1,15 @@
+{
+  "base": "svg",
+  "aliases": [],
+  "categories": [
+    "Developer-Tools",
+    "Cloud-Computing"
+  ],
+  "update": {
+    "timestamp": "2026-12-09T03:19:51Z",
+    "author": {
+      "id": 0,
+      "name": "Floo"
+    }
+  }
+}
